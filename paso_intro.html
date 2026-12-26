@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso - Spanish Lock Screen Vocabulary Widgets</title>
+    <meta name="description" content="Learn 2,000 high-frequency Spanish words right from your iOS Lock Screen and Home Screen with color-coded el/la gender cues and offline dual-accent audio.">
+    <style>
+        :root {
+            --primary: #E85D4E;
+            --primary-deep: #BE3F34;
+            --accent: #3B82F6;
+            --soft: #FAF7F2;
+            --grad-end: #F4E9DF;
+            --card: #FFFFFF;
+            --text: #1F2937;
+            --muted: #6B7280;
+            --border: rgba(31, 41, 55, 0.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #F07365;
+                --primary-deep: #FF9488;
+                --accent: #60A5FA;
+                --soft: #1C1917;
+                --grad-end: #29221E;
+                --card: #24211E;
+                --text: #F5F5F4;
+                --muted: #A8A29E;
+                --border: rgba(245, 245, 244, 0.12);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text);
+            margin: 0;
+            background: var(--soft);
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--soft) 0%, var(--grad-end) 100%);
+            padding: 56px 20px 44px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero h1 {
+            color: var(--primary-deep);
+            font-size: 2.6rem;
+            margin: 0 0 8px;
+            letter-spacing: -0.02em;
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0 0 14px;
+        }
+        .hero .intro {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 1.02rem;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 36px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        section:last-of-type { border-bottom: none; }
+        h2 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin: 0 0 24px;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 52px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+            color: var(--primary-deep);
+        }
+        .card p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+        .highlight-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .highlight-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        .highlight-list li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .contact-section {
+            background: var(--primary-deep);
+            color: #FFFFFF;
+            padding: 38px 20px;
+            text-align: center;
+        }
+        .contact-section h2 { color: #FFFFFF; }
+        .contact-section h2::after { background: #FDE68A; }
+        .contact-section a { color: #FEF3C7; }
+        .contact-box {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .footer {
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .footer a { color: var(--primary-deep); }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Paso</h1>
+    <p class="subtitle">Spanish Vocabulary on Your Lock Screen &amp; Home Screen</p>
+    <p class="intro">Pick up practical Spanish naturally every time you glance at your iPhone — with color-coded <strong>el / la</strong> gender cues, interactive widgets, FSRS spaced repetition, and offline dual-accent audio.</p>
+</div>
+
+<div class="container">
+    <section>
+        <h2>Highlights</h2>
+        <div class="card">
+            <ul class="highlight-list">
+                <li><strong>Verified 2,000-word A1–B2 Spanish lexicon</strong> organized across Essentials, Travel, Food &amp; Café, Daily Life, Work &amp; Study, Emotions, Core Verbs, and False Friends.</li>
+                <li><strong>Color-coded grammar cues</strong>: blue for masculine (<code>el</code>), rose for feminine (<code>la</code>), mint for verbs, and plum for phrases — including clear notes for stressed-<code>a</code> exceptions like <em>el agua</em> and <em>el alma</em>.</li>
+                <li><strong>Lock Screen &amp; Home Screen widgets</strong>: compact Lock Screen widgets plus Small (2×2), Medium (4×2), and Large (4×4) interactive flashcards with per-widget deck and theme settings, and a Commute Sprint Live Activity.</li>
+                <li><strong>Dual-accent offline audio</strong>: pre-bundled Latin America (<code>es-MX</code>) and Spain (<code>es-ES</code>) neural word pronunciations with 0.75× slow playback, working offline without sending data to external servers.</li>
+                <li><strong>Active recall &amp; quick drills</strong>: tap to reveal meanings, practice with a 30-second <code>el / la</code> Gender Sprint, drill present/past/future verb conjugations, and review scheduled cards via FSRS (80% new / 20% due review).</li>
+                <li><strong>Custom Anki / CSV deck import</strong>: paste personal word lists to rotate them straight into your widgets (stored locally on device).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Help &amp; FAQ</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>How do I add Paso widgets?</h3>
+                <p>Long-press your Lock Screen or Home Screen, tap <strong>Edit → Add Widget</strong>, search for <strong>Paso</strong>, and pick Lock Screen, Small, Medium, Large, or <code>el / la</code> Quiz. Long-press any Home Screen widget to choose a specific deck and theme.</p>
+            </div>
+            <div class="card">
+                <h3>How do I switch Spanish accents?</h3>
+                <p>Open <strong>Paso → Widgets</strong> tab and change <strong>Accent</strong> between <em>Latin America (es-MX)</em> and <em>Spain (es-ES)</em>. Widget audio updates automatically for your active queue.</p>
+            </div>
+            <div class="card">
+                <h3>How do I restore purchases?</h3>
+                <p>Open <strong>Paso → Widgets → Status &amp; Account → Restore Purchases</strong> (or tap Restore Purchases on the Paso Pro sheet) while signed into the same Apple Account.</p>
+            </div>
+            <div class="card">
+                <h3>How do I cancel or manage a subscription?</h3>
+                <p>Open <strong>iOS Settings → Apple Account → Subscriptions → Paso</strong> to view renewal dates, change plans, or cancel at least 24 hours before renewal.</p>
+            </div>
+            <div class="card">
+                <h3>How do I reset my study progress?</h3>
+                <p>Go to <strong>Paso → Widgets → Status &amp; Account → Reset Study Progress</strong> to clear learned words, streaks, and widget quiz history cleanly.</p>
+            </div>
+            <div class="card">
+                <h3>Does Paso require an account or internet?</h3>
+                <p>No account is required. All 2,000 core words, examples, and dual-accent word audio files work completely offline on your iPhone.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="contact-section">
+    <h2>Support</h2>
+    <p>Found a typo, have a feature idea, or need help with Paso?</p>
+    <div class="contact-box">
+        <div>Email: <a href="mailto:bringmemyfun@gmail.com?subject=Paso%20Support">bringmemyfun@gmail.com</a></div>
+        <div>Privacy: <a href="paso_privacy.html">Privacy Policy</a></div>
+        <div>Terms: <a href="paso_terms.html">Terms of Use</a></div>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Paso · <a href="paso_privacy.html">Privacy Policy</a> · <a href="paso_terms.html">Terms of Use</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+</div>
+
+</body>
+</html>
