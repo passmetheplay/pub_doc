@@ -11,6 +11,7 @@
 | 天天听英语官网 | <https://listen.englishserver.cloud/> | 买断制不自动续费的逐句英语精听工具，支持影视、播客、外刊与离线字幕整理 |
 | 儿童英语单词卡官网 | <https://wordcard.englishserver.cloud/> | 10 大主题 100 张 3D 毛绒单词卡真人发音点读、30 词动画试播、自动连播与 A4 闪卡打印 |
 | 小妙学习工具总站 | <https://xiaomiao.englishserver.cloud/> | 汇聚字帖生成、舒尔特方格、汉字转拼音、五笔反查、小学 85 首古诗词默写与普通话抽签 |
+| StarWord 星词（浮世绘雅思背词） | <https://star.mateby.com/> | 100 个雅思高频学术词浮世绘插画免费体验，含 10 大星座词群、英美双音、FSRS 复习与打卡海报 |
 
 ## 公开支持与隐私政策目录
 
@@ -19,6 +20,7 @@
 | 小妙打字通 | [type_index.html](https://passmetheplay.github.io/pub_doc/type_index.html) | [type_privacy.html](https://passmetheplay.github.io/pub_doc/type_privacy.html) |
 | 天天听英语 | [everydaylisten_intro.html](https://passmetheplay.github.io/pub_doc/everydaylisten_intro.html) | [everydaylisten_privacy.html](https://passmetheplay.github.io/pub_doc/everydaylisten_privacy.html) |
 | 英语启蒙-儿童英语单词卡 | [wordcard_support.html](https://passmetheplay.github.io/pub_doc/wordcard_support.html) | [wordcard_privacy.html](https://passmetheplay.github.io/pub_doc/wordcard_privacy.html) |
+| StarWord 星词（浮世绘雅思背词） | [starword_intro.html](https://passmetheplay.github.io/pub_doc/starword_intro.html) | [starword_privacy.html](https://passmetheplay.github.io/pub_doc/starword_privacy.html) |
 | 小妙练习中文打字·成人版 | [adulttype_intro.html](https://passmetheplay.github.io/pub_doc/adulttype_intro.html) | [adulttype_privacy.html](https://passmetheplay.github.io/pub_doc/adulttype_privacy.html) |
 | 小妙字帖 | [copybook_intro.html](https://passmetheplay.github.io/pub_doc/copybook_intro.html) | [copybook_privacy.html](https://passmetheplay.github.io/pub_doc/copybook_privacy.html) |
 | 小妙方格 | [focusgrid_intro.html](https://passmetheplay.github.io/pub_doc/focusgrid_intro.html) | [focusgrid_privacy.html](https://passmetheplay.github.io/pub_doc/focusgrid_privacy.html) |
