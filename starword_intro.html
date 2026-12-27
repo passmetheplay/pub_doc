@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarWord 星词 - 浮世绘插画背单词</title>
+    <meta name="description" content="StarWord（星词）iOS 应用介绍与技术支持：600 个雅思高频核心词、20 大主题星座、600 张现代浮世绘木刻插画与 1,800 条离线神经语音。">
+    <style>
+        :root {
+            --indigo: #1E3A5F;
+            --indigo-deep: #132843;
+            --vermilion: #D1493B;
+            --gold: #D8A84E;
+            --canvas: #F5EFE0;
+            --surface: #FFFBF2;
+            --text: #1A2738;
+            --muted: #526277;
+            --border: rgba(30, 58, 95, 0.14);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --indigo: #94B7DC;
+                --indigo-deep: #0B1524;
+                --vermilion: #E56A5C;
+                --gold: #E5B85B;
+                --canvas: #0F1C2E;
+                --surface: #16263D;
+                --text: #F2ECE0;
+                --muted: #9FB2C9;
+                --border: rgba(242, 236, 224, 0.14);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--canvas);
+            margin: 0;
+        }
+        .hero {
+            background: linear-gradient(155deg, #1E3A5F 0%, #102037 100%);
+            color: #F5EFE0;
+            padding: 58px 20px 46px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #162336;
+            background: #E5B85B;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: 2.3rem;
+            letter-spacing: -0.02em;
+        }
+        .hero .subtitle {
+            font-size: 1.15rem;
+            color: #E8DEC8;
+            margin: 0 0 14px;
+            font-weight: 600;
+        }
+        .hero .intro {
+            max-width: 640px;
+            margin: 0 auto 24px;
+            color: #C3D2E5;
+            font-size: 0.98rem;
+        }
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+        .btn-vermilion { background: #D1493B; color: #FFF8EC; }
+        .btn-outline { border: 1px solid rgba(245, 239, 224, 0.45); color: #F5EFE0; }
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+        section {
+            padding: 36px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        section:last-of-type { border-bottom: none; }
+        h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--indigo);
+            margin: 0 0 24px;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 52px;
+            height: 3px;
+            background: var(--vermilion);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+            color: var(--vermilion);
+        }
+        .card p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--muted);
+        }
+        .highlight-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+        }
+        .highlight-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        .highlight-list li:last-child { margin-bottom: 0; }
+        .highlight-list li::before {
+            content: "✦";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+        .support-box {
+            background: var(--indigo-deep);
+            color: #F5EFE0;
+            padding: 36px 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .support-box h2 { color: #F5EFE0; }
+        .support-box h2::after { background: #E5B85B; }
+        .support-box a { color: #E5B85B; text-decoration: none; }
+        .support-meta {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-top: 10px;
+            text-align: left;
+            line-height: 1.9;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        footer a { color: var(--vermilion); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="badge">STARWORD · MATEBY</div>
+    <h1>StarWord 星词</h1>
+    <p class="subtitle">浮世绘插画背单词 · 雅思高频核心 600 词</p>
+    <p class="intro">一词一幅现代浮世绘木刻版画，每掌握一词点亮一颗星。把枯燥的雅思高频核心词装进 20 个话题星座，全离线秒开，零账号打扰。</p>
+    <div class="hero-actions">
+        <a class="btn btn-vermilion" href="https://star.mateby.com/" target="_blank" rel="noopener">打开免费网页体验版</a>
+        <a class="btn btn-outline" href="./starword_privacy.html">查看隐私政策</a>
+    </div>
+</div>
+
+<div class="container">
+    <section>
+        <h2>核心亮点（V1.0）</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>600 幅浮世绘全离线插画</h3>
+                <p>精选 600 个雅思高频核心词，按 20 大高频话题星座编排（每星座 30 词）。每词配备独立现代浮世绘木刻插画，离线秒开不耗流量。</p>
+            </div>
+            <div class="card">
+                <h3>1,800 条离线神经语音</h3>
+                <p>每词内置英音、美音与雅思例句 3 条高质量离线音频，并集成开源轻量引擎 MesmTTS 作为本机补读支持。</p>
+            </div>
+            <div class="card">
+                <h3>Schema V2 深度词卡</h3>
+                <p>覆盖多义项释义、雅思 / 日常双语境例句、高频搭配、词形变化、易混词辨析、真记忆法与画面解读，帮助学透而非死记。</p>
+            </div>
+            <div class="card">
+                <h3>FSRS 曲线与三种练习</h3>
+                <p>内置 FSRS 间隔重复排程与每日任务队列，搭配看图选词、看词选义、听音选词三种选择题及错词本 / 收藏筛选。</p>
+            </div>
+            <div class="card">
+                <h3>两级浮世星图与海报</h3>
+                <p>总览 20 大星座点亮进度，点击进入单星座星芒图；支持一键生成并分享 3:4 浮世星图打卡海报。</p>
+            </div>
+            <div class="card">
+                <h3>桌面小组件与学习提醒</h3>
+                <p>配备桌面浮世星图小组件、考期倒排计算器与本机每日学习提醒，帮助稳定推进备考节奏。</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>免费与买断说明（明牌边界）</h2>
+        <ul class="highlight-list">
+            <li><strong>App 免费体验</strong>：无需注册登录，每天可免费新学 15 词；<strong>所有已学词永久免费复习</strong>，不设隐藏弹窗或假倒计时。</li>
+            <li><strong>星词 Pro 一次买断</strong>：通过 Apple StoreKit 2 一次性购买永久解锁全部 600 词 20 大星座无限新词、考期倒排、掉队重排、锁屏磨耳朵轮播及桌面小组件，包含 V1.x 后续更新，<strong>无自动续费订阅</strong>。具体价格以 App Store 应用内购买页面实际显示为准。</li>
+            <li><strong>免费网页体验版</strong>：访问 <a href="https://star.mateby.com/" target="_blank" rel="noopener">star.mateby.com</a> 可免注册直接体验精选 100 词（10 星座），并通过纯本地 <code>SW1:</code> 同步码将学习进度无损带入 iOS App。</li>
+            <li><strong>隐私与数据</strong>：全部进度保存在设备本地，无广告、无追踪 SDK，支持随时清空本地进度或恢复购买。</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>常见问题</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>需要联网或注册吗？</h3>
+                <p>不需要。600 张插画与 1,800 条音频均已完整内置在 App 内，飞行模式下同样可以背词、听音与练习。</p>
+            </div>
+            <div class="card">
+                <h3>换手机或重装如何恢复买断？</h3>
+                <p>使用同一 Apple 账户打开「我的与同步 → 关于与隐私 → 恢复购买」即可恢复星词 Pro 永久买断权益。</p>
+            </div>
+            <div class="card">
+                <h3>网页版进度怎么导入 App？</h3>
+                <p>在 <code>star.mateby.com</code> 的「同步与考期」页生成 <code>SW1:</code> 同步码，粘贴到 App「我的与同步」页即可无损导入。</p>
+            </div>
+            <div class="card">
+                <h3>每日提醒没弹出怎么办？</h3>
+                <p>请在 iOS 系统「设置 → 通知 → 星词」中确认已允许通知，再回到 App 重新开启每日提醒。</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="support-box">
+    <h2>技术支持与联系我们</h2>
+    <p>如果您遇到使用问题、词义勘误建议或恢复购买疑问，欢迎随时来信：</p>
+    <div class="support-meta">
+        <div>邮箱：<a href="mailto:bo.xu@163.com">bo.xu@163.com</a></div>
+        <div>网页体验版：<a href="https://star.mateby.com/" target="_blank" rel="noopener">https://star.mateby.com/</a></div>
+        <div>隐私政策：<a href="./starword_privacy.html">starword_privacy.html</a></div>
+        <div>使用条款：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 StarWord（星词）· MateBy 出品 · <a href="./starword_privacy.html">隐私政策</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">使用条款</a>
+</footer>
+
+</body>
+</html>
