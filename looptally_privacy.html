@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — LoopTally</title>
+    <meta name="description" content="Privacy Policy for LoopTally, an offline-first crochet and knitting row counter for iOS.">
+    <style>
+        :root {
+            --canvas: #F8F5EF;
+            --surface: #FFFDF9;
+            --surface-sunk: #EFEAE0;
+            --hairline: rgba(34, 30, 27, 0.12);
+            --ink: #221E1B;
+            --ink-secondary: #5D554E;
+            --ink-muted: #6F665E;
+            --accent-fill: #8B3B59;
+            --accent-text: #7A324D;
+            --sage: #3B634C;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #1A1715;
+                --surface: #24201D;
+                --surface-sunk: #2E2925;
+                --hairline: rgba(245, 241, 235, 0.12);
+                --ink: #F5F1EB;
+                --ink-secondary: #BDB4AA;
+                --ink-muted: #A3998F;
+                --accent-fill: #8B3B59;
+                --accent-text: #E29AB4;
+                --sage: #7EB595;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--ink);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 32px 20px 64px;
+            -webkit-font-smoothing: antialiased;
+        }
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .eyebrow {
+            font-size: 0.875rem;
+            color: var(--ink-muted);
+            margin: 0 0 6px;
+        }
+        h1 {
+            font-size: 2rem;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin: 0 0 10px;
+        }
+        .summary {
+            color: var(--ink-secondary);
+            margin: 0;
+            font-size: 1rem;
+        }
+        section {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 10px;
+            letter-spacing: -0.01em;
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--ink-secondary);
+        }
+        p:last-child, ul:last-child {
+            margin-bottom: 0;
+        }
+        ul {
+            margin: 0 0 12px;
+            padding-left: 20px;
+            color: var(--ink-secondary);
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        li:last-child {
+            margin-bottom: 0;
+        }
+        strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.9em;
+            background-color: var(--surface-sunk);
+            color: var(--ink);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        a {
+            color: var(--accent-text);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+        a:hover {
+            opacity: 0.85;
+        }
+        .facts {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+        .facts th, .facts td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--hairline);
+            vertical-align: top;
+        }
+        .facts tr:last-child th, .facts tr:last-child td {
+            border-bottom: none;
+        }
+        .facts th {
+            width: 34%;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .facts td {
+            color: var(--ink-secondary);
+            word-break: break-word;
+        }
+        footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+            color: var(--ink-muted);
+            font-size: 0.875rem;
+            text-align: center;
+        }
+        footer nav {
+            margin-bottom: 8px;
+        }
+        footer nav a {
+            margin: 0 10px;
+        }
+        @media (max-width: 520px) {
+            body { padding: 20px 14px 48px; }
+            section { padding: 16px 18px; }
+            h1 { font-size: 1.65rem; }
+            .facts th { width: 42%; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <p class="eyebrow">Apple Developer Team 92N8C7L95T · iOS App Privacy</p>
+        <h1>LoopTally Privacy Policy</h1>
+        <p class="summary">LoopTally stores all projects, row counts, notes, and photos locally on your device. There are no accounts, no ads, and no tracking SDKs.</p>
+    </header>
+
+    <section>
+        <h2>1. Summary</h2>
+        <p>This Privacy Policy explains how <strong>LoopTally</strong> (Bundle ID <code>com.weile.appfactory.looptally</code>) handles data on your iPhone. We do not operate servers for LoopTally, we do not require sign-in, and we do not collect, sell, or transmit your personal data or craft projects.</p>
+    </section>
+
+    <section>
+        <h2>2. On-Device Storage</h2>
+        <p>Everything you create inside LoopTally stays on your device inside the app's private Application Support sandbox:</p>
+        <ul>
+            <li><strong>Projects, Counters &amp; Preferences</strong>: Stored atomically as local JSON in <code>Library/Application Support/LoopTally/workspace.json</code> with a last-known-good backup copy in <code>workspace.bak.json</code>.</li>
+            <li><strong>Project Photos (Optional, Pro)</strong>: Photos you choose through the system iOS photo picker are compressed to JPEG and saved locally under <code>Library/Application Support/LoopTally/Photos/&lt;uuid&gt;.jpg</code>. LoopTally never uploads your photos anywhere and removes the local file when you delete a photo or project.</li>
+            <li><strong>Review Prompt State</strong>: Standard <code>UserDefaults</code> stores only two local keys (<code>looptally.review.lastPromptTimestamp</code> and <code>looptally.review.promptedVersion</code>) to avoid repeating Apple's in-app rating prompt (Privacy Manifest reason <code>CA92.1</code>).</li>
+            <li><strong>Device Backups</strong>: Standard iOS device backups (such as iCloud Backup or encrypted Finder backups managed by your Apple Account settings) may include app sandbox files according to your own iOS settings.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. No Accounts, Ads, or Tracking</h2>
+        <ul>
+            <li><strong>No accounts</strong>: You do not register, sign in, or share an email address to use LoopTally.</li>
+            <li><strong>No ads</strong>: The app displays no third-party advertisements.</li>
+            <li><strong>No analytics or tracking SDKs</strong>: LoopTally declares <code>NSPrivacyCollectedDataTypes = []</code> and <code>NSPrivacyTracking = false</code> in its Apple Privacy Manifest (<code>PrivacyInfo.xcprivacy</code>).</li>
+            <li><strong>Audio &amp; haptics</strong>: Optional click sounds use local bundled audio in <code>.ambient</code> mode (mixing with your podcasts or music) and never access the microphone.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>4. In-App Purchases &amp; Subscriptions</h2>
+        <p>Optional Pro access is processed exclusively by <strong>Apple</strong> through <strong>StoreKit 2</strong>. We never receive your payment card or billing details. Subscription Group ID: <code>3D84A6E28D11</code>.</p>
+        <table class="facts">
+            <tr>
+                <th>Yearly Subscription</th>
+                <td><code>com.weile.appfactory.looptally.pro.yearly</code> — Auto-renewable yearly subscription. <strong>No free trial</strong> is offered.</td>
+            </tr>
+            <tr>
+                <th>Lifetime Unlock</th>
+                <td><code>com.weile.appfactory.looptally.pro.lifetime</code> — One-time non-consumable purchase with no recurring billing.</td>
+            </tr>
+            <tr>
+                <th>Pricing &amp; Payment</th>
+                <td>Actual regional pricing is shown in the app from the App Store before confirmation. Payment is charged to your Apple Account at confirmation of purchase.</td>
+            </tr>
+            <tr>
+                <th>Auto-Renewal &amp; Cancellation</th>
+                <td>Yearly subscriptions automatically renew unless canceled at least 24 hours before the end of the current period. Your Apple Account is charged for renewal within 24 hours prior to period end. Manage or cancel anytime in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</td>
+            </tr>
+            <tr>
+                <th>Terms of Use (EULA)</th>
+                <td><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></td>
+            </tr>
+        </table>
+        <p style="margin-top: 12px;">Pro entitlements are verified directly through Apple StoreKit 2 and are decoupled from local project files. Resetting or deleting local data does not erase your Apple Account purchase.</p>
+    </section>
+
+    <section>
+        <h2>5. Exports &amp; Sharing</h2>
+        <p>When you choose to export a raw JSON backup, CSV table, or 1-page PDF project summary, LoopTally writes a temporary file and opens the standard iOS Share Sheet. Where the exported file goes is entirely up to you.</p>
+    </section>
+
+    <section>
+        <h2>6. Deleting Your Data</h2>
+        <ul>
+            <li><strong>Reset inside the app</strong>: Go to <strong>Me &gt; Reset All Local Data</strong> to delete all local projects, rows, notes, and photos. Your Apple Account Pro purchase remains unaffected.</li>
+            <li><strong>Uninstall the app</strong>: Deleting LoopTally from your device removes its local sandbox files and photos.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>7. Children's Privacy</h2>
+        <p>LoopTally is a general-audience craft utility. Because the app collects no personal information and contains no accounts, chat, or third-party tracking, it does not knowingly gather personal data from children.</p>
+    </section>
+
+    <section>
+        <h2>8. Policy Updates &amp; Contact</h2>
+        <p>If this policy changes in a future update, the revised version will be posted at this address with an updated date.</p>
+        <p>Questions about privacy or support can be sent to <a href="mailto:bo.xu@163.com">bo.xu@163.com</a> (Developer Team <code>92N8C7L95T</code>).</p>
+    </section>
+
+    <footer>
+        <nav>
+            <a href="looptally_intro.html">App Guide &amp; Support</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+            <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>
+        </nav>
+        <p>LoopTally v1.0.0 · Last updated: December 25, 2026</p>
+    </footer>
+</main>
+</body>
+</html>

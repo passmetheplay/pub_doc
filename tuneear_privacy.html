@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TuneEar</title>
+  <meta name="description" content="Privacy Policy for TuneEar, an offline real-time DSP ear-training app for iOS." />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #1C1B18;
+      --ink-secondary: #57534A;
+      --ink-muted: #666157;
+      --brass: #824B0C;
+      --brass-fill: #8F540E;
+      --line: rgba(28, 27, 24, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1B1A18;
+        --ink: #F3F0E9;
+        --ink-secondary: #B6B0A4;
+        --ink-muted: #948E82;
+        --brass: #E5A955;
+        --brass-fill: #E0A24C;
+        --line: rgba(243, 240, 233, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 13px;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: var(--ink-secondary); }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink-secondary); }
+    li { margin-bottom: 8px; }
+    li:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 600; }
+    a { color: var(--brass); text-decoration: none; border-bottom: 1px solid currentColor; }
+    a:hover { opacity: 0.85; }
+    .meta {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">com.weile.appfactory.tuneear</div>
+      <h1>TuneEar — Privacy Policy</h1>
+      <p class="subtitle">Offline-first ear training. Zero accounts, zero tracking, zero ads.</p>
+    </header>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <p>TuneEar is built to work entirely on your device. We do not collect, transmit, sell, or share personal information. There are no user accounts, no third-party advertising networks, and no analytics or crash-tracking SDKs inside the app.</p>
+    </section>
+
+    <section class="card">
+      <h2>Local On-Device Storage Only</h2>
+      <p>All app data is stored locally on your iPhone or iPad inside the app sandbox:</p>
+      <ul>
+        <li><strong>Training history &amp; preferences</strong>: Daily challenge records, drill results, streaks, weak-spot review queue, default timbre, concert pitch calibration (440 / 442 / 432 Hz), appearance mode, and sound/haptic preferences are saved in a versioned local JSON file (<span class="mono">Application Support</span>).</li>
+        <li><strong>Daily quota anchor</strong>: The local count for the daily Micro-Cent Pitch Duel limit is kept on-device in the iOS Keychain (<span class="mono">AfterFirstUnlockThisDeviceOnly</span>) and is not transmitted anywhere.</li>
+        <li><strong>No cloud sync or servers</strong>: TuneEar does not operate a backend server or upload your training data.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Permissions</h2>
+      <ul>
+        <li><strong>Microphone</strong>: Not requested and not used. All tones are synthesized locally via Apple <span class="mono">AVAudioEngine</span>.</li>
+        <li><strong>Photo Library (Add Only)</strong>: Used only if you explicitly choose to save an exported score-card image to your Photos.</li>
+        <li><strong>Tracking</strong>: Disabled (<span class="mono">NSPrivacyTracking = false</span>). We do not track users across apps or websites.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>In-App Purchases &amp; Subscriptions</h2>
+      <p>Optional upgrades (<strong>TuneEar Pro Yearly</strong> auto-renewable subscription and <strong>TuneEar Pro Lifetime</strong> one-time purchase) are processed directly by Apple through <strong>StoreKit 2</strong>. Apple manages payment details, billing, renewals, refunds, and subscription status under Apple's own privacy policy and terms. TuneEar never receives your payment card information.</p>
+      <p>Review the applicable Terms of Use (Apple Standard EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Educational Scope</h2>
+      <p>TuneEar is an educational ear-training and pitch-perception practice tool for musicians and learners. It is not a medical device and does not diagnose, measure, or treat hearing loss or any medical condition.</p>
+    </section>
+
+    <section class="card">
+      <h2>Data Export &amp; Deletion</h2>
+      <ul>
+        <li><strong>Export</strong>: You can export your training history as a local JSON file anytime from <strong>Me → Data → Export Training Data</strong>.</li>
+        <li><strong>In-app reset</strong>: You can erase streaks, history, and weak-spot data anytime from <strong>Me → Data → Reset All Data</strong> (this does not cancel active App Store subscriptions or remove purchased entitlements).</li>
+        <li><strong>Uninstall</strong>: Deleting TuneEar from your device removes its local app container data managed by iOS.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Children's Privacy</h2>
+      <p>TuneEar is suitable for a general audience and does not knowingly collect personal information from anyone, including children under 13.</p>
+    </section>
+
+    <section class="card">
+      <h2>Changes &amp; Contact</h2>
+      <p>If this policy is updated, the revision date below will change accordingly. For privacy or support questions, contact us by email:</p>
+      <ul>
+        <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+        <li>Product &amp; Support: <a href="https://passmetheplay.github.io/pub_doc/tuneear_intro.html">TuneEar Overview</a></li>
+      </ul>
+    </section>
+
+    <footer class="meta">
+      <span>Last updated: December 26, 2026</span>
+      <span>Developer Team: <span class="mono">92N8C7L95T</span></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeckReset — Posture &amp; Shoulder Mobility</title>
+    <meta name="description" content="Guided 2 to 8 minute neck, shoulder, and upper-back mobility routines with bespoke vector pose silhouettes, a front/back tension body map, and 100% on-device privacy.">
+    <style>
+        :root {
+            --bg-primary: #F8F5F1;
+            --surface: #FFFFFF;
+            --surface-tint: #F3ECE5;
+            --track: #E7DFD6;
+            --hairline: rgba(35, 31, 29, 0.10);
+            --text-primary: #231F1D;
+            --text-secondary: #5B524C;
+            --text-muted: #6B6059;
+            --accent-fill: #8F4A2E;
+            --accent-text: #7B3D24;
+            --accent-soft: #F3E8E2;
+            --relief-green: #3E6249;
+            --tension-mod: #7A4E16;
+            --tension-high: #8B2E24;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.62;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .hero {
+            padding: 48px 0 36px;
+            text-align: center;
+            border-bottom: 1px solid var(--hairline);
+        }
+        .mark {
+            width: 84px;
+            height: 84px;
+            border-radius: 20px;
+            background: var(--accent-fill);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .mark svg {
+            width: 56px;
+            height: 56px;
+        }
+        .hero h1 {
+            font-size: 2.25rem;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin: 0 0 8px;
+            color: var(--text-primary);
+        }
+        .hero .subtitle {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: var(--accent-text);
+            margin: 0 0 14px;
+        }
+        .hero .lead {
+            max-width: 560px;
+            margin: 0 auto;
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+        }
+        .meta-line {
+            margin-top: 18px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        main {
+            padding: 28px 0 40px;
+        }
+        section {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 1.25rem;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+            margin: 0 0 12px;
+            color: var(--text-primary);
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+        p:last-child { margin-bottom: 0; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .item {
+            padding-top: 12px;
+            border-top: 1px solid var(--hairline);
+        }
+        .item h3 {
+            font-size: 0.98rem;
+            margin: 0 0 4px;
+            color: var(--text-primary);
+        }
+        .item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--hairline);
+            vertical-align: top;
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        tr:last-child td { border-bottom: none; }
+        .tier-free {
+            color: var(--relief-green);
+            font-weight: 600;
+        }
+        .tier-pro {
+            color: var(--accent-text);
+            font-weight: 600;
+        }
+        .num { font-variant-numeric: tabular-nums; }
+        .disclaimer-box {
+            border-left: 3px solid var(--accent-fill);
+            padding: 2px 0 2px 16px;
+            margin: 12px 0 16px;
+        }
+        .citations {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .citations li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--hairline);
+            font-size: 0.91rem;
+            color: var(--text-secondary);
+        }
+        .citations li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .citations strong {
+            color: var(--text-primary);
+        }
+        .billing-list {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+        .billing-list li { margin-bottom: 6px; }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        a:hover { opacity: 0.82; }
+        .support-band {
+            background: var(--accent-fill);
+            color: #FFFFFF;
+            padding: 32px 20px;
+            text-align: center;
+        }
+        .support-band h2 {
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+        .support-band p {
+            color: #F8F5F1;
+            max-width: 540px;
+            margin: 0 auto 14px;
+        }
+        .support-band a {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .support-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.94rem;
+        }
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.875em;
+            background: var(--surface-tint);
+            color: var(--text-primary);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+            .hero { padding: 36px 0 28px; }
+            .hero h1 { font-size: 1.875rem; }
+            section { padding: 18px; }
+            th:nth-child(3), td:nth-child(3) { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="wrap">
+            <div class="mark" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#F8F5F1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 18C38 18 33 27 33 38C33 49 40 57 50 57C60 57 67 49 67 38C67 27 62 18 50 18Z"/>
+                    <path d="M40 56C40 66 36 70 25 74C18 76.5 16 82 16 88"/>
+                    <path d="M60 56C60 66 64 70 75 74C82 76.5 84 82 84 88"/>
+                    <path d="M35 76C42 77 46 81 50 81C54 81 58 77 65 76"/>
+                </svg>
+            </div>
+            <h1>NeckReset</h1>
+            <p class="subtitle">Posture &amp; Shoulder Mobility</p>
+            <p class="lead">Quiet 2 to 8 minute guided routines for your neck, shoulders, and upper back—with bespoke anatomical pose silhouettes, automatic left/right transitions, and a front/back tension body map.</p>
+            <p class="meta-line">iPhone (iOS 17.0+) · Version 1.0.0 · 100% On-Device &amp; Offline · Zero Accounts · Zero Ads</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <section>
+                <h2>Built for Calm Desk Breaks</h2>
+                <p>No onboarding questionnaire, no login wall, and no social feed. Launch straight into your routines library and start a session in one tap.</p>
+                <div class="grid">
+                    <div class="item">
+                        <h3>10 Original Vector Pose Silhouettes</h3>
+                        <p>Organized across Neck (4), Shoulders (4), and Thoracic (2) with clear posture cues, breathing guidance, and comfort reminders. Includes 30-second practice holds per side.</p>
+                    </div>
+                    <div class="item">
+                        <h3>Calm Guided Mobility Player</h3>
+                        <p>Monotonic countdown ring with tabular-digit readouts, gentle fade-envelope chimes that mix with podcasts or music, optional haptics, automatic 3-second left-to-right cues, and pause-on-interrupt protection.</p>
+                    </div>
+                    <div class="item">
+                        <h3>Front &amp; Back Tension Body Map</h3>
+                        <p>Rate 7 upper-body zones on a 1–5 color-blind-safe scale (hue, number, and label). Deterministic matching suggests an appropriate routine and tracks post-session tension shifts.</p>
+                    </div>
+                    <div class="item">
+                        <h3>Progress &amp; Local Privacy</h3>
+                        <p>This week and All time totals, 7-day daily mobility bar chart, scrollable session log, and System / Light / Dark appearance—stored strictly on your iPhone.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Guided Routines &amp; Custom Sequences</h2>
+                <p>Every routine's total hold duration equals the exact sum of its active left/right pose segments.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Routine</th>
+                            <th>Duration</th>
+                            <th>Structure</th>
+                            <th>Access</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>2-Min Desk Reset</strong></td>
+                            <td class="num">2 min (120s)</td>
+                            <td class="num">4 poses · 5 segments</td>
+                            <td><span class="tier-free">Free forever</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>5-Min Tech-Neck</strong></td>
+                            <td class="num">5 min (300s)</td>
+                            <td class="num">6 poses · 9 segments</td>
+                            <td><span class="tier-free">Free forever</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Morning Thoracic Open</strong></td>
+                            <td class="num">4 min (240s)</td>
+                            <td class="num">5 poses · 7 segments</td>
+                            <td><span class="tier-pro">Pro</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upper Trap Release</strong></td>
+                            <td class="num">5 min (300s)</td>
+                            <td class="num">5 poses · 7 segments</td>
+                            <td><span class="tier-pro">Pro</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Evening Unwind</strong></td>
+                            <td class="num">6 min (360s)</td>
+                            <td class="num">6 poses · 9 segments</td>
+                            <td><span class="tier-pro">Pro</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deep Posture Flow</strong></td>
+                            <td class="num">8 min (480s)</td>
+                            <td class="num">8 poses · 12 segments</td>
+                            <td><span class="tier-pro">Pro</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Custom Sequence Builder</strong></td>
+                            <td class="num">15s – 900s</td>
+                            <td class="num">1–10 poses · 15/20/30/45s</td>
+                            <td><span class="tier-pro">Pro</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Transparent Pricing &amp; StoreKit 2 Terms</h2>
+                <p>Core functionality—including <strong>2-Min Desk Reset</strong>, <strong>5-Min Tech-Neck</strong>, the full Front/Back tension body map, all 10 pose guides, and Progress tracking—stays free forever.</p>
+                <p>Optional <strong>NeckReset Pro</strong> unlocks the 4 longer routines, the Custom Sequence builder, and direct launch of Pro-matched recommendations from the tension map:</p>
+                <ul class="billing-list">
+                    <li><strong>Lifetime (Non-Consumable):</strong> Reference US price <code>$34.99</code> one-time payment. Never renews. Verified on-device via StoreKit 2 <code>Transaction.currentEntitlements</code>.</li>
+                    <li><strong>Yearly (Auto-Renewable Subscription):</strong> Reference US price <code>$19.99 / year</code>. No introductory trial offer is attached.</li>
+                    <li><strong>Local Pricing:</strong> Reference prices above are shown for US storefront transparency only; your exact local currency price is displayed on the App Store purchase screen before confirmation.</li>
+                    <li><strong>Payment &amp; Auto-Renewal:</strong> Payment is charged to your Apple Account at confirmation of purchase. The Yearly subscription automatically renews unless canceled at least 24 hours before the end of the current period; your account is charged for renewal within 24 hours prior to period end.</li>
+                    <li><strong>Manage or Cancel:</strong> Go to <strong>Settings &gt; Apple Account &gt; Subscriptions</strong> on your iPhone anytime. You can also restore previous purchases from the NeckReset Pro screen.</li>
+                </ul>
+                <p style="margin-top: 12px;">Governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> and our <a href="./neckreset_privacy.html">Privacy Policy</a>.</p>
+            </section>
+
+            <section>
+                <h2>General Wellness Notice &amp; Peer-Reviewed Citations</h2>
+                <div class="disclaimer-box">
+                    <p><strong>General wellness mobility tool — not physical therapy or medical treatment.</strong> NeckReset provides gentle stretching and posture breaks for everyday comfort. It is not medical advice, diagnosis, or treatment. Stop immediately if you feel sharp pain, numbness, dizziness, or radiating symptoms, and consult a qualified clinician.</p>
+                </div>
+                <p>The following peer-reviewed publications inform general workplace mobility and neck/shoulder movement principles referenced inside the app (<strong>Progress &gt; Wellness &amp; Citations</strong>):</p>
+                <ol class="citations">
+                    <li>
+                        <strong>Andersen LL et al. (2011)</strong> — <em>Effectiveness of small daily amounts of progressive resistance training for frequent neck/shoulder pain: randomised controlled trial.</em> <em>Pain.</em>
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/21177034/" target="_blank" rel="noopener noreferrer">PMID: 21177034</a>
+                    </li>
+                    <li>
+                        <strong>Tunwattanapong P, Kongkasuwan R &amp; Kuptniratsaikul V (2016)</strong> — <em>The effectiveness of a neck and shoulder stretching exercise program among office workers with neck pain: a randomized controlled trial.</em> <em>Clinical Rehabilitation</em>, 30(1):64–72.
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/25780258/" target="_blank" rel="noopener noreferrer">PMID: 25780258</a> · DOI: <code>10.1177/0269215515575747</code>
+                    </li>
+                    <li>
+                        <strong>Shariat A et al. (2018)</strong> — <em>Effects of stretching exercise training and ergonomic modifications on musculoskeletal discomforts of office workers: a randomized controlled trial.</em> <em>Brazilian Journal of Physical Therapy</em>, 22(2):144–153.
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/28939263/" target="_blank" rel="noopener noreferrer">PMID: 28939263</a> · DOI: <code>10.1016/j.bjpt.2017.09.003</code>
+                    </li>
+                    <li>
+                        <strong>Kim DH, Kim CJ &amp; Son SM (2018)</strong> — <em>Neck Pain in Adults with Forward Head Posture: Effects of Craniovertebral Angle and Cervical Range of Motion.</em> <em>Osong Public Health and Research Perspectives.</em>
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/30584494/" target="_blank" rel="noopener noreferrer">PMID: 30584494</a> · DOI: <code>10.24171/j.phrp.2018.9.6.04</code>
+                    </li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <div class="support-band">
+        <div class="wrap">
+            <h2>Support &amp; Contact</h2>
+            <p>Questions about NeckReset, accessibility, purchases, or feedback? Reach us directly by email.</p>
+            <div class="support-links">
+                <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>
+                <a href="./neckreset_privacy.html">Privacy Policy</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Terms of Use (Apple EULA)</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 NeckReset · Bundle ID: <code>com.weile.neckreset</code> · Team: <code>92N8C7L95T</code> · Last updated: December 26, 2026</p>
+    </footer>
+</body>
+</html>

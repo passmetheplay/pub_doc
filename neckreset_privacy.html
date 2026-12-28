@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — NeckReset</title>
+    <meta name="description" content="Privacy policy for NeckReset, an on-device general wellness neck, shoulder, and upper-back mobility app for iPhone.">
+    <style>
+        :root {
+            --bg-primary: #F8F5F1;
+            --surface: #FFFFFF;
+            --surface-tint: #F3ECE5;
+            --hairline: rgba(35, 31, 29, 0.10);
+            --text-primary: #231F1D;
+            --text-secondary: #5B524C;
+            --text-muted: #6B6059;
+            --accent-fill: #8F4A2E;
+            --accent-text: #7B3D24;
+            --relief-green: #3E6249;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            margin: 0;
+            padding: 32px 20px 56px;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        header {
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--accent-fill);
+            margin-bottom: 28px;
+        }
+        .eyebrow {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent-text);
+            margin: 0 0 8px;
+        }
+        h1 {
+            font-size: 2rem;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 0 0 10px;
+            color: var(--text-primary);
+        }
+        .meta {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+        }
+        .summary-card p {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+        .summary-card strong {
+            color: var(--relief-green);
+        }
+        section {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 1.1875rem;
+            line-height: 1.28;
+            margin: 0 0 10px;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+        p:last-child { margin-bottom: 0; }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+        li { margin-bottom: 8px; }
+        li:last-child { margin-bottom: 0; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.875em;
+            background: var(--surface-tint);
+            color: var(--text-primary);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        a:hover { opacity: 0.82; }
+        .footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 480px) {
+            body { padding: 24px 16px 40px; }
+            section, .summary-card { padding: 18px; }
+            h1 { font-size: 1.625rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <p class="eyebrow">NeckReset · Privacy</p>
+            <h1>NeckReset — Privacy Policy</h1>
+            <p class="meta">Bundle ID: <code>com.weile.neckreset</code> · Apple Developer Team: <code>92N8C7L95T</code> · iPhone (iOS 17.0+)</p>
+        </header>
+
+        <div class="summary-card">
+            <p><strong>Short version:</strong> NeckReset works completely offline with no accounts, no cloud sync, no advertising, and no third-party tracking SDKs. Your sessions, tension ratings, custom sequences, and preferences stay strictly on your iPhone.</p>
+        </div>
+
+        <section>
+            <h2>1. Local Data Only</h2>
+            <p>All app data created by NeckReset is stored exclusively on your device:</p>
+            <ul>
+                <li><strong>Practice history, tension check-ins, and custom sequences:</strong> Saved locally inside the app container at <code>Application Support/NeckReset/progress.json</code> using atomic local file writes.</li>
+                <li><strong>App preferences:</strong> Stored locally in <code>UserDefaults</code> (Apple Privacy Manifest reason <code>CA92.1</code>), including transition chime toggle, haptic cues toggle, left/right cue toggle, appearance mode (System, Light, or Dark), and your last selected tension map side (Front or Back).</li>
+            </ul>
+            <p>We do not operate servers or cloud storage for NeckReset, so this data is never transmitted to us.</p>
+        </section>
+
+        <section>
+            <h2>2. No Accounts &amp; No Personal Data Collection</h2>
+            <p>NeckReset does not ask you to register, sign in, or share your name, email address, location, contacts, photos, camera, microphone, or HealthKit records. In Apple's App Privacy manifest (<code>PrivacyInfo.xcprivacy</code>), NeckReset declares <code>NSPrivacyCollectedDataTypes = []</code> and <code>NSPrivacyTracking = false</code>.</p>
+        </section>
+
+        <section>
+            <h2>3. No Ads or Third-Party Tracking SDKs</h2>
+            <p>NeckReset displays no third-party advertisements and integrates no analytics, crash-telemetry, or advertising SDKs that track you across other apps or websites.</p>
+        </section>
+
+        <section>
+            <h2>4. Optional In-App Purchases (StoreKit 2)</h2>
+            <p>Optional purchases (NeckReset Pro Lifetime and NeckReset Pro Yearly) are processed directly by <strong>Apple</strong> through <strong>StoreKit 2</strong>. Purchase verification occurs on-device via Apple-signed transactions. We never receive your payment card details, billing address, or Apple Account password. Apple's handling of purchase data is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a> and the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>.</p>
+        </section>
+
+        <section>
+            <h2>5. External Links</h2>
+            <p>If you choose to tap a link inside <strong>Progress &gt; Wellness &amp; Citations</strong> (PubMed research citations on <code>pubmed.ncbi.nlm.nih.gov</code>), Privacy Policy, or Terms of Use, those pages open via Safari View / your browser. Standard web requests made by your browser are governed by the destination site's own privacy policy. NeckReset never attaches app data or identifiers to those links.</p>
+        </section>
+
+        <section>
+            <h2>6. Deleting Your Data</h2>
+            <ul>
+                <li><strong>In-app reset:</strong> Open <strong>Progress &gt; Reset progress</strong> and confirm in the alert to delete all locally stored session history and tension check-ins immediately. Your Pro entitlement, preferences, and custom sequences are preserved.</li>
+                <li><strong>Uninstall:</strong> Removing NeckReset from your iPhone permanently deletes all locally stored app files and preferences managed by iOS.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>7. General Wellness Scope &amp; Non-Medical Notice</h2>
+            <p>NeckReset is a general wellness mobility tool designed for gentle everyday stretching and posture breaks. It is not physical therapy, medical advice, diagnosis, or treatment, and it does not collect clinical or diagnostic health records. Stop immediately if you experience sharp pain, numbness, dizziness, or radiating symptoms, and consult a qualified clinician.</p>
+        </section>
+
+        <section>
+            <h2>8. Children's Privacy</h2>
+            <p>NeckReset is designed for a general adult and desk-worker audience. Because the app collects no personal information from any user, it does not knowingly collect personal data from children under 13 (or the applicable age in your jurisdiction).</p>
+        </section>
+
+        <section>
+            <h2>9. Changes to This Policy</h2>
+            <p>If future versions of NeckReset introduce features that change how data is handled, this page will be updated prior to release with a revised "Last updated" date below.</p>
+        </section>
+
+        <section>
+            <h2>10. Contact Us</h2>
+            <p>For privacy questions, support inquiries, or feedback regarding NeckReset:</p>
+            <ul>
+                <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+                <li>Developer Team ID: <code>92N8C7L95T</code></li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="./neckreset_intro.html">About &amp; Support</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Terms of Use (Apple EULA)</a>
+                <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>
+            </div>
+            <p>Last updated: December 26, 2026 · NeckReset (<code>com.weile.neckreset</code>) · Team <code>92N8C7L95T</code></p>
+        </footer>
+    </div>
+</body>
+</html>

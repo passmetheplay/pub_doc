@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プライバシーポリシー / Privacy Policy - ITPassGo</title>
+    <meta name="description" content="ITPassGo（iOS）のプライバシーポリシー。オンデバイス保存・アカウント不要・広告およびトラッキングSDKなし。">
+    <style>
+        :root {
+            --bg-canvas: #F4F6F8;
+            --bg-surface: #FFFFFF;
+            --ink-primary: #17202A;
+            --ink-secondary: #4A5568;
+            --ink-muted: #526070;
+            --line: #DCE2E8;
+            --accent-fill: #197062;
+            --accent-text: #125B50;
+            --accent-tint: #E6F2F0;
+            --warn-text: #9A3412;
+            --warn-bg: #FFF7ED;
+            --warn-line: #FDBA74;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-canvas: #0E1419;
+                --bg-surface: #161E26;
+                --ink-primary: #EBF0F4;
+                --ink-secondary: #A4B4C4;
+                --ink-muted: #8698AA;
+                --line: #283440;
+                --accent-fill: #1B7566;
+                --accent-text: #5AC4B3;
+                --accent-tint: #16302C;
+                --warn-text: #FDBA74;
+                --warn-bg: #261A14;
+                --warn-line: #7C3D1A;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px 16px 48px;
+            background: var(--bg-canvas);
+            color: var(--ink-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 32px 24px;
+        }
+        @media (min-width: 640px) {
+            main { padding: 40px 44px; }
+        }
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+            margin-bottom: 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--accent-tint);
+            color: var(--accent-text);
+            font-weight: 600;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            color: var(--ink-primary);
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--accent-fill);
+        }
+        .lead {
+            margin: 16px 0 24px;
+            color: var(--ink-secondary);
+            font-size: 0.98rem;
+        }
+        h2 {
+            margin: 28px 0 10px;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: var(--ink-primary);
+        }
+        p { margin: 0 0 12px; color: var(--ink-secondary); font-size: 0.95rem; }
+        ul { margin: 0 0 12px; padding-left: 20px; color: var(--ink-secondary); font-size: 0.95rem; }
+        li { margin-bottom: 6px; }
+        a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.88em;
+            color: var(--ink-primary);
+            background: var(--bg-canvas);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            word-break: break-all;
+        }
+        .note-box {
+            margin: 20px 0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-line);
+            color: var(--warn-text);
+            font-size: 0.9rem;
+        }
+        .note-box strong { color: inherit; }
+        .en-summary {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+        }
+        footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+    </style>
+</head>
+<body>
+<main>
+    <div class="meta-bar">
+        <span class="badge">ITPassGo</span>
+        <span>Bundle: com.weile.appfactory.itpassgo</span>
+        <span>Team: 92N8C7L95T</span>
+    </div>
+
+    <h1>ITPassGo プライバシーポリシー</h1>
+    <p class="lead">本ポリシーは、iOSアプリ「ITPassGo」（以下「本アプリ」）における情報の取り扱いについて説明するものです。本アプリはオフライン完結型の学習ツールとして設計されており、利用者の個人情報を収集・送信しません。</p>
+
+    <h2>1. オンデバイス保存のみ（外部送信なし）</h2>
+    <p>解答履歴、分野別正答数、まちがい復習キュー、ブックマーク、IT略語の間隔反復（SRS）進捗、ミニ模試の記録、試験目標日、通知時刻、外観・効果音・触覚フィードバックなどの設定は、すべてお使いの端末内（<code>Application Support/ITPassGo/progress_v1.json</code> および標準の <code>UserDefaults</code>）にのみ保存されます。当社サーバーや外部クラウドへ自動送信されることはありません。</p>
+
+    <h2>2. アカウント登録不要・トラッキングゼロ</h2>
+    <ul>
+        <li>本アプリはアカウント作成やログインを必要としません。</li>
+        <li>第三者による広告SDK、行動追跡SDK、解析SDKは組み込んでいません（App Privacy における <code>NSPrivacyTracking = false</code>）。</li>
+        <li>外部の生成AI APIへ入力データや学習履歴を送信する機能は備えていません。</li>
+    </ul>
+
+    <h2>3. ローカル通知（任意）</h2>
+    <p>「毎日のリマインド」機能をオンにした場合のみ、iOS の通知権限（<code>UNUserNotificationCenter</code>）をリクエストし、端末内でローカル通知をスケジュールします。通知スケジュールや利用状況が外部へ送信されることはありません。</p>
+
+    <h2>4. データの書き出しと削除</h2>
+    <ul>
+        <li><strong>JSON書き出し</strong>：設定画面の「学習データを書き出す」操作を行ったときのみ、端末内に学習進捗のJSONファイル（個人情報・課金情報を含みません）を生成し、OS標準の共有シート経由で利用者が選択した先へ共有できます。</li>
+        <li><strong>アプリ内初期化</strong>：設定画面の「学習データを初期化」から、学習記録を削除できます（購入済みの Pro 権利および表示設定は保持されます）。</li>
+        <li><strong>アンインストール</strong>：本アプリを端末から削除すると、端末内に保存されたすべてのアプリデータも削除されます。</li>
+    </ul>
+
+    <h2>5. アプリ内課金およびサブスクリプション（StoreKit 2）</h2>
+    <p>本アプリの任意購入は、Apple が提供する StoreKit 2 を通じて処理されます。クレジットカード等の決済情報は開発者には共有されず、Apple のプライバシーポリシーおよび利用規約に従って処理されます。</p>
+    <ul>
+        <li><code>com.weile.appfactory.itpassgo.pro.yearly</code> — ITPassGo Pro 年額プラン（自動更新サブスクリプション・1年更新・<strong>無料期間なし</strong>）</li>
+        <li><code>com.weile.appfactory.itpassgo.pro.lifetime</code> — ITPassGo Pro 買い切り（非消耗型・一度きりの購入・自動更新なし）</li>
+    </ul>
+    <p>年額プランの販売価格・通貨は App Store およびアプリ内購入画面に動的に表示されます。購入確認時に Apple Account へ請求され、現在の期間終了の24時間前までに自動更新をオフにしない限り毎年自動更新されます。購入後は「設定」＞「Apple Account」＞「サブスクリプション」から管理・解約できます。</p>
+    <p>利用規約（Apple 標準 EULA）：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a></p>
+
+    <h2>6. 利用対象および年齢について</h2>
+    <p>本アプリは、ITパスポート試験の合格を目指す社会人・学生など一般利用者向けの学習教材です。利用者の年齢情報や個人識別情報を収集しません。</p>
+
+    <div class="note-box">
+        <strong>独立教材に関する免責事項</strong>：ITPassGo は独立して開発された学習アプリであり、独立行政法人情報処理推進機構（IPA）とは提携・承認・後援の関係にありません。収録問題はシラバス Ver.6.5 に基づくオリジナル問題であり、公式の過去問題そのものではありません。推定スコア（簡易換算）は本番試験の IRT 採点結果と異なります。
+    </div>
+
+    <h2>7. 改定とお問い合わせ</h2>
+    <p>本ポリシーは必要に応じて更新されることがあります。最新の更新日はページ下部に記載します。プライバシーに関するご質問は下記までご連絡ください。</p>
+    <ul>
+        <li>メール：<a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+        <li>アプリ紹介・サポート：<a href="https://passmetheplay.github.io/pub_doc/itpassgo_intro.html">https://passmetheplay.github.io/pub_doc/itpassgo_intro.html</a></li>
+    </ul>
+
+    <section class="en-summary" lang="en">
+        <h2>English Summary</h2>
+        <p><strong>ITPassGo</strong> (Bundle ID: <code>com.weile.appfactory.itpassgo</code>, Team: <code>92N8C7L95T</code>) is an offline-first iOS study app. All study progress, SRS acronym states, mock exam logs, and preferences stay locally on your device (<code>Application Support/ITPassGo/progress_v1.json</code> and <code>UserDefaults</code>, reason <code>CA92.1</code>). There are no accounts, no ads, no third-party analytics or tracking SDKs (<code>NSPrivacyTracking = false</code>), and no external AI data transfers.</p>
+        <p>Optional Pro purchases are processed exclusively by Apple via StoreKit 2: <code>com.weile.appfactory.itpassgo.pro.yearly</code> (auto-renewing annual subscription, <strong>no free trial</strong>) and <code>com.weile.appfactory.itpassgo.pro.lifetime</code> (one-time non-consumable purchase). Live pricing is displayed on the App Store and in-app purchase sheet. Manage or cancel subscriptions at least 24 hours before renewal in Settings &gt; Apple Account &gt; Subscriptions. Terms: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Apple Standard EULA</a>.</p>
+        <p><strong>Disclaimer</strong>: ITPassGo is an independent study app not affiliated with or endorsed by IPA (Information-technology Promotion Agency, Japan). Contact: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>.</p>
+    </section>
+
+    <footer>
+        <span>最終更新日 / Last updated: December 25, 2026</span>
+        <span>Contact: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></span>
+    </footer>
+</main>
+</body>
+</html>

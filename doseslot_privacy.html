@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — DoseSlot</title>
+    <meta name="description" content="Privacy Policy for DoseSlot, an on-device medication and supplement routine tracker for iPhone and iPad.">
+    <style>
+        :root {
+            --canvas: #F7F8FA;
+            --surface: #FFFFFF;
+            --hairline: #E2E7EE;
+            --hairline-inner: #EDF1F5;
+            --ink-primary: #17212B;
+            --ink-secondary: #4A5868;
+            --ink-tertiary: #586675;
+            --accent: #147290;
+            --accent-text: #0F5E78;
+            --warning-text: #9A5A0A;
+            --warning-soft: #FBF2E6;
+            --warning-border: #E6CFAF;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #0F141A;
+                --surface: #171F27;
+                --hairline: #25303B;
+                --hairline-inner: #222D38;
+                --ink-primary: #E9EEF3;
+                --ink-secondary: #A6B4C2;
+                --ink-tertiary: #8292A2;
+                --accent: #166E8B;
+                --accent-text: #68C2DC;
+                --warning-text: #E9B060;
+                --warning-soft: rgba(233, 176, 96, 0.12);
+                --warning-border: rgba(233, 176, 96, 0.30);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--ink-primary);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 24px 16px 48px;
+        }
+        .sheet {
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 32px 28px;
+        }
+        header {
+            border-bottom: 1px solid var(--hairline-inner);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+        }
+        .meta {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--ink-tertiary);
+        }
+        h2 {
+            margin: 28px 0 10px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink-primary);
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--ink-secondary);
+        }
+        ul {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: var(--ink-secondary);
+        }
+        li { margin-bottom: 8px; }
+        strong { color: var(--ink-primary); font-weight: 600; }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .callout {
+            background-color: var(--warning-soft);
+            border: 1px solid var(--warning-border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 20px 0;
+            color: var(--warning-text);
+            font-size: 0.95rem;
+        }
+        .callout strong { color: var(--warning-text); }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86em;
+            color: var(--ink-primary);
+        }
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid var(--hairline-inner);
+            color: var(--ink-tertiary);
+            font-size: 0.875rem;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px 12px 36px; }
+            .sheet { padding: 24px 18px; border-radius: 14px; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<main class="sheet">
+    <header>
+        <h1>DoseSlot Privacy Policy</h1>
+        <p class="meta">Applies to DoseSlot for iPhone and iPad (Bundle ID: <code>com.weile.appfactory.doseslot</code>) · Apple Developer Team <code>92N8C7L95T</code></p>
+    </header>
+
+    <p>DoseSlot is built so that your medication, supplement, and routine records stay private on your own device. We do not run user accounts, cloud databases, analytics pipelines, or advertising networks for DoseSlot.</p>
+
+    <div class="callout">
+        <strong>Not Medical Advice:</strong> DoseSlot is a personal tracking and timing helper only. It does not provide medical advice, diagnosis, treatment, or dosage calculations. Always follow your prescription label and confirm schedules with your pharmacist or clinician.
+    </div>
+
+    <h2>1. On-Device Data Only</h2>
+    <p>All records you create in DoseSlot are stored locally on your device inside the app's sandboxed storage (<code>Application Support/DoseSlot/</code>), protected by iOS file protection (complete protection until first user authentication). Specifically, this includes:</p>
+    <ul>
+        <li><strong>Medications &amp; supplements:</strong> names, doses, shapes, tints, assigned routine slots, refill quantities, thresholds, and personal notes</li>
+        <li><strong>Logs &amp; history:</strong> taken/skipped timestamps, late-log markers, refill history events, and <code>Every N Hours</code> interval courses</li>
+        <li><strong>App preferences &amp; optional PDF header:</strong> routine anchor times, appearance mode, lock-screen privacy toggle, and optional Name, Date of Birth, and Allergies fields that you choose to enter for printing a Medication List PDF</li>
+        <li><strong>Local backup &amp; snapshot files:</strong> an atomic rolling backup (<code>doseslot_state_v1.bak.json</code>) and widget layout snapshot (<code>widget_snapshot_v1.json</code>)</li>
+        <li><strong>App defaults &amp; purchase cache:</strong> minimal preferences in <code>UserDefaults</code> and a verified StoreKit entitlement status cache stored in the iOS Keychain so confirmed Pro purchases remain recognized offline</li>
+    </ul>
+    <p>We do <strong>not</strong> receive, collect, read, transmit, sell, or store any of this information on external servers.</p>
+
+    <h2>2. No Accounts, Ads, Analytics, or Tracking</h2>
+    <ul>
+        <li>DoseSlot requires <strong>no registration, email address, or sign-in</strong>.</li>
+        <li>The app contains <strong>no third-party advertising</strong> and integrates <strong>no analytics, telemetry, crash-reporting, or tracking SDKs</strong>.</li>
+        <li>DoseSlot does not track you across apps or websites and does not share data with data brokers.</li>
+        <li>The app does not request access to HealthKit, Contacts, Photos, Camera, Microphone, or Location.</li>
+    </ul>
+
+    <h2>3. Local Notifications (Strictly Opt-In)</h2>
+    <p>DoseSlot never requests notification permission on first launch. Permission is requested only if you explicitly enable a slot reminder, schedule interval-course reminders, or tap Notifications in the Me tab.</p>
+    <p>All reminders are scheduled locally on your device using Apple's <code>UNUserNotificationCenter</code> (zero remote push servers). You can turn notifications off at any time in iOS Settings, and you can enable <strong>Hide medication names on Lock Screen</strong> inside the widget preview settings so upcoming alerts omit medication names.</p>
+
+    <h2>4. PDF &amp; JSON Exports</h2>
+    <p>When you preview or share a Medication List PDF or export a JSON backup file, the file is generated entirely on your device. JSON backups contain your medications, anchor times, dose logs, refill history, and interval courses, and intentionally exclude purchase tokens. Once you choose to share, print, or save a file using the iOS share sheet, handling of that copy is governed by the destination or service you select.</p>
+
+    <h2>5. In-App Purchases &amp; Subscriptions</h2>
+    <p>Optional upgrades are processed directly by <strong>Apple</strong> through <strong>StoreKit 2</strong>:</p>
+    <ul>
+        <li><code>com.weile.appfactory.doseslot.pro.lifetime</code> — one-time non-consumable purchase (no renewal)</li>
+        <li><code>com.weile.appfactory.doseslot.pro.yearly</code> — auto-renewing yearly subscription (no introductory trial offered)</li>
+    </ul>
+    <p>Current plan prices are displayed inside the app in your local App Store currency before purchase. Payment is charged to your Apple Account upon confirmation. DoseSlot Pro Yearly automatically renews unless turned off at least 24 hours before the end of the current period, and can be managed or canceled anytime in Apple Account Settings. We do not receive your payment card details or billing identity. Terms of Use follow Apple's Standard EULA: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula/</a>.</p>
+
+    <h2>6. Data Retention &amp; Deletion</h2>
+    <ul>
+        <li><strong>In-app reset:</strong> Open <strong>Me → Backup &amp; Export JSON → Reset All Data</strong> to erase all medications, logs, courses, settings, and scheduled local reminders. Confirmed StoreKit Pro entitlements are preserved so you keep what you purchased.</li>
+        <li><strong>Uninstall:</strong> Deleting DoseSlot from your device removes its local app container and stored data via iOS.</li>
+        <li><strong>Your backups:</strong> Any PDF or JSON file you manually saved to Files, Mail, or another app must be deleted in that app or location.</li>
+    </ul>
+
+    <h2>7. Children's Privacy</h2>
+    <p>DoseSlot is designed for adults and general self-tracking audiences. We do not knowingly collect personal information from children under 13 (or the minimum age required in your jurisdiction). If a minor uses the app to help track supplements or routines, a parent or guardian should supervise use and review schedules with a clinician.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>If DoseSlot's data practices change in a future release, we will update this page and revise the date below before the change takes effect.</p>
+
+    <h2>9. Contact &amp; Support</h2>
+    <p>If you have privacy or support questions about DoseSlot, please contact:</p>
+    <ul>
+        <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+        <li>Developer Team: Apple Developer Team <code>92N8C7L95T</code></li>
+        <li>App Support &amp; Overview: <a href="https://passmetheplay.github.io/pub_doc/doseslot_intro.html">doseslot_intro.html</a></li>
+    </ul>
+
+    <p class="footer">Last updated: December 26, 2026 · DoseSlot v1.0.0 · On-device storage only</p>
+</main>
+</body>
+</html>

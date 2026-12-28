@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — FretGrid</title>
+    <meta name="description" content="Privacy Policy for FretGrid, an offline-first interactive guitar fretboard atlas, CAGED map, and interval trainer for iPhone.">
+    <style>
+        :root {
+            --canvas: #FAF8F4;
+            --surface: #FFFFFF;
+            --ink: #1F1B18;
+            --ink-secondary: #5A5149;
+            --ink-muted: #665C52;
+            --accent: #A24A25;
+            --brass: #C49B54;
+            --wood: #3E2A22;
+            --hairline: rgba(31, 27, 24, 0.12);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.72;
+            color: var(--ink);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+        header {
+            border-bottom: 2px solid var(--wood);
+            padding-bottom: 20px;
+            margin-bottom: 32px;
+        }
+        .eyebrow {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin: 0 0 8px;
+        }
+        h1 {
+            font-size: 2rem;
+            line-height: 1.2;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            color: var(--wood);
+            margin: 0 0 8px;
+        }
+        .subtitle {
+            margin: 0;
+            color: var(--ink-secondary);
+            font-size: 1rem;
+        }
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-left: 4px solid var(--brass);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 0 0 32px;
+        }
+        .summary-card p {
+            margin: 0;
+            color: var(--ink-secondary);
+            font-size: 0.96rem;
+        }
+        h2 {
+            font-size: 1.22rem;
+            font-weight: 650;
+            color: var(--wood);
+            margin: 32px 0 10px;
+            letter-spacing: -0.01em;
+        }
+        p {
+            margin: 0 0 14px;
+            color: var(--ink);
+        }
+        ul {
+            margin: 0 0 16px;
+            padding-left: 22px;
+        }
+        li {
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+        a {
+            color: var(--accent);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        footer {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+<main class="wrap">
+    <header>
+        <p class="eyebrow">Legal &amp; Privacy</p>
+        <h1>FretGrid Privacy Policy</h1>
+        <p class="subtitle">Offline-first guitar fretboard atlas, CAGED explorer, and interval trainer for iPhone.</p>
+    </header>
+
+    <div class="summary-card">
+        <p><strong>Short version:</strong> FretGrid stores all practice history and preferences locally on your iPhone. It requires no account, contains no advertisements, integrates no third-party tracking or analytics SDKs, and collects no personal data.</p>
+    </div>
+
+    <h2>1. Local-Only Data Storage</h2>
+    <p>All data created while using FretGrid remains solely on your device:</p>
+    <ul>
+        <li><strong>Practice progress &amp; mastery heatmap:</strong> Saved locally inside the app's private Application Support directory (<code>progress.json</code>) using atomic local writes.</li>
+        <li><strong>App preferences:</strong> Settings such as left-handed mirror mode, appearance (Light, Dark, or Auto), accidental spelling, audio toggles, haptics, and last selected root, scale, tuning, or CAGED shape are stored locally via Apple's <code>UserDefaults</code> API (Privacy Manifest declared reason <code>CA92.1</code>).</li>
+    </ul>
+    <p>We do not operate cloud storage or user servers for FretGrid, and none of your practice data is transmitted to us.</p>
+
+    <h2>2. No Accounts or Sign-In</h2>
+    <p>FretGrid does not ask you to register, sign in, or provide a name, email address, phone number, or location. The app launches directly onto the playable fretboard.</p>
+
+    <h2>3. No Tracking, Advertising, or Analytics SDKs</h2>
+    <p>FretGrid displays no third-party advertisements and includes no third-party analytics, crash-reporting, attribution, or cross-app tracking SDKs. In Apple's App Store privacy label classification, FretGrid is declared as <strong>Data Not Collected</strong>.</p>
+
+    <h2>4. Microphone &amp; Audio Handling</h2>
+    <p>FretGrid synthesizes plucked guitar audio locally on your device using Apple's <code>AVAudioEngine</code> with ambient audio mixing so background music continues uninterrupted. FretGrid does not request microphone permission and does not record audio.</p>
+
+    <h2>5. In-App Purchases &amp; Subscriptions</h2>
+    <p>Optional upgrades (FretGrid Pro Lifetime and FretGrid Pro Yearly) are processed entirely by Apple through <strong>StoreKit 2</strong> and your <strong>Apple Account</strong>. Payment details, billing receipts, and subscription renewals are handled under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> and the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement (EULA)</a>. We never receive your payment card details or personal identity from Apple.</p>
+
+    <h2>6. Deleting Your Data</h2>
+    <ul>
+        <li><strong>In-app reset:</strong> Open <em>Progress → Reset Practice Data</em> to clear your drill history, streaks, and heatmap scores while preserving your instrument preferences and Pro entitlement.</li>
+        <li><strong>Uninstall:</strong> Deleting FretGrid from your iPhone permanently removes all locally stored app data and preferences.</li>
+    </ul>
+
+    <h2>7. Children's Privacy</h2>
+    <p>FretGrid is suitable for a general audience, including younger music learners. Because the app collects no personal information, displays no ads, and provides no social or messaging features, no personal data is gathered from children or adults.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>If FretGrid adds future features that alter how information is handled, we will update this page and revise the "Last updated" date below before distributing the updated version.</p>
+
+    <h2>9. Contact</h2>
+    <p>For privacy questions or support inquiries, email <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>.</p>
+    <p>Developer Team ID: <code>92N8C7L95T</code> · Bundle ID: <code>com.weile.fretgrid</code></p>
+
+    <footer>
+        <span>Last updated: December 26, 2026</span>
+        <span>
+            <a href="fretgrid_intro.html">Support &amp; Product Guide</a> &middot;
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple EULA)</a>
+        </span>
+    </footer>
+</main>
+</body>
+</html>

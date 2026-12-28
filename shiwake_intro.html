@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仕訳トレ - 日商簿記3級 仕訳ドリル・T勘定ラボ</title>
+    <meta name="description" content="ドラムロール不要の5要素タブと勘定科目チップで日商簿記3級の仕訳を演習。自動保存、BS/PL連動T勘定ラボ、弱点復習、全120問のオリジナル問題をオフライン収録。">
+    <meta name="keywords" content="仕訳トレ,簿記3級,日商簿記,仕訳,勘定科目,T勘定,貸借対照表,損益計算書,模擬試験">
+    <style>
+        :root {
+            --canvas: #F9F8F6;
+            --surface: #FFFFFF;
+            --surface-subtle: #F4F3EF;
+            --primary: #1E5C45;
+            --primary-text: #184C39;
+            --accent-brass: #7D5B14;
+            --text-primary: #1E1F22;
+            --text-secondary: #4F5359;
+            --text-muted: #666B70;
+            --hairline: rgba(30, 31, 34, 0.10);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            line-height: 1.75;
+            color: var(--text-primary);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 0;
+        }
+        .wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header.hero {
+            padding: 56px 0 40px;
+            border-bottom: 1px solid var(--hairline);
+            background-color: var(--canvas);
+        }
+        .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--primary-text);
+            margin: 0 0 10px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.25;
+            margin: 0 0 12px;
+            color: var(--text-primary);
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin: 0 0 20px;
+            font-weight: 500;
+        }
+        .hero-copy {
+            font-size: 0.97rem;
+            color: var(--text-secondary);
+            max-width: 660px;
+            margin: 0;
+        }
+        .double-rule {
+            border-top: 1px solid var(--text-primary);
+            border-bottom: 1px solid var(--text-primary);
+            height: 5px;
+            margin-top: 28px;
+        }
+        section {
+            padding: 36px 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+        section:last-of-type { border-bottom: none; }
+        h2 {
+            font-size: 1.28rem;
+            color: var(--text-primary);
+            margin: 0 0 18px;
+            line-height: 1.35;
+        }
+        p { margin: 0 0 12px; font-size: 0.95rem; color: var(--text-secondary); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .panel {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .panel h3 {
+            font-size: 1rem;
+            margin: 0 0 8px;
+            color: var(--primary-text);
+        }
+        .panel p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.92rem;
+        }
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--hairline);
+            text-align: left;
+            vertical-align: top;
+        }
+        tr:last-child td { border-bottom: none; }
+        th {
+            background-color: var(--surface-subtle);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .note-box {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .note-box ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+        .note-box li { margin-bottom: 6px; }
+        a {
+            color: var(--primary-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        footer {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            padding: 36px 0;
+            margin-top: 24px;
+        }
+        footer h2 { color: #FFFFFF; margin-bottom: 12px; font-size: 1.15rem; }
+        footer p, footer li { color: #E6EFEA; font-size: 0.9rem; }
+        footer ul { margin: 0 0 18px; padding-left: 18px; }
+        footer a { color: #FFFFFF; }
+        .footer-meta {
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 0.82rem;
+            color: #E6EFEA;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        @media (max-width: 560px) {
+            header.hero { padding: 36px 0 28px; }
+            h1 { font-size: 1.8rem; }
+            th, td { padding: 10px 10px; font-size: 0.86rem; }
+        }
+    </style>
+</head>
+<body>
+<header class="hero">
+    <div class="wrap">
+        <p class="eyebrow">iOS / iPhone 専用 ・ 2026年日商簿記3級対応</p>
+        <h1>仕訳トレ</h1>
+        <p class="subtitle">日商簿記3級の仕訳を、借方・貸方の会計ロジックから体得するオフライン演習アプリ</p>
+        <p class="hero-copy">ドラムロール操作による誤選択と手動保存の不安をなくし、通勤・通学の1〜5分で反復できる東京元帳（Tokyo Ledger）デザインで設計しています。アカウント登録なし・広告なし・完全オフラインで動作します。</p>
+        <div class="double-rule" aria-hidden="true"></div>
+    </div>
+</header>
+
+<main class="wrap">
+    <section>
+        <h2>主な機能</h2>
+        <div class="grid">
+            <article class="panel">
+                <h3>1. 5要素タブ＋勘定科目チップ</h3>
+                <p>資産・負債・純資産・収益・費用の5要素タブと3列グリッドで全79科目から素早く選択できます。ドラムロール式ピッカーを使わず、借方・貸方スロット（複合仕訳は各側最大4行）と数字テンキーで正確に記帳できます。</p>
+            </article>
+            <article class="panel">
+                <h3>2. 即時自動保存</h3>
+                <p>判定時・下書き編集時・アプリ中断時に、学習履歴や模擬テストの残時間を端末内へ自動保存します。手動保存ボタンの押し忘れによる進捗消失を防ぎます。</p>
+            </article>
+            <article class="panel">
+                <h3>3. ヒントと5要素ロジック解説</h3>
+                <p>ヒントは答えの科目や金額を出さず、動く要素数と増減方向だけを案内します。回答後は借方・貸方の増減根拠を確認でき、誤答や「わからない」問題は弱点キューに自動追加されます。</p>
+            </article>
+            <article class="panel">
+                <h3>4. BS/PL 連動 T勘定ラボ</h3>
+                <p>貸借対照表（BS）・損益計算書（PL）の比例ブロックと全9勘定科目のT勘定を行き来して学習できます。各 T勘定の次期繰越や当期純利益の振替まで整合して確認できます。</p>
+            </article>
+            <article class="panel">
+                <h3>5. 模擬15問テスト</h3>
+                <p>全120問のオリジナル問題プールから制限時間20分・15問を出題します。中断しても残時間と入力内容が保存され、終了後にスコアと弱点復習への導線を確認できます。</p>
+            </article>
+            <article class="panel">
+                <h3>6. 配慮された読みやすさ</h3>
+                <p>色覚多様性（CVD）配慮として色に加え日本語要素名と方向矢印を表示。ライト／ダークモード、効果音・触覚スイッチ、Dynamic Type、Reduce Motion に対応しています。</p>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2>収録問題（オリジナル120問・2026年出題範囲準拠）</h2>
+        <p>すべて独自作成の仕訳問題（うち複合仕訳44問）です。過去問の転載は行っていません。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>区分</th>
+                    <th>分野</th>
+                    <th class="num">問題数</th>
+                    <th>利用範囲</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>基本</td><td>現金・預金</td><td class="num">10問</td><td>追加課金なし</td></tr>
+                <tr><td>基本</td><td>商品売買</td><td class="num">10問</td><td>追加課金なし</td></tr>
+                <tr><td>基本</td><td>債権・債務</td><td class="num">10問</td><td>追加課金なし</td></tr>
+                <tr><td>応用</td><td>手形・電子記録債権</td><td class="num">15問</td><td>仕訳トレ Pro</td></tr>
+                <tr><td>応用</td><td>固定資産・減価償却</td><td class="num">15問</td><td>仕訳トレ Pro</td></tr>
+                <tr><td>応用</td><td>決算整理</td><td class="num">20問</td><td>仕訳トレ Pro</td></tr>
+                <tr><td>応用</td><td>株式会社会計</td><td class="num">15問</td><td>仕訳トレ Pro</td></tr>
+                <tr><td>総合</td><td>総合・応用演習バンク（模擬15問テスト用）</td><td class="num">25問</td><td>仕訳トレ Pro</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>料金プランと自動更新に関する開示</h2>
+        <p>基本3分野（30問）・BS/PL 連動 T勘定ラボ・弱点復習は追加課金なしで利用できます。全120問・応用4分野・模擬15問テストは「仕訳トレ Pro」で解放されます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>プラン</th>
+                    <th>Product ID</th>
+                    <th class="num">参考価格（日本 / 米国）</th>
+                    <th>契約形態</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>仕訳トレ Pro（買い切り）</td>
+                    <td><code>com.weile.shiwake.pro.lifetime</code></td>
+                    <td class="num">¥3,900 / $24.99</td>
+                    <td>一回払い（非消耗型・自動更新なし）</td>
+                </tr>
+                <tr>
+                    <td>仕訳トレ Pro（年額）</td>
+                    <td><code>com.weile.shiwake.pro.yearly</code></td>
+                    <td class="num">¥2,400 / $14.99</td>
+                    <td>1年ごとの自動更新（試用期間なし）</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="note-box" style="margin-top: 14px;">
+            <strong>サブスクリプションに関する重要事項</strong>
+            <ul>
+                <li>上記金額は参考価格です。実際のお支払い価格・通貨は購入時に App Store 画面で表示される金額が適用されます。</li>
+                <li>本アプリに無料トライアル・試用期間はありません。</li>
+                <li>購入代金は確認時に Apple Account（iTunes アカウント）へ請求されます。</li>
+                <li>「仕訳トレ Pro（年額）」は、現在の契約期間終了の24時間前までに自動更新を解除しない限り自動的に更新され、終了前24時間以内に更新料金が請求されます。</li>
+                <li>自動更新の管理・解約は、端末の「設定」＞「Apple Account（ご自身の名前）」＞「サブスクリプション」から行えます。購入履歴はアプリ内の「購入を復元」ボタンから復元できます。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>プライバシーと免責事項</h2>
+        <p>学習進捗・下書き・設定はすべて端末内のみに保存され、外部送信・広告表示・サードパーティ追跡は行いません。詳細は <a href="https://passmetheplay.github.io/pub_doc/shiwake_privacy.html">プライバシーポリシー</a> をご確認ください。</p>
+        <p>「日商簿記」は日本商工会議所の関連資格名称です。仕訳トレは独立開発の非公式学習支援アプリであり、日本商工会議所その他公式団体との提携・推奨関係はありません。</p>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <h2>サポート・法的情報</h2>
+        <ul>
+            <li>お問い合わせメール：<a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+            <li>プライバシーポリシー：<a href="https://passmetheplay.github.io/pub_doc/shiwake_privacy.html">shiwake_privacy.html</a></li>
+            <li>利用規約（Apple 標準 EULA）：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a></li>
+        </ul>
+        <div class="footer-meta">
+            <span>仕訳トレ（com.weile.shiwake） / Team 92N8C7L95T</span>
+            <span>iOS 17.0 以降・iPhone 専用 / v1.0.0</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

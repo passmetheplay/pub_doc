@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuneEar — Ear Training &amp; Pitch</title>
+  <meta name="description" content="Offline real-time DSP pitch-training instrument for musicians: daily 5-round challenge, micro-cent duel down to ±5¢, intervals, chords, cadences, and zero ads." />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #EFECE5;
+      --ink: #1C1B18;
+      --ink-secondary: #57534A;
+      --ink-muted: #666157;
+      --brass: #824B0C;
+      --brass-fill: #8F540E;
+      --ok: #185A43;
+      --line: rgba(28, 27, 24, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1B1A18;
+        --surface-subtle: #242320;
+        --ink: #F3F0E9;
+        --ink-secondary: #B6B0A4;
+        --ink-muted: #948E82;
+        --brass: #E5A955;
+        --brass-fill: #E0A24C;
+        --ok: #67C4A2;
+        --line: rgba(243, 240, 233, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    header {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+    .ruler {
+      width: 144px;
+      height: 16px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+      font-weight: 400;
+    }
+    .lead {
+      max-width: 660px;
+      color: var(--ink-secondary);
+      margin: 0;
+      font-size: 16px;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin: 36px 0 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      color: var(--brass);
+      font-size: 13px;
+    }
+    .list-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .row {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      align-items: baseline;
+    }
+    .row:last-child { border-bottom: none; }
+    .row-title { font-weight: 600; color: var(--ink); font-size: 15px; }
+    .row-desc { color: var(--ink-secondary); font-size: 14px; }
+    .tier-free { color: var(--ok); font-size: 13px; font-weight: 600; }
+    .tier-pro { color: var(--brass); font-size: 13px; font-weight: 600; }
+    .disclosure {
+      margin-top: 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .disclosure ul { margin: 8px 0 0; padding-left: 18px; }
+    .disclosure li { margin-bottom: 6px; }
+    a { color: var(--brass); text-decoration: none; border-bottom: 1px solid currentColor; }
+    a:hover { opacity: 0.85; }
+    .support {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 18px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <svg class="ruler" viewBox="0 0 144 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="0" y1="16" x2="0" y2="5" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" />
+        <line x1="18" y1="16" x2="18" y2="10" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" />
+        <line x1="36" y1="16" x2="36" y2="8" stroke="currentColor" stroke-opacity="0.30" stroke-width="1.5" />
+        <line x1="54" y1="16" x2="54" y2="10" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" />
+        <line x1="72" y1="16" x2="72" y2="0" stroke="#E0A24C" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="90" y1="16" x2="90" y2="10" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" />
+        <line x1="108" y1="16" x2="108" y2="8" stroke="currentColor" stroke-opacity="0.30" stroke-width="1.5" />
+        <line x1="126" y1="16" x2="126" y2="10" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" />
+        <line x1="144" y1="16" x2="144" y2="5" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" />
+      </svg>
+      <h1>TuneEar</h1>
+      <p class="subtitle">Intonation, Intervals &amp; Chords</p>
+      <p class="lead">An offline, zero-ad, real-time DSP pitch-training instrument for guitarists, vocalists, string players, and music theory students. Synthesized directly on your device with zero login and zero microphone permission required.</p>
+    </header>
+
+    <section>
+      <h2>Core Instruments &amp; Drills</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Daily 5-Round Challenge</h3>
+          <p>Spot which of four notes drifted out of tune, progressing from <span class="mono">±40¢</span> down to <span class="mono">±6¢</span>. Deterministic daily seed, A/B comparison, and spoiler-free result cards.</p>
+        </article>
+        <article class="card">
+          <h3>Micro-Cent Pitch Duel</h3>
+          <p>Higher-or-lower comparison powered by a 2-up / 1-down adaptive staircase spanning <span class="mono">±35¢</span> to <span class="mono">±5¢</span>.</p>
+        </article>
+        <article class="card">
+          <h3>Intervals, Chords &amp; Cadences</h3>
+          <p>Train all 12 simple intervals (ascending, descending, harmonic), triads and seventh chords (block or arpeggio), plus authentic, plagal, deceptive, and half cadences.</p>
+        </article>
+        <article class="card">
+          <h3>Weak-Spot Review</h3>
+          <p>Missed cent directions and intervals flow automatically into a targeted review queue capped at your 50 most recent misses.</p>
+        </article>
+        <article class="card">
+          <h3>Interactive Interval Reference</h3>
+          <p>Audition all 12 intervals with exact equal-temperament <span class="mono">Hz</span> ratios across selectable roots (<span class="mono">C4–A4</span>) and melodic/harmonic playback.</p>
+        </article>
+        <article class="card">
+          <h3>On-Device Real-Time Synthesis</h3>
+          <p>Resident <span class="mono">AVAudioEngine</span> synthesis with zero-click fades, soft limiting, <span class="mono">A4 = 440 / 442 / 432 Hz</span> calibration, and Light/Dark studio themes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>What Is Included &amp; Optional TuneEar Pro</h2>
+      <div class="list-card">
+        <div class="row">
+          <div>
+            <div class="row-title">Daily 5-Round Challenge, Share Cards &amp; Streaks</div>
+            <div class="row-desc">Today's deterministic 5-round challenge and full local history</div>
+          </div>
+          <span class="tier-free">Included</span>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">Pure Sine Timbre &amp; Interval Reference</div>
+            <div class="row-desc">Basic 5 ascending intervals, major &amp; minor triads, and full 12-interval Hz table</div>
+          </div>
+          <span class="tier-free">Included</span>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">Weak-Spot Review &amp; Micro-Cent Duel</div>
+            <div class="row-desc">Targeted Weak-Spot Review always available; 1 Micro-Cent Duel session per day</div>
+          </div>
+          <span class="tier-free">Included</span>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">TuneEar Pro</div>
+            <div class="row-desc">Studio Piano, Nylon Guitar &amp; Warm Strings timbres, unlimited Micro-Cent Duels (with locked <span class="mono">±5¢</span> mode), all 12 intervals &amp; directions, all 8 chords, 4 cadences, and Daily Archive</div>
+          </div>
+          <span class="tier-pro">Optional Upgrade</span>
+        </div>
+      </div>
+
+      <div class="disclosure">
+        <strong>Transparent StoreKit 2 Purchases (No Weekly Trap, No Introductory Trial)</strong>
+        <ul>
+          <li><strong>TuneEar Pro Yearly</strong>: Auto-renewable annual subscription (<span class="mono">com.weile.appfactory.tuneear.pro.yearly</span>). Actual price in your local currency is displayed in the app prior to confirmation (US baseline $14.99 / year). No introductory free trial is attached.</li>
+          <li><strong>TuneEar Pro Lifetime</strong>: One-time non-consumable purchase (<span class="mono">com.weile.appfactory.tuneear.pro.lifetime</span>) with no renewal or recurring charges (US baseline $29.99).</li>
+          <li><strong>Renewal &amp; Cancellation</strong>: Yearly subscriptions are charged to your Apple Account at confirmation and renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</li>
+          <li><strong>Restore</strong>: Use <strong>Restore Purchases</strong> inside the Paywall or <strong>Me &gt; Purchases</strong> on any device signed in to the same Apple Account.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Educational Disclaimer &amp; Requirements</h2>
+      <p class="lead">TuneEar requires iOS 17.0 or later (iPhone and iPad). It is an educational ear-training utility and not a medical or hearing-diagnostic device. For best micro-cent clarity, practice with wired or low-latency headphones at a comfortable volume.</p>
+    </section>
+
+    <footer class="support">
+      <div>
+        <strong>Support:</strong> <a href="mailto:bo.xu@163.com">bo.xu@163.com</a> · Developer Team <span class="mono">92N8C7L95T</span>
+      </div>
+      <div class="links">
+        <a href="https://passmetheplay.github.io/pub_doc/tuneear_privacy.html">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

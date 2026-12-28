@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — KanaPulse</title>
+    <meta name="description" content="Privacy Policy for KanaPulse, an offline-first Japanese kana, stroke-order tracing, and Tokyo pitch-accent iOS app.">
+    <style>
+        :root {
+            --canvas: #F8F6F1;
+            --surface: #FFFFFF;
+            --subtle: #F1EDE4;
+            --ink: #1C1F24;
+            --ink-secondary: #555B64;
+            --ink-muted: #636972;
+            --accent: #1F3A5F;
+            --vermilion: #B23228;
+            --hairline: rgba(28, 31, 36, 0.10);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #12151A;
+                --surface: #1A1F27;
+                --subtle: #232933;
+                --ink: #F2EFE8;
+                --ink-secondary: #B4B9C2;
+                --ink-muted: #8E96A3;
+                --accent: #89B4E8;
+                --vermilion: #E06359;
+                --hairline: rgba(242, 239, 232, 0.10);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--ink);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 24px 16px 56px;
+        }
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 36px 28px;
+        }
+        header {
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .eyebrow {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--vermilion);
+            margin: 0 0 8px;
+        }
+        h1 {
+            font-size: 1.9rem;
+            line-height: 1.25;
+            color: var(--ink);
+            margin: 0 0 8px;
+            letter-spacing: -0.02em;
+        }
+        .meta {
+            color: var(--ink-muted);
+            font-size: 0.92rem;
+            margin: 0;
+        }
+        h2 {
+            font-size: 1.18rem;
+            color: var(--accent);
+            margin: 28px 0 10px;
+            letter-spacing: -0.01em;
+        }
+        p {
+            color: var(--ink-secondary);
+            margin: 0 0 12px;
+        }
+        ul {
+            color: var(--ink-secondary);
+            padding-left: 20px;
+            margin: 0 0 14px;
+        }
+        li { margin-bottom: 8px; }
+        strong { color: var(--ink); }
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .summary-box {
+            background-color: var(--subtle);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin: 0 0 24px;
+        }
+        .summary-box p { margin: 0; color: var(--ink); font-size: 0.96rem; }
+        footer {
+            margin-top: 36px;
+            padding-top: 18px;
+            border-top: 1px solid var(--hairline);
+            color: var(--ink-muted);
+            font-size: 0.88rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        @media (max-width: 560px) {
+            main { padding: 24px 18px; border-radius: 12px; }
+            h1 { font-size: 1.55rem; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <p class="eyebrow">Privacy Policy</p>
+        <h1>KanaPulse Privacy Policy</h1>
+        <p class="meta">Bundle ID: com.weile.appfactory.kanapulse &middot; Developer Team: 92N8C7L95T &middot; Last updated: December 26, 2026</p>
+    </header>
+
+    <div class="summary-box">
+        <p><strong>Summary:</strong> KanaPulse works offline on your device. It has no accounts, no ads, no third-party tracking SDKs, and does not collect or transmit personal data to our servers.</p>
+    </div>
+
+    <h2>1. On-Device Data Only</h2>
+    <p>All learning data created while using KanaPulse is stored locally on your device using atomic JSON files inside the app container (<code>Application Support/KanaPulse/app_state_v1.json</code>) and standard iOS <code>UserDefaults</code> (declared under Apple required-reason API <code>CA92.1</code>). When widget configuration is saved, KanaPulse also writes a local display snapshot (<code>widget_snapshot_v1.json</code>) to the shared app group container (<code>group.com.weile.appfactory.kanapulse</code>) when provisioned, or falls back to local <code>Application Support</code>.</p>
+    <ul>
+        <li>Stored locally: kana and vocabulary mastery states, spaced-recall review dates, daily study streaks, trace and quiz totals, audio speed, pitch notation, appearance, sound/haptic toggles, and widget feed preferences.</li>
+        <li>Not stored or uploaded: names, email addresses, passwords, location data, microphone recordings, contacts, photos, or device advertising identifiers.</li>
+    </ul>
+
+    <h2>2. No Accounts or Cloud Servers</h2>
+    <p>KanaPulse does not require registration or sign-in. We do not operate account servers, cloud sync backends, or remote user profiles for KanaPulse.</p>
+
+    <h2>3. No Ads, Analytics, or Tracking</h2>
+    <p>KanaPulse displays no third-party advertisements and includes no third-party analytics, crash-reporting, or advertising SDKs that track you across other apps or websites. Our App Store privacy label is <strong>Data Not Collected</strong>.</p>
+
+    <h2>4. On-Device Speech Synthesis</h2>
+    <p>Japanese pronunciation playback uses Apple’s built-in <strong>AVSpeechSynthesizer</strong> (<code>ja-JP</code> voice) directly on your device. No voice recordings are captured and no audio is sent to external services. KanaPulse does not request microphone permission.</p>
+
+    <h2>5. In-App Purchases &amp; Subscriptions</h2>
+    <p>Optional KanaPulse Pro purchases are processed exclusively by Apple through <strong>StoreKit 2</strong>. We never see or store your payment card or billing details.</p>
+    <ul>
+        <li><strong>KanaPulse Pro Yearly</strong> (<code>com.weile.appfactory.kanapulse.pro.yearly</code>): Auto-renewable annual subscription. No introductory free trial is offered in version 1.0.</li>
+        <li><strong>KanaPulse Pro Lifetime</strong> (<code>com.weile.appfactory.kanapulse.pro.lifetime</code>): One-time non-consumable purchase.</li>
+    </ul>
+    <p>Exact localized prices are shown on the in-app purchase screen and App Store checkout before confirmation. Payment is charged to your Apple Account at confirmation of purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. You can manage or cancel subscriptions anytime in your device <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</p>
+    <p>Subscriptions are governed by Apple’s Standard Licensed Application End User License Agreement (EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>
+
+    <h2>6. Export &amp; Data Deletion</h2>
+    <ul>
+        <li><strong>Export:</strong> You may export your local study progress as a JSON file via <strong>Me &gt; Export Progress (JSON)</strong>. Exports contain study progress and preferences only—no StoreKit receipts or personal identifiers. Sharing happens only through the iOS share sheet action you initiate.</li>
+        <li><strong>In-app reset:</strong> Use <strong>Me &gt; Reset Learning Progress</strong> to erase mastery states, streaks, and quiz history while keeping your preferences and any Pro entitlement intact.</li>
+        <li><strong>Uninstall:</strong> Deleting KanaPulse from your device removes all locally stored app data through iOS app removal.</li>
+    </ul>
+
+    <h2>7. Third-Party Open Data Attribution</h2>
+    <p>Kana stroke-order paths bundled offline inside KanaPulse are derived from <strong>KanjiVG</strong> (Copyright &copy; 2009/2010/2011 Ulrich Apel), licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (<a href="https://kanjivg.tagaini.net/">kanjivg.tagaini.net</a>). This attribution notice is also available inside the app under <strong>Me &gt; Acknowledgements</strong>.</p>
+
+    <h2>8. Children’s Privacy</h2>
+    <p>KanaPulse is suitable for a general audience studying Japanese. Because the app collects no personal information and creates no user accounts, we do not knowingly collect personally identifiable information from children or adults.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>If KanaPulse’s privacy practices change in a future update, we will publish the updated policy at this URL and revise the “Last updated” date at the top of the page.</p>
+
+    <h2>10. Contact</h2>
+    <p>Questions about this policy or KanaPulse can be sent to <a href="mailto:bo.xu@163.com?subject=KanaPulse%20Privacy">bo.xu@163.com</a>.</p>
+
+    <footer>
+        <span>KanaPulse &middot; <a href="kanapulse_intro.html">Product &amp; Support Page</a></span>
+        <span>Team 92N8C7L95T</span>
+    </footer>
+</main>
+</body>
+</html>

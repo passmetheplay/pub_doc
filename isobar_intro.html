@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isobar — Barometric Pressure Forecast &amp; Alerts</title>
+  <meta name="description" content="Track barometric pressure curves, receive calm local drop alerts, log personal patterns, and export visit-ready PDF summaries in 6 languages.">
+  <style>
+    :root { --canvas:#F6F7F4; --surface:#FFFFFF; --ink:#141B22; --sec:#4E5A65; --accent:#195260; --slate:#163F4B; --line:rgba(20,27,34,0.10); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; background:var(--canvas); color:var(--ink); line-height:1.65; }
+    .wrap { max-width:780px; margin:0 auto; padding:52px 24px 64px; }
+    h1 { font-size:2.2rem; margin:0 0 10px; color:var(--slate); letter-spacing:-0.025em; }
+    h2 { font-size:1.25rem; margin:28px 0 8px; color:var(--slate); }
+    .lead { font-size:1.08rem; color:var(--sec); margin:0 0 28px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:20px 0 28px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .card h3 { margin:0 0 6px; font-size:1rem; color:var(--ink); }
+    .card p { margin:0; font-size:0.94rem; color:var(--sec); }
+    a { color:var(--accent); }
+    footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--sec); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Isobar</h1>
+  <p class="lead">Barometric pressure forecasts, local shift alerts, personal sensitivity logs, and visit-ready PDF summaries for iPhone.</p>
+
+  <div class="grid">
+    <div class="card"><h3>Interactive Curves</h3><p>Explore 24h, 72h, and 7-day barometric pressure forecasts with shaded drop windows and live dragging.</p></div>
+    <div class="card"><h3>Built-In Barometer</h3><p>Reads your iPhone's hardware barometer sensor offline alongside Apple Weather forecasts.</p></div>
+    <div class="card"><h3>Calm Drop Alerts</h3><p>Local notifications scheduled 6h or 12h ahead of steep pressure drops while respecting quiet hours.</p></div>
+    <div class="card"><h3>Personal Pattern Log</h3><p>Record symptoms in seconds with auto-bound pressure, 3h/6h deltas, humidity, and temperature.</p></div>
+    <div class="card"><h3>PDF Visit Summary</h3><p>Export high-contrast monochrome US Letter or A4 summaries with personal thresholds and disclaimers.</p></div>
+    <div class="card"><h3>6 Languages</h3><p>Native localization in English, Japanese, German, French, Spanish, and Korean.</p></div>
+  </div>
+
+  <h2>Support</h2>
+  <p>Questions, bug reports, or feedback? Reach us at <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>.</p>
+
+  <h2>Weather Attribution &amp; Disclaimer</h2>
+  <p>Forecast data is provided by Apple Weather (<a href="https://weatherkit.apple.com/legal-attribution.html" rel="noopener">Legal Attribution</a>). Isobar is designed for personal weather tracking only and does not provide medical diagnosis, treatment, or clinical advice.</p>
+
+  <footer>© 2026 Le Wei · <a href="isobar_privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Terms (EULA)</a></footer>
+</div>
+</body>
+</html>

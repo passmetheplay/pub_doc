@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プライバシーポリシー - 仕訳トレ</title>
+    <meta name="description" content="日商簿記3級仕訳演習アプリ「仕訳トレ」のプライバシーポリシー。学習データは端末内のみに保存され、広告・トラッキング・個人情報の収集はありません。">
+    <style>
+        :root {
+            --canvas: #F9F8F6;
+            --surface: #FFFFFF;
+            --primary: #1E5C45;
+            --primary-text: #184C39;
+            --text-primary: #1E1F22;
+            --text-secondary: #4F5359;
+            --text-muted: #666B70;
+            --hairline: rgba(30, 31, 34, 0.10);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            line-height: 1.8;
+            color: var(--text-primary);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 32px 20px 56px;
+        }
+        .sheet {
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            padding: 40px 32px;
+        }
+        .eyebrow {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-text);
+            letter-spacing: 0.04em;
+            margin: 0 0 8px;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 1.75rem;
+            line-height: 1.3;
+            margin: 0 0 12px;
+        }
+        .lead {
+            color: var(--text-secondary);
+            margin: 0 0 24px;
+            font-size: 0.98rem;
+        }
+        .double-rule {
+            border-top: 1px solid var(--text-primary);
+            border-bottom: 1px solid var(--text-primary);
+            height: 5px;
+            margin: 20px 0 28px;
+        }
+        h2 {
+            color: var(--primary-text);
+            font-size: 1.15rem;
+            margin: 28px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--hairline);
+        }
+        p { margin: 0 0 12px; font-size: 0.95rem; }
+        ul {
+            margin: 0 0 12px;
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+        li { margin-bottom: 6px; }
+        a {
+            color: var(--primary-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .meta {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        @media (max-width: 560px) {
+            body { padding: 16px 12px 40px; }
+            .sheet { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+<main class="sheet">
+    <p class="eyebrow">PRIVACY POLICY</p>
+    <h1>仕訳トレ プライバシーポリシー</h1>
+    <p class="lead">本ポリシーは、iOS アプリ「仕訳トレ」（Bundle ID: <code>com.weile.shiwake</code>）における情報の取り扱いを説明するものです。本アプリはオフライン完結型の設計を採用しており、利用者の個人情報を収集・送信しません。</p>
+    <div class="double-rule" aria-hidden="true"></div>
+
+    <h2>1. 端末内のみへのデータ保存</h2>
+    <p>本アプリが保存するデータは、すべてお使いの iPhone の端末内のみに保管されます。</p>
+    <ul>
+        <li><strong>学習進捗・下書き・模擬テスト状態</strong>：端末内のアプリ専用領域（<code>Application Support/com.weile.shiwake/progress_v1.json</code> および復旧用バックアップ）にアトミック保存されます。</li>
+        <li><strong>軽量なアプリ設定</strong>：表示テーマおよび効果音・触覚フィードバックの有効設定のみ、OS 標準の <code>UserDefaults</code>（Apple 申告理由 <code>CA92.1</code>）に保存されます。</li>
+    </ul>
+    <p>当社はアカウント同期サーバーやクラウドデータベースを運用していないため、これらの学習データが外部へ送信されることはありません。</p>
+
+    <h2>2. アカウント登録不要・個人情報の非収集</h2>
+    <p>「仕訳トレ」のご利用にあたり、アカウント作成やログインは一切不要です。氏名、メールアドレス、電話番号、位置情報、連絡先、識別子等の個人情報をアプリ内で取得・収集することはありません。</p>
+
+    <h2>3. 広告・トラッキング SDK の不使用</h2>
+    <p>本アプリは第三者広告を表示せず、外部のアクセス解析 SDK、クラッシュレポート SDK、広告トラッキング SDK を一切組み込んでいません。App Tracking Transparency の対象となる他社アプリ・Web サイト横断の追跡は行いません（<code>NSPrivacyTracking = false</code> / <code>NSPrivacyCollectedDataTypes = []</code>）。</p>
+
+    <h2>4. アプリ内購入（StoreKit 2）</h2>
+    <p>「仕訳トレ Pro」（買い切り・年額サブスクリプション）の決済、購入確認、復元、サブスクリプション管理および解約は、すべて Apple の <strong>StoreKit 2</strong> を通じて処理されます。クレジットカード情報等の決済情報を当社が受け取ることはありません。</p>
+    <p>Apple による情報の取り扱いについては、<a href="https://www.apple.com/jp/privacy/">Apple プライバシーポリシー</a>および<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準利用規約（EULA）</a>をご参照ください。</p>
+
+    <h2>5. データの削除方法</h2>
+    <ul>
+        <li><strong>アプリ内リセット</strong>：「成績」タブ ＞「進捗データをリセット」から、解答履歴・弱点キュー・連続学習日数・保存済み下書きをいつでも消去できます（Pro の購入状態および表示設定は維持されます）。</li>
+        <li><strong>アンインストール</strong>：本アプリを端末から削除すると、端末内に保存されたすべてのアプリデータが OS により消去されます。</li>
+    </ul>
+
+    <h2>6. 未成年者のプライバシー</h2>
+    <p>本アプリは、日商簿記3級の受験者・学生を含む幅広い利用者を対象としています。アプリを通じて個人情報を収集・送信しないため、未成年者の個人情報が当社サーバーへ保存されることはありません。</p>
+
+    <h2>7. ポリシーの変更</h2>
+    <p>法令改正や機能変更に伴い、本ポリシーを更新する場合があります。更新時は本ページの「最終更新日」を改定して公表します。</p>
+
+    <h2>8. お問い合わせ</h2>
+    <p>本ポリシーやアプリに関するご質問は、下記メールアドレスまでご連絡ください。</p>
+    <ul>
+        <li>サポートメール：<a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+        <li>製品紹介・サポート：<a href="https://passmetheplay.github.io/pub_doc/shiwake_intro.html">仕訳トレ 製品紹介ページ</a></li>
+        <li>利用規約：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準 EULA</a></li>
+    </ul>
+
+    <div class="meta">
+        <span>Developer Team ID: 92N8C7L95T</span>
+        <span>最終更新日：2026年12月26日</span>
+    </div>
+</main>
+</body>
+</html>

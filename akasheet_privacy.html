@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プライバシーポリシー - AkaSheet（赤シート暗記）</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --canvas: #F6F5F1;
+            --surface: #FFFFFF;
+            --text-primary: #1A1D21;
+            --text-secondary: #4C5158;
+            --text-muted: #62676E;
+            --accent: #9B1B26;
+            --accent-soft: #F5EAEB;
+            --border: rgba(26, 29, 33, 0.10);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #141517;
+                --surface: #1E2024;
+                --text-primary: #F2F1EC;
+                --text-secondary: #B8BCC2;
+                --text-muted: #959A9F;
+                --accent: #F28B93;
+                --accent-soft: rgba(229, 72, 86, 0.14);
+                --border: rgba(242, 241, 236, 0.10);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+        header {
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 28px;
+        }
+        .kicker {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+        .lead {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover { text-decoration: underline; }
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            line-height: 1.4;
+        }
+        h3 {
+            margin: 16px 0 8px;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+        p { margin: 0 0 12px; font-size: 15px; }
+        p:last-child { margin-bottom: 0; }
+        ul { margin: 8px 0 0; padding-left: 20px; }
+        li { margin-bottom: 8px; font-size: 15px; }
+        li:last-child { margin-bottom: 0; }
+        a { color: var(--accent); overflow-wrap: anywhere; }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .summary-item {
+            background: var(--canvas);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .summary-item strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .summary-item span {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .lang-divider {
+            margin: 36px 0 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        footer p { font-size: 13px; margin: 4px 0; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <span class="kicker">Privacy Policy · Local-Only</span>
+        <h1>AkaSheet（赤シート暗記）プライバシーポリシー</h1>
+        <p class="lead">本アプリは端末内完結・広告なし・登録不要の設計を採用しています。取り込んだノート画像、PDF、マスク情報、学習記録が開発者サーバーへ送信されることはありません。</p>
+        <nav aria-label="ページ切り替え">
+            <a href="#en">English Summary</a>
+            <a href="akasheet_intro.html">サポート・アプリ紹介</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約（Apple EULA）</a>
+        </nav>
+    </header>
+
+    <section>
+        <h2>概要</h2>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <strong>収集データなし</strong>
+                <span>App Store Privacy 区分：Data Not Collected（追跡・広告 SDK なし）</span>
+            </div>
+            <div class="summary-item">
+                <strong>端末内 Vision 解析</strong>
+                <span>OCR・マーカー検出はすべて iOS 標準フレームワークでオフライン実行</span>
+            </div>
+            <div class="summary-item">
+                <strong>アカウント不要</strong>
+                <span>ログインや外部クラウド同期は不要</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>1. データの保存場所とオンデバイス処理</h2>
+        <p>AkaSheet が扱うすべての学習データ（インポートした写真、PDF ページ画像、遮蔽マスクの座標、復習結果、試験目標日、アプリ設定）は、お使いの iPhone / iPad のアプリ領域（Sandbox 内の JSON ファイルおよび <code>UserDefaults</code>）にのみ保存されます。</p>
+        <ul>
+            <li><strong>Vision OCR・マーカー検出</strong>：取り込んだ教材のテキスト認識および赤・橙・緑マーカー検出は、Apple の <code>Vision</code> フレームワークを用いて端末内のみで実行されます。画像や抽出テキストを外部 API やクラウドサーバーへ送信することはありません。</li>
+            <li><strong>ネットワーク通信</strong>：学習機能自体はオフラインで動作します。通信が発生するのは、App Store 経由での購入・価格確認・購入復元（StoreKit 2）および利用者がリンクを開いた場合のみです。</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. アクセス権限の利用目的</h2>
+        <ul>
+            <li><strong>写真ライブラリ（PhotosPicker）</strong>：教材写真を選択するためのみに利用します。iOS 標準のプライバシー保護ピッカーを通じて選択された画像のみをアプリへ読み込みます。</li>
+            <li><strong>カメラ</strong>：紙のノートやプリントを直接撮影して暗記シートを作成したい場合にのみ、撮影時に許可を求めます。撮影画像は端末内にのみ保存されます。</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. 広告・トラッキング・第三者 SDK</h2>
+        <p>AkaSheet は第三者広告 SDK、アクセス解析 SDK、または他社アプリ・Web サイトをまたぐトラッキング（<code>NSPrivacyTracking = false</code>）を一切含みません。個人情報を収集・販売・共有することはありません。</p>
+    </section>
+
+    <section>
+        <h2>4. アプリ内購入（StoreKit 2）と無料トライアルについて</h2>
+        <p>AkaSheet Pro の購入は、Apple が提供する StoreKit 2 を通じて安全に処理されます。決済情報やカード番号を開発者が取得・保存することはありません。</p>
+        <ul>
+            <li><code>com.weile.appfactory.akasheet.pro.lifetime</code>（買い切り・1回払い・自動更新なし）</li>
+            <li><code>com.weile.appfactory.akasheet.pro.yearly</code>（年額プラン・自動更新サブスクリプション）</li>
+        </ul>
+        <p>年額プランに無料トライアルは設定されていません。期間終了の24時間前までに iPhone / iPad の「設定」›「Apple Account」›「サブスクリプション」から解約しない限り自動更新されます。購入状態はローカルのシートデータとは独立して Apple Account に紐付いて管理されます。</p>
+    </section>
+
+    <section>
+        <h2>5. データの書き出し・削除</h2>
+        <ul>
+            <li><strong>バックアップ書き出し</strong>：「設定」›「ローカル保存容量」›「データを書き出す」から学習データを JSON 形式で端末外へ出力できます（購入情報は含まれません）。</li>
+            <li><strong>アプリ内リセット</strong>：「設定」›「ローカル保存容量」›「ローカルデータをリセット」から自作シートと学習記録を削除できます（Apple Account の購入状態は保持されます）。</li>
+            <li><strong>アプリ削除</strong>：端末から AkaSheet をアンインストールすると、ローカル保存データは iOS の仕様に従い完全に削除されます。</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. お子さまのプライバシー</h2>
+        <p>本アプリは中学生・高校生・大学生および資格受験生を含む幅広い学習者向けであり、個人情報の収集、広告表示、SNS 連携、位置情報取得を行いません。</p>
+    </section>
+
+    <section>
+        <h2>7. プライバシーポリシーの変更とお問い合わせ</h2>
+        <p>法令改正や機能変更に伴い本ポリシーを更新する場合、本ページの「更新日」を改定して公表します。ご質問・サポートのご連絡は以下までお送りください。</p>
+        <ul>
+            <li>連絡先メール：<a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+            <li>提供者：Team ID <code>92N8C7L95T</code></li>
+        </ul>
+    </section>
+
+    <div class="lang-divider" id="en">
+        <h2>Privacy Policy (English Summary)</h2>
+        <p><strong>AkaSheet</strong> operates completely on your device with no ads, no account registration, and no third-party analytics or tracking SDKs (App Store Privacy: <em>Data Not Collected</em>).</p>
+        <section>
+            <ul>
+                <li><strong>On-device storage &amp; Vision OCR</strong>: Imported photos, PDF page images, mask coordinates, exam countdowns, and review history are stored locally in your device sandbox (JSON files and <code>UserDefaults</code>). Apple's <code>Vision</code> framework processes text and marker detection strictly offline — no study images or text are uploaded to any server.</li>
+                <li><strong>Permissions</strong>: The camera is requested only when scanning printed notes. Photo import uses Apple's privacy-preserving <code>PhotosPicker</code> so only selected images enter the app.</li>
+                <li><strong>In-App Purchases (StoreKit 2)</strong>: Optional unlocks — <code>com.weile.appfactory.akasheet.pro.lifetime</code> (non-consumable one-time unlock) and <code>com.weile.appfactory.akasheet.pro.yearly</code> (auto-renewable annual subscription, <strong>no free trial</strong>) — are billed directly by Apple. Auto-renewal can be managed or canceled anytime in iPhone/iPad Settings › Apple Account › Subscriptions at least 24 hours before the current period ends.</li>
+                <li><strong>Data control</strong>: Export study metadata as JSON or reset local data from <em>Settings › Local Storage</em> (your App Store entitlements are preserved independently). Uninstalling the app deletes all local data.</li>
+                <li><strong>Contact</strong>: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a> (Developer Team ID: <code>92N8C7L95T</code>).</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>更新日：2026年12月26日 / Last updated: December 26, 2026</p>
+        <p>© 2026 AkaSheet · <a href="akasheet_intro.html">サポート・アプリ紹介</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></p>
+    </footer>
+</div>
+</body>
+</html>

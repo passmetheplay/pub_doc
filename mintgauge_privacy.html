@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — MintGauge</title>
+<meta name="description" content="Privacy Policy for MintGauge, an independent on-device trading card centering caliper, warp fixer, and pre-grading ROI calculator for iPhone.">
+<style>
+  :root {
+    --canvas: #F4F3EF; --surface: #FFFFFF; --ink: #14171C;
+    --ink-2: #4F5660; --muted: #636B75; --accent: #085E5A;
+    --border: rgba(20, 23, 28, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background: var(--canvas); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 32px; }
+  .label { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin: 0 0 6px; }
+  h1 { font-size: 2rem; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--ink-2); }
+  .summary {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: 12px;
+    padding: 18px 20px; margin: 0 0 32px; color: var(--ink-2);
+  }
+  h2 { font-size: 1.2rem; font-weight: 600; margin: 32px 0 10px; }
+  p, li { color: var(--ink); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--accent); }
+  .disclaimer {
+    margin-top: 32px; padding: 14px 16px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 0.88rem; color: var(--ink-2);
+  }
+  footer {
+    margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 0.88rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">Legal &amp; Privacy</p>
+    <h1>MintGauge Privacy Policy</h1>
+    <p class="sub">Effective date: December 26, 2026</p>
+  </header>
+
+  <div class="summary">
+    <strong>Short version:</strong> MintGauge processes all card photos, corner detection, perspective correction, border measurements, ROI calculations, and PDF exports strictly on your device. It requires no account, shows no advertisements, includes no third-party tracking SDKs, and collects no personal data.
+  </div>
+
+  <h2>1. On-Device Image Processing</h2>
+  <p>When you take a photo with your camera or choose an image from your Photos library, MintGauge runs Apple's <code>Vision</code> rectangle detection and <code>Core Image</code> perspective correction entirely on your iPhone. Your photos are never uploaded to external servers or processed by third-party AI APIs.</p>
+
+  <h2>2. Local Storage &amp; Optional iCloud Sync</h2>
+  <ul>
+    <li>Saved card records, ratios, notes, and small preview thumbnails are stored locally in the app sandbox (<code>Application Support/MintGauge/</code>).</li>
+    <li>Preferences such as language, appearance, and default grading reference are stored locally in <code>UserDefaults</code>.</li>
+    <li>If you explicitly enable optional iCloud Sync with an active Pro plan, summary metadata syncs strictly through your private Apple CloudKit database, governed by Apple's iCloud privacy terms. You can turn sync off at any time inside Standards.</li>
+  </ul>
+
+  <h2>3. Data We Do Not Collect</h2>
+  <ul>
+    <li>No account registration, email login, or profile tracking.</li>
+    <li>No advertising identifiers (IDFA), ad networks, or behavioral analytics SDKs.</li>
+    <li>No location, microphone, contacts, or health data access.</li>
+  </ul>
+
+  <h2>4. Purchases &amp; Subscriptions</h2>
+  <p>In-app purchases and subscriptions are processed exclusively by Apple through StoreKit 2. MintGauge never sees or stores your payment details.</p>
+
+  <h2>5. Contact &amp; Data Deletion</h2>
+  <p>You can delete individual Vault records inside the app at any time or remove all local data by deleting MintGauge from your device. Questions about privacy may be sent to <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>.</p>
+
+  <div class="disclaimer">
+    MintGauge is an independent border-measurement utility and is not affiliated with, endorsed by, or sponsored by PSA, Beckett (BGS), CGC, SGC, The Pokémon Company, or any grading service. Centering is one of several grading criteria.
+  </div>
+
+  <footer>
+    <span>MintGauge · com.weile.mintgauge</span>
+    <span>Contact: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></span>
+  </footer>
+</main>
+</body>
+</html>

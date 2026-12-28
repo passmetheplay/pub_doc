@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - MedRoot</title>
+    <meta name="description" content="Privacy Policy for MedRoot, an offline medical terminology study app for iPhone.">
+    <style>
+        :root {
+            --bg: #F6F8F9;
+            --surface: #FFFFFF;
+            --primary: #0F5C73;
+            --primary-text: #0B4A5D;
+            --accent: #D8A24A;
+            --ink: #14212B;
+            --ink-secondary: #4A5A66;
+            --border: #DDE5EA;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--ink);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 32px 16px 56px;
+        }
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 36px;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            line-height: 1.2;
+            margin: 0 0 8px;
+            letter-spacing: -0.02em;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 14px;
+        }
+        .meta {
+            color: var(--ink-secondary);
+            font-size: 0.92rem;
+            margin: 0 0 28px;
+        }
+        h2 {
+            color: var(--ink);
+            font-size: 1.22rem;
+            margin: 28px 0 10px;
+            letter-spacing: -0.01em;
+        }
+        p { margin: 0 0 12px; color: var(--ink-secondary); }
+        p strong, li strong { color: var(--ink); }
+        ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-secondary); }
+        li { margin-bottom: 8px; }
+        a { color: var(--primary-text); text-decoration: underline; text-underline-offset: 2px; }
+        .callout {
+            background: #EBF4F7;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 18px 0;
+            color: var(--ink);
+            font-size: 0.95rem;
+        }
+        .footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            body { padding: 16px 12px 40px; }
+            main { padding: 24px 20px; border-radius: 12px; }
+            h1 { font-size: 1.65rem; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>MedRoot - Privacy Policy</h1>
+    <p class="meta">Bundle ID: <code>com.weile.medroot</code> · Apple Developer Team: <code>92N8C7L95T</code> · Effective Date: December 26, 2026</p>
+
+    <div class="callout">
+        <strong>Short version:</strong> MedRoot works 100% offline with no accounts, no analytics SDKs, no ads, and no tracking. Your study progress never leaves your device.
+    </div>
+
+    <h2>Introduction</h2>
+    <p>This Privacy Policy explains how the <strong>MedRoot</strong> iOS application handles information. MedRoot is published under Apple Developer Team <strong>92N8C7L95T</strong> as an educational medical terminology study app for iPhone.</p>
+
+    <h2>Local Data Only</h2>
+    <p>All app data created while using MedRoot is stored strictly on your device:</p>
+    <ul>
+        <li><strong>Study progress JSON</strong>: mastered terms, drill accuracy, daily streak dates, weak-terms review scheduling, and study preferences are saved atomically in your app's local Application Support directory (<code>progress_v1.json</code>).</li>
+        <li><strong>UserDefaults</strong>: used solely for standard local app preferences (declared under Apple's required-reason API code <code>CA92.1</code> in <code>PrivacyInfo.xcprivacy</code>).</li>
+    </ul>
+    <p>We do not operate a cloud backend or database for MedRoot, and your study records are never uploaded to our servers.</p>
+
+    <h2>No Accounts or Sign-In</h2>
+    <p>MedRoot does not require registration, login, phone numbers, email addresses, or user profiles to use any feature.</p>
+
+    <h2>Zero Data Collection &amp; Zero Tracking</h2>
+    <p>In alignment with MedRoot's Apple Privacy Manifest (<code>PrivacyInfo.xcprivacy</code>):</p>
+    <ul>
+        <li><code>NSPrivacyCollectedDataTypes</code> is empty — we do not collect personal data, health data, location, identifiers, diagnostics, or usage telemetry.</li>
+        <li><code>NSPrivacyTracking</code> is <code>false</code> — we do not track you across apps or websites owned by other companies.</li>
+        <li>There are <strong>no third-party advertising networks</strong>, <strong>no analytics SDKs</strong>, and <strong>no AI/cloud transcription services</strong> embedded in the app.</li>
+    </ul>
+
+    <h2>On-Device Audio</h2>
+    <p>Pronunciation audio uses Apple's built-in <strong>AVSpeechSynthesizer</strong> (<code>en-US</code>) locally on your device. No voice recording or microphone access is requested or performed.</p>
+
+    <h2>In-App Purchases (StoreKit 2)</h2>
+    <p>Optional upgrades (<strong>MedRoot Pro Lifetime</strong> and <strong>MedRoot Pro Yearly</strong>) are processed directly by <strong>Apple</strong> through <strong>StoreKit 2</strong>. Entitlement verification runs via Apple's signed transaction APIs (<code>Transaction.currentEntitlements</code>). We never receive your payment card details, billing address, or Apple Account credentials. Purchases are governed by Apple's Terms and Privacy Policy.</p>
+
+    <h2>External Links &amp; Support Email</h2>
+    <p>The app includes links to this Privacy Policy, our Support &amp; Guide page, Apple's Standard End User License Agreement (EULA), and an optional <code>mailto:bo.xu@163.com</code> link if you choose to contact us. Sending an email happens outside the app via your email client; we use any message you send solely to reply to your support request.</p>
+
+    <h2>Data Deletion &amp; Reset</h2>
+    <ul>
+        <li><strong>In-app reset</strong>: open <strong>Progress &rarr; Reset learning progress</strong> to erase mastered terms, streak dates, accuracy history, and the weak-terms queue while keeping your preferences and StoreKit purchases intact.</li>
+        <li><strong>Uninstall</strong>: removing MedRoot from your iPhone deletes all locally stored app data through standard iOS app removal.</li>
+    </ul>
+
+    <h2>Educational Disclaimer (Not Medical Advice)</h2>
+    <p>MedRoot is an <strong>educational terminology tool</strong> intended for students and lifelong learners. It is <strong>not</strong> a medical device, does not provide medical advice, diagnosis, symptom checking, or medication dosing calculations, and does not store personal medical or patient health records (PHI).</p>
+
+    <h2>Children's Privacy</h2>
+    <p>MedRoot is designed for nursing, pre-med, allied-health students, and general adult learners. Because the app does not collect or transmit personal information, we do not knowingly collect personal data from children under 13 (or the applicable age of digital consent).</p>
+
+    <h2>Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Changes will be reflected by updating the "Last updated" date below.</p>
+
+    <h2>Contact Us</h2>
+    <p>Questions about this Privacy Policy or MedRoot? Reach us anytime:</p>
+    <ul>
+        <li><strong>Email</strong>: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+        <li><strong>Developer Team ID</strong>: <code>92N8C7L95T</code></li>
+        <li><strong>Product Guide &amp; Support</strong>: <a href="https://passmetheplay.github.io/pub_doc/medroot_intro.html">medroot_intro.html</a></li>
+        <li><strong>Terms of Use (Apple Standard EULA)</strong>: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula/</a></li>
+    </ul>
+
+    <p class="footer">MedRoot · Educational terminology tool · Not medical advice<br>Last updated: December 26, 2026</p>
+</main>
+</body>
+</html>

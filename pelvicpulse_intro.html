@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PelvicPulse - Pelvic Floor Exercises &amp; Log</title>
+    <meta name="description" content="PelvicPulse is a quiet, gender-neutral, offline-first pelvic floor pacing timer for iPhone with monotonic timing, automatic session logging, Discreet Mode, and honest StoreKit 2 ownership.">
+    <style>
+        :root {
+            --canvas: #F4F4F6;
+            --surface: #FFFFFF;
+            --subtle: #ECEEF3;
+            --primary: #444C6B;
+            --accent-text: #363D57;
+            --sage: #3B6859;
+            --text: #1F2229;
+            --secondary: #5A6070;
+            --muted: #5F6573;
+            --hairline: rgba(31, 34, 41, 0.09);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 0;
+            background-color: var(--canvas);
+        }
+        .hero {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--hairline);
+            padding: 56px 20px 44px;
+            text-align: center;
+        }
+        .hero h1 {
+            color: var(--primary);
+            font-size: 2.3rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            margin: 0 0 8px;
+        }
+        .hero .subtitle {
+            color: var(--accent-text);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0 0 16px;
+        }
+        .hero .intro {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 24px 20px 48px;
+        }
+        section {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 18px;
+        }
+        h2 {
+            color: var(--text);
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin: 0 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        p {
+            color: var(--secondary);
+            margin: 0 0 12px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 8px;
+        }
+        .card {
+            background-color: var(--canvas);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .card p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--secondary);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        th, td {
+            text-align: left;
+            padding: 9px 8px;
+            border-bottom: 1px solid var(--hairline);
+        }
+        th {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+        td.num {
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .badge-included {
+            color: var(--sage);
+            font-weight: 600;
+            font-size: 0.84rem;
+        }
+        .badge-pro {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.84rem;
+        }
+        .disclaimer-box {
+            background-color: var(--subtle);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .disclaimer-box strong {
+            color: var(--text);
+        }
+        ol.citations {
+            padding-left: 20px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin: 8px 0 0;
+        }
+        ol.citations li {
+            margin-bottom: 8px;
+        }
+        .contact {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            padding: 36px 20px;
+            text-align: center;
+        }
+        .contact h2 {
+            color: #FFFFFF;
+            border-bottom-color: #7BB7A2;
+        }
+        .contact p, .contact a {
+            color: #ECEEF3;
+        }
+        .footer {
+            text-align: center;
+            padding: 18px 20px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            background-color: var(--canvas);
+        }
+        .footer a {
+            color: var(--accent-text);
+            margin: 0 8px;
+        }
+        @media (max-width: 600px) {
+            table { font-size: 0.82rem; }
+            th, td { padding: 7px 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>PelvicPulse</h1>
+    <p class="subtitle">Pelvic Floor Exercises &amp; Log</p>
+    <p class="intro">A quiet, gender-neutral, offline-first pacing timer for iPhone. Monotonic timing, automatic local logging, eyes-closed haptics, and instant Discreet Mode—with no accounts, no ads, and no tracking.</p>
+</header>
+
+<main class="container">
+
+    <section>
+        <h2>Core Highlights</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Monotonic Timing Engine</h3>
+                <p>Built on Swift <code>ContinuousClock</code> so countdowns stay accurate frame by frame and never finish instantaneously. Switching apps auto-pauses cleanly with your exact remaining time.</p>
+            </div>
+            <div class="card">
+                <h3>Automatic Logging</h3>
+                <p>Completed sessions save automatically via atomic local JSON the moment your final release finishes—no manual Save button required.</p>
+            </div>
+            <div class="card">
+                <h3>Instant Discreet Mode</h3>
+                <p>Switch labels anytime to neutral wording (<em>Pulse</em>, <em>Steady</em>, <em>Release</em>, and <em>Stage</em> names) without interrupting your session. Local reminders sync automatically.</p>
+            </div>
+            <div class="card">
+                <h3>Haptics &amp; Soft Chimes</h3>
+                <p>CoreHaptics cues and smooth fade-envelope ambient chimes support eyes-closed sessions while mixing cleanly with podcasts or music and honoring your silent switch.</p>
+            </div>
+            <div class="card">
+                <h3>Guilt-Free History</h3>
+                <p>Track sessions, total reps, active streak, a calm 7-day calendar (no red X marks), and a 14-day rhythm chart—always readable offline.</p>
+            </div>
+            <div class="card">
+                <h3>Offline &amp; Private</h3>
+                <p>iPhone-only native app supporting System, Light, and Dark appearance, Dynamic Type, and Reduce Motion. Zero accounts, ads, or analytics SDKs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Built-In Routines</h2>
+        <p>PelvicPulse includes an 8-week progressive ladder, three focused drills, and a fully adjustable Custom Timer.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Routine</th>
+                    <th>Discreet Label</th>
+                    <th>Cadence (S/H/R)</th>
+                    <th>Reps &times; Sets</th>
+                    <th>Duration</th>
+                    <th>Access</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Week 1 &middot; Foundation</td><td>Stage 1 &middot; Base</td><td class="num">3 / 3 / 4 s</td><td class="num">10 &times; 3</td><td class="num">5:30</td><td class="badge-included">Included</td></tr>
+                <tr><td>Week 2 &middot; Steady Control</td><td>Stage 2 &middot; Cadence</td><td class="num">4 / 4 / 5 s</td><td class="num">10 &times; 3</td><td class="num">7:00</td><td class="badge-included">Included</td></tr>
+                <tr><td>Custom Timer</td><td>Custom Cycle</td><td class="num">4 / 4 / 4 s (editable)</td><td class="num">10 &times; 3</td><td class="num">6:30</td><td class="badge-included">Included</td></tr>
+                <tr><td>Week 3 &middot; Deeper Hold</td><td>Stage 3 &middot; Tempo</td><td class="num">4 / 5 / 5 s</td><td class="num">12 &times; 3</td><td class="num">8:54</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Week 4 &middot; Balanced Tempo</td><td>Stage 4 &middot; Balance</td><td class="num">5 / 5 / 6 s</td><td class="num">12 &times; 3</td><td class="num">10:06</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Week 5 &middot; Sustained Base</td><td>Stage 5 &middot; Steady</td><td class="num">5 / 6 / 6 s</td><td class="num">12 &times; 4</td><td class="num">14:36</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Week 6 &middot; Mixed Pulse</td><td>Stage 6 &middot; Pulse</td><td class="num">6 / 6 / 6 s</td><td class="num">14 &times; 3</td><td class="num">13:16</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Week 7 &middot; Extended Hold</td><td>Stage 7 &middot; Endurance</td><td class="num">6 / 8 / 8 s</td><td class="num">12 &times; 4</td><td class="num">18:36</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Week 8 &middot; Maintenance</td><td>Stage 8 &middot; Routine</td><td class="num">8 / 8 / 8 s</td><td class="num">10 &times; 4</td><td class="num">17:00</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Quick Pulses</td><td>Short Rhythm</td><td class="num">1 / 0 / 2 s</td><td class="num">15 &times; 3</td><td class="num">2:45</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Endurance Holds</td><td>Long Steady</td><td class="num">3 / 10 / 6 s</td><td class="num">6 &times; 3</td><td class="num">6:22</td><td class="badge-pro">Pro</td></tr>
+                <tr><td>Gentle Recovery</td><td>Light Release</td><td class="num">2 / 1 / 6 s</td><td class="num">8 &times; 2</td><td class="num">2:44</td><td class="badge-pro">Pro</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Pricing &amp; StoreKit 2 Transparency</h2>
+        <p>Weeks 1&ndash;2, Custom Timer, Discreet Mode, and automatic local history are included permanently at no cost. PelvicPulse Pro unlocks Weeks 3&ndash;8 and all three focused drills with no ads and no introductory trial traps.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>PelvicPulse Pro Lifetime</h3>
+                <p><strong>US reference price: $29.99</strong> (one-time purchase, never renews). Verified permanently through Apple StoreKit 2 across updates, reinstalls, and new devices.</p>
+            </div>
+            <div class="card">
+                <h3>PelvicPulse Pro Yearly</h3>
+                <p><strong>US reference price: $14.99 / year</strong> (auto-renewable annual subscription, no trial). Cancel anytime at least 24 hours before period end in Apple Account Settings.</p>
+            </div>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.88rem; color: var(--muted);">Reference prices are shown for convenience only; actual regional pricing is always displayed in-app by the App Store before purchase confirmation. Charged to your Apple Account at confirmation. Restore eligible purchases anytime inside Settings or the upgrade sheet.</p>
+    </section>
+
+    <section>
+        <h2>Wellness Disclaimer &amp; Citations</h2>
+        <div class="disclaimer-box">
+            <strong>General wellness exercise timer &middot; Not medical advice or diagnosis.</strong> PelvicPulse helps you pace breathing and pelvic floor exercise routines consistently. It does not diagnose, treat, cure, or prevent any medical condition. Stop if you feel pain or discomfort, breathe normally without holding your breath, and consult a qualified clinician or pelvic health physiotherapist for persistent symptoms or post-surgical recovery.
+        </div>
+        <p>Peer-reviewed background reading referenced inside the app:</p>
+        <ol class="citations">
+            <li>Dumoulin C, Cacciari LP, Hay-Smith EJC (2018). <em>Pelvic floor muscle training versus no treatment, or inactive control treatments, for urinary incontinence in women.</em> Cochrane Database of Systematic Reviews, Issue 10, CD005654. DOI: 10.1002/14651858.CD005654.pub4.</li>
+            <li>B&oslash; K, Frawley HC, Haylen BT, et al. (2017). <em>An International Urogynecological Association (IUGA)/International Continence Society (ICS) joint report on the terminology for the conservative and nonpharmacological management of female pelvic floor dysfunction.</em> International Urogynecology Journal, 28(2), 191&ndash;213. DOI: 10.1007/s00192-016-3123-4.</li>
+            <li>Anderson CA, Omar MI, Campbell SE, et al. (2015). <em>Conservative management for postprostatectomy urinary incontinence.</em> Cochrane Database of Systematic Reviews, Issue 1, CD001843. DOI: 10.1002/14651858.CD001843.pub5.</li>
+        </ol>
+    </section>
+
+</main>
+
+<div class="contact">
+    <h2>Support</h2>
+    <p>Questions, feedback, or purchase recovery assistance?</p>
+    <p>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></p>
+</div>
+
+<footer class="footer">
+    <p>PelvicPulse &middot; iPhone (iOS 17.0+) &middot; Bundle ID <code>com.weile.pelvicpulse</code></p>
+    <p>
+        <a href="https://passmetheplay.github.io/pub_doc/pelvicpulse_privacy.html">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple EULA)</a>
+        <a href="mailto:bo.xu@163.com">Contact</a>
+    </p>
+</footer>
+
+</body>
+</html>

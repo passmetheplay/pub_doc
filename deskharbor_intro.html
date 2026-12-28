@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeskHarbor — Study Focus Timer &amp; Rain Desk</title>
+    <meta name="description" content="DeskHarbor is a calm, offline-first iOS Pomodoro and Flowtime focus timer with live procedural ambient sound mixing and 12 minute-earned architectural desk items.">
+    <style>
+        :root {
+            --canvas: #F4F2EE;
+            --surface: #FAF8F4;
+            --surface-recessed: #ECE8E1;
+            --hairline: rgba(31, 30, 28, 0.10);
+            --ink-primary: #1F1E1C;
+            --ink-secondary: #59554E;
+            --ink-muted: #6B665D;
+            --accent-fill: #3B6D59;
+            --accent-text: #2F5948;
+            --accent-tint: #EEF3F0;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #141513;
+                --surface: #1D1F1C;
+                --surface-recessed: #262925;
+                --hairline: rgba(242, 239, 233, 0.12);
+                --ink-primary: #F2EFE9;
+                --ink-secondary: #B5B0A6;
+                --ink-muted: #9C978D;
+                --accent-fill: #3B6D59;
+                --accent-text: #8EC8AE;
+                --accent-tint: #1E2D26;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.62;
+            background-color: var(--canvas);
+            color: var(--ink-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 20px 64px;
+        }
+        .hero {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 36px 28px;
+            margin-bottom: 24px;
+        }
+        .hero-kicker {
+            margin: 0 0 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-text);
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+        }
+        .hero-lead {
+            margin: 0;
+            max-width: 60ch;
+            font-size: 1.05rem;
+            color: var(--ink-secondary);
+        }
+        .promise {
+            margin-top: 20px;
+            border-left: 3px solid var(--accent-fill);
+            background-color: var(--accent-tint);
+            padding: 10px 14px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.94rem;
+            color: var(--ink-primary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 14px;
+            padding: 20px 22px;
+        }
+        .section-card {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        h2 {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        h3 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+        p {
+            margin: 0 0 10px;
+            color: var(--ink-secondary);
+            font-size: 0.95rem;
+        }
+        p:last-child { margin-bottom: 0; }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--ink-secondary);
+            font-size: 0.95rem;
+        }
+        li { margin-bottom: 7px; }
+        li:last-child { margin-bottom: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            margin-top: 8px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--hairline);
+            vertical-align: top;
+        }
+        th {
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+        td { color: var(--ink-secondary); }
+        tr:last-child td { border-bottom: none; }
+        code {
+            font-family: ui-monospace, "SF Mono", Menlo, monospace;
+            font-size: 0.86em;
+            background-color: var(--surface-recessed);
+            color: var(--ink-primary);
+            padding: 2px 6px;
+            border-radius: 5px;
+            word-break: break-all;
+        }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .mono {
+            font-family: ui-monospace, "SF Mono", Menlo, monospace;
+            font-size: 0.9em;
+        }
+        footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            justify-content: space-between;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <header class="hero">
+            <p class="hero-kicker">iOS 17+ · iPhone &amp; iPad · Offline-First</p>
+            <h1>DeskHarbor</h1>
+            <p class="hero-lead">A calm rain-window study desk combining Pomodoro and Flowtime timers, live procedural ambient sound mixing, and 12 architectural desk items earned solely through focused minutes.</p>
+            <p class="promise">No accounts, no onboarding quizzes, no ads, and zero coins or paywalls on earnable desk items.</p>
+        </header>
+
+        <section class="grid" aria-label="Core capabilities">
+            <div class="card">
+                <h3>Pomodoro &amp; Flowtime</h3>
+                <p>Choose Standard (25/5/15), Deep (50/10/20), or Custom presets — or focus flexibly in Flowtime with automatic 1:5 breaks and a 4-hour safety cap.</p>
+            </div>
+            <div class="card">
+                <h3>26-Tick Hairline Ruler</h3>
+                <p>Track elapsed minutes visually beneath a wall-clock accurate timer that recovers cleanly across backgrounding, screen lock, and relaunch.</p>
+            </div>
+            <div class="card">
+                <h3>Live Procedural Audio</h3>
+                <p>Blend Rain, Brown noise, Soft cafe hum, and Fireplace crackle synthesized on device with <code>AVAudioEngine</code> — zero downloads, gentle fades, soft limiter.</p>
+            </div>
+            <div class="card">
+                <h3>12 Minute-Earned Items</h3>
+                <p>Grow your walnut-and-linen study desk from 0 to 3,600 focus minutes. Deleting an individual log entry never rolls back earned items.</p>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2>Core Access vs. DeskHarbor Pro</h2>
+            <p>DeskHarbor separates quiet everyday focus tools from optional atmosphere and analytics upgrades:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature Area</th>
+                        <th>Included Without Purchase</th>
+                        <th>DeskHarbor Pro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Focus Timers</td>
+                        <td>Pomodoro (Standard, Deep, Custom), Flowtime 1:5, local completion alerts, haptics</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>Desk Collection</td>
+                        <td>All 12 architectural desk items (0 to 3,600 focus minutes)</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>Ambient Sound Mixer</td>
+                        <td>Rain, Brown noise, Master volume, 2 built-in mixes (Rainy desk &amp; Deep static)</td>
+                        <td>Adds Soft cafe hum, Fireplace crackle, and up to 20 saved custom mixes</td>
+                    </tr>
+                    <tr>
+                        <td>Window Atmosphere</td>
+                        <td>Dusk rain</td>
+                        <td>Adds Morning fog, Late lamp, and Snow quiet</td>
+                    </tr>
+                    <tr>
+                        <td>Subjects &amp; Focus Log</td>
+                        <td>Up to 5 active subjects, Week bar chart, subject breakdown, session timeline</td>
+                        <td>Unlimited active subjects, Month &amp; All-time views, RFC 4180 CSV export</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section-card">
+            <h2>StoreKit 2 Purchases &amp; Subscription Terms</h2>
+            <ul>
+                <li><strong>DeskHarbor Pro Yearly</strong> (<code>com.weile.appfactory.deskharbor.pro.yearly</code>): Auto-renewable annual subscription. No introductory trial offer is configured in v1.0.0.</li>
+                <li><strong>DeskHarbor Pro Lifetime</strong> (<code>com.weile.appfactory.deskharbor.pro.lifetime</code>): Optional one-time non-consumable purchase with no recurring billing or auto-renewal.</li>
+                <li><strong>Pricing &amp; Billing:</strong> Exact prices are displayed on the in-app purchase sheet and App Store confirmation screen in your local currency. Payment is charged to your Apple Account at confirmation of purchase.</li>
+                <li><strong>Renewal &amp; Cancellation:</strong> The Yearly subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in App Store Settings after purchase.</li>
+                <li><strong>Restore Purchases:</strong> Tap <em>Restore Purchases</em> inside the Paywall or under <em>Me → Support &amp; legal</em> using the same Apple Account.</li>
+            </ul>
+        </section>
+
+        <section class="section-card">
+            <h2>Support &amp; Troubleshooting</h2>
+            <ul>
+                <li><strong>Audio stopped after unplugging headphones:</strong> DeskHarbor intentionally pauses ambient audio on output disconnect so sound does not play unexpectedly in quiet spaces, while keeping your focus timer running. Tap <em>Play</em> inside the Ambient Sound sheet to resume.</li>
+                <li><strong>Managing data:</strong> Open <em>Me → Delete local data</em> to choose <em>Clear Sessions Only</em> (preserves earned desk items) or <em>Reset Everything</em>. Pro access linked to your Apple Account is never affected.</li>
+                <li><strong>Missing completion alerts:</strong> Notifications are requested once on your first <em>Start Focus</em> tap. Enable them anytime under iOS <em>Settings → Notifications → DeskHarbor</em>.</li>
+                <li><strong>Direct support:</strong> Email <a href="mailto:bo.xu@163.com" class="mono">bo.xu@163.com</a> (Developer Team ID <span class="mono">92N8C7L95T</span>).</li>
+            </ul>
+        </section>
+
+        <footer>
+            <span>&copy; 2026 DeskHarbor · Version 1.0.0</span>
+            <nav class="nav-links" aria-label="Legal links">
+                <a href="deskharbor_privacy.html">Privacy Policy</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+                <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>
+            </nav>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoopTally — Crochet &amp; Knitting Row Counter</title>
+    <meta name="description" content="LoopTally is a calm, offline-first crochet and knitting row counter with blind tap mode, linked repeat and shaping rules, a 20-stitch US/UK glossary, and a 25-size hook converter.">
+    <meta name="keywords" content="LoopTally, crochet row counter, knitting row counter, stitch counter, hook size converter, US UK stitch glossary, blind counter">
+    <style>
+        :root {
+            --canvas: #F8F5EF;
+            --surface: #FFFDF9;
+            --surface-sunk: #EFEAE0;
+            --accent-surface: #FAF3F5;
+            --hairline: rgba(34, 30, 27, 0.12);
+            --ink: #221E1B;
+            --ink-secondary: #5D554E;
+            --ink-muted: #6F665E;
+            --accent-fill: #8B3B59;
+            --accent-text: #7A324D;
+            --sage: #3B634C;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #1A1715;
+                --surface: #24201D;
+                --surface-sunk: #2E2925;
+                --accent-surface: #2D2125;
+                --hairline: rgba(245, 241, 235, 0.12);
+                --ink: #F5F1EB;
+                --ink-secondary: #BDB4AA;
+                --ink-muted: #A3998F;
+                --accent-fill: #8B3B59;
+                --accent-text: #E29AB4;
+                --sage: #7EB595;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header.hero {
+            padding: 56px 0 36px;
+            border-bottom: 1px solid var(--hairline);
+        }
+        .eyebrow {
+            font-size: 0.875rem;
+            color: var(--accent-text);
+            font-weight: 600;
+            margin: 0 0 8px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 12px;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--ink-secondary);
+            margin: 0 0 16px;
+            max-width: 600px;
+        }
+        .hero-meta {
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            margin: 0;
+        }
+        main {
+            padding: 28px 0 48px;
+        }
+        section {
+            margin-bottom: 32px;
+        }
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+            margin: 0 0 14px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+        .card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 6px;
+        }
+        .card p {
+            font-size: 0.93rem;
+            color: var(--ink-secondary);
+            margin: 0;
+        }
+        .panel {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 20px 24px;
+        }
+        .panel p {
+            margin: 0 0 12px;
+            color: var(--ink-secondary);
+        }
+        .panel p:last-child, .panel ul:last-child {
+            margin-bottom: 0;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--ink-secondary);
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        li:last-child {
+            margin-bottom: 0;
+        }
+        strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.88em;
+            background-color: var(--surface-sunk);
+            color: var(--ink);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        .facts {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+        .facts th, .facts td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--hairline);
+            vertical-align: top;
+        }
+        .facts tr:last-child th, .facts tr:last-child td {
+            border-bottom: none;
+        }
+        .facts th {
+            width: 32%;
+            color: var(--ink);
+            font-weight: 600;
+        }
+        .facts td {
+            color: var(--ink-secondary);
+            word-break: break-word;
+        }
+        a {
+            color: var(--accent-text);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+        }
+        a:hover {
+            opacity: 0.85;
+        }
+        .support-bar {
+            background-color: var(--accent-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 20px 24px;
+        }
+        .support-bar p {
+            margin: 0 0 8px;
+            color: var(--ink-secondary);
+        }
+        .support-bar p:last-child {
+            margin-bottom: 0;
+        }
+        footer {
+            border-top: 1px solid var(--hairline);
+            padding: 24px 0 40px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-size: 0.875rem;
+        }
+        footer nav {
+            margin-bottom: 8px;
+        }
+        footer nav a {
+            margin: 0 10px;
+        }
+        @media (max-width: 520px) {
+            header.hero { padding: 36px 0 24px; }
+            h1 { font-size: 2rem; }
+            .panel, .support-bar { padding: 16px 18px; }
+            .facts th { width: 42%; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header class="hero">
+        <p class="eyebrow">iOS Craft Utility · Version 1.0.0</p>
+        <h1>LoopTally</h1>
+        <p class="subtitle">A quiet, offline-first crochet and knitting row counter built to open straight to Row 0 — with eyes-free counting, linked repeat rules, a 20-stitch US/UK glossary, and a 25-size hook converter.</p>
+        <p class="hero-meta">No accounts · No ads · No tracking · Local JSON storage</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Core Tools</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>One-Tap Row Counter</h3>
+                    <p>Launch directly onto your active project with +1, &minus;1, Jump to Row, undoable Reset to Row 0, a 20-step Undo ring buffer, optional row target progress, and a built-in session timer.</p>
+                </div>
+                <div class="card">
+                    <h3>Full-Screen Blind Mode</h3>
+                    <p>Count eyes-free using a generous tap-anywhere arena with CoreHaptics mechanical clicks, optional ambient wood-tick audio that mixes with podcasts, and a scoped screen-awake toggle.</p>
+                </div>
+                <div class="card">
+                    <h3>Linked Repeat &amp; Shaping Rules</h3>
+                    <p>Define repeat cycles and shaping offsets derived directly from your current row. LoopTally displays next-action math, cycle pips, trigger banners, and double-pulse haptics automatically.</p>
+                </div>
+                <div class="card">
+                    <h3>20-Stitch US / UK Glossary</h3>
+                    <p>Browse monochrome vector crochet chart symbols for 20 essential stitches. Toggle US or UK primary naming, search by abbreviation, and open turning-chain and step-by-step instructions.</p>
+                </div>
+                <div class="card">
+                    <h3>25-Size Hook Converter</h3>
+                    <p>Convert smoothly between Metric mm (2.0 mm to 30.0 mm), US (CYC), and UK / Canada sizing with a synced 3-column selector and tappable 25-row yarn weight reference chart.</p>
+                </div>
+                <div class="card">
+                    <h3>Projects &amp; Craft Ledger</h3>
+                    <p>Organize active WIPs and archived finishes with yarn weight, dye lot, hook size, and elapsed time. Track total rows tallied, hours crafted, and completed pieces inside the Me tab.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>On-Device Data &amp; Backups</h2>
+            <div class="panel">
+                <p>All projects, row counts, preferences, notes, and optional project photos remain strictly on your device in atomic JSON storage (<code>workspace.json</code> with automatic <code>workspace.bak.json</code> recovery). LoopTally requires no account and includes no analytics or advertising SDKs.</p>
+                <ul>
+                    <li><strong>Raw JSON Backup</strong>: Available under <strong>Me &gt; Export Data Backup</strong> so your full project data stays portable at any time.</li>
+                    <li><strong>CSV &amp; PDF Summaries (Pro)</strong>: Export all projects as UTF-8 CSV or generate a 1-page printable PDF project summary card directly on-device.</li>
+                    <li><strong>Data Retention</strong>: If a subscription lapses, existing projects, counts, notes, photos, and linked rules remain readable and exportable via raw JSON backup.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Access &amp; LoopTally Pro (StoreKit 2)</h2>
+            <div class="panel">
+                <p>Without a purchase, LoopTally includes the core row counter, Blind Mode, 20-stitch US/UK glossary, 25-size hook converter, raw JSON backup export, up to <strong>2 active projects</strong> (completed/archived projects never consume slots), and up to <strong>2 manual secondary counters</strong> per project.</p>
+                <p><strong>LoopTally Pro</strong> unlocks unlimited active projects, unlimited manual counters, linked repeat and shaping rules, on-device project photos and notes, and formatted CSV and 1-page PDF exports.</p>
+                <table class="facts" style="margin-top: 12px;">
+                    <tr>
+                        <th>Subscription Group</th>
+                        <td><code>LoopTally Pro</code> (ID <code>3D84A6E28D11</code>)</td>
+                    </tr>
+                    <tr>
+                        <th>Yearly Plan</th>
+                        <td><code>com.weile.appfactory.looptally.pro.yearly</code> — Auto-renewable yearly subscription. <strong>No free trial</strong> is offered.</td>
+                    </tr>
+                    <tr>
+                        <th>Lifetime Plan</th>
+                        <td><code>com.weile.appfactory.looptally.pro.lifetime</code> — One-time non-consumable purchase with no recurring charges.</td>
+                    </tr>
+                    <tr>
+                        <th>Pricing &amp; Billing</th>
+                        <td>Current regional pricing is displayed inside the app via StoreKit 2 before purchase confirmation. Payment is charged to your Apple Account at confirmation.</td>
+                    </tr>
+                    <tr>
+                        <th>Renewal &amp; Cancel</th>
+                        <td>Yearly subscriptions automatically renew unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Support &amp; Troubleshooting</h2>
+            <div class="support-bar">
+                <p><strong>Restore purchases</strong>: Open the <strong>Me</strong> tab and tap <strong>Restore Purchases</strong> while signed into the same Apple Account used for the original purchase.</p>
+                <p><strong>Contact developer</strong>: Email <a href="mailto:bo.xu@163.com">bo.xu@163.com</a> with your iOS version and LoopTally version (Team <code>92N8C7L95T</code>). Or tap <strong>Me &gt; Support</strong> inside the app to pre-fill device details.</p>
+                <p><strong>Legal</strong>: <a href="looptally_privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <nav>
+            <a href="looptally_privacy.html">Privacy Policy</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+            <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>
+        </nav>
+        <p>LoopTally · Bundle ID <code>com.weile.appfactory.looptally</code> · Team <code>92N8C7L95T</code></p>
+    </footer>
+</div>
+</body>
+</html>

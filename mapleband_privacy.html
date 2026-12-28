@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MapleBand</title>
+  <meta name="description" content="Privacy Policy for MapleBand, an independent offline-first CELPIP four-skill exam companion for iPhone." />
+  <style>
+    :root { --canvas: #F8F6F2; --surface: #FFFFFF; --ink: #18181A; --ink-secondary: #4E4D4A; --muted: #63605B; --accent: #9E222A; --border: rgba(24,24,26,0.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; line-height: 1.7; color: var(--ink); background: var(--canvas); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 28px; }
+    .eyebrow { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+    .summary { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
+    a { color: var(--accent); }
+    footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Legal &amp; Privacy</p>
+    <h1>MapleBand Privacy Policy</h1>
+    <p>Independent offline-first CELPIP Listening, Reading, Writing, and Speaking companion for iPhone.</p>
+  </header>
+
+  <div class="summary">
+    <p><strong>Short version:</strong> MapleBand keeps all study progress, draft essays, and optional Speaking recordings locally on your iPhone. It requires no account, contains no ads, includes no third-party analytics SDKs, and collects no personal data.</p>
+  </div>
+
+  <h2>1. Local-Only Data Storage</h2>
+  <ul>
+    <li><strong>Practice progress &amp; mistakes:</strong> Saved locally inside the app's private Application Support folder (<code>progress_v1.json</code>) using atomic local writes.</li>
+    <li><strong>Preferences:</strong> Target CLB, exam date, explanation language, and appearance are stored locally via Apple's <code>UserDefaults</code> API (Privacy Manifest reason <code>CA92.1</code>).</li>
+    <li><strong>Optional Speaking audio recordings:</strong> When microphone access is granted, practice responses are saved strictly on-device under <code>Documents/Recordings/</code> for personal playback. Audio never leaves your device and is never uploaded to any server.</li>
+  </ul>
+
+  <h2>2. No Accounts, Ads, or Tracking</h2>
+  <p>MapleBand requires no sign-in and integrates zero third-party advertising, tracking, or analytics SDKs. On Apple's App Store privacy label, MapleBand is classified as <strong>Data Not Collected</strong>.</p>
+
+  <h2>3. In-App Purchases &amp; Subscriptions</h2>
+  <p>Optional MapleBand Pro subscriptions are processed solely by Apple via <strong>StoreKit 2</strong> and your <strong>Apple Account</strong> under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> and the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement (EULA)</a>.</p>
+
+  <h2>4. Deleting Your Data</h2>
+  <p>Open <em>Settings → Reset Practice Data</em> inside MapleBand to clear progress, mistakes, and saved Speaking recordings while preserving preferences and active subscriptions. Deleting the app removes all local data permanently.</p>
+
+  <h2>5. Independent Disclaimer</h2>
+  <p>MapleBand is an independent study companion and is not affiliated with, endorsed by, or sponsored by Paragon Testing Enterprises or CELPIP.</p>
+
+  <h2>6. Contact</h2>
+  <p>Email <a href="mailto:bo.xu@163.com">bo.xu@163.com</a> · Developer Team ID: <code>92N8C7L95T</code> · Bundle ID: <code>com.weile.mapleband</code></p>
+
+  <footer>
+    Last updated: December 26, 2026 · <a href="mapleband_intro.html">Support Guide</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple EULA)</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — ClefSprint</title>
+  <meta name="description" content="Privacy Policy for ClefSprint, an offline-first sight-reading trainer for iPhone. Local-only storage, optional on-device microphone pitch detection, zero ads, zero tracking.">
+  <style>
+    :root {
+      --bg-canvas: #F7F6F1;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F1EFE9;
+      --hairline: #E2DFD5;
+      --hairline-inner: #ECE9E0;
+      --ink-primary: #181A1F;
+      --ink-secondary: #525866;
+      --ink-muted: #5C626E;
+      --accent: #22436B;
+      --accent-text: #1B3759;
+      --accent-tint: #EEF2F7;
+      --correct: #1E6B4D;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14px;
+    }
+
+    .top-nav a {
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .brand-label {
+      color: var(--ink-muted);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: "New York", Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .summary-strip {
+      background: var(--accent-tint);
+      border: 1px solid #CAD6E5;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 24px 0 28px;
+      font-size: 14.5px;
+      color: var(--ink-primary);
+    }
+
+    .summary-strip strong {
+      color: var(--accent-text);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 28px 28px;
+    }
+
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline-inner);
+    }
+
+    section:first-of-type {
+      padding-top: 0;
+    }
+
+    section:last-of-type {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin: 0 0 10px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink-primary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent-text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      background: var(--bg-elevated);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--ink-primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline-inner);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--ink-secondary);
+      font-weight: 600;
+      background: var(--bg-canvas);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+    }
+
+    footer a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 24px 16px 48px; }
+      .card { padding: 20px 18px; }
+      h1 { font-size: 27px; }
+      table { font-size: 13px; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="Page navigation">
+      <span class="brand-label">ClefSprint · Privacy</span>
+      <a href="clefsprint_intro.html">Product Guide &amp; Support</a>
+    </nav>
+
+    <header>
+      <h1>ClefSprint Privacy Policy</h1>
+      <p class="subtitle">Offline-first sight-reading trainer for iPhone · Developer Team 92N8C7L95T</p>
+    </header>
+
+    <div class="summary-strip">
+      <strong>Short version:</strong> ClefSprint stores all practice history and preferences locally on your iPhone. It requires no account, contains no ads or tracking SDKs, and collects zero personal data. Optional microphone pitch detection runs strictly in memory on your device and is never recorded or uploaded.
+    </div>
+
+    <main class="card">
+      <section>
+        <h2>1. Introduction</h2>
+        <p>Thank you for using <strong>ClefSprint</strong> (bundle identifier <code>com.weile.clefsprint</code>). This policy explains what information the iOS application handles, how it stays on your device, and how optional Apple in-app purchases and permissions work.</p>
+      </section>
+
+      <section>
+        <h2>2. Local On-Device Storage Only</h2>
+        <p>All app data created while using ClefSprint stays locally on your device. ClefSprint does not operate developer cloud accounts or backend servers for user data.</p>
+        <ul>
+          <li><strong>Practice history &amp; stats:</strong> Note attempts, accuracy ratios, reaction times, streaks, and your Timed 60s personal best are saved atomically in a local JSON file (<code>Application Support/ClefSprint/progress_v1.json</code>).</li>
+          <li><strong>Preferences:</strong> Selected clef, locked octave range, appearance (Light, Dark, or System), note naming style (C D E or Do Re Mi), audio tone toggle, fingering hint toggle, and microphone opt-in state are stored using Apple's <code>UserDefaults</code> (Privacy Manifest reason <code>CA92.1</code>).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Optional Microphone Access (Local Processing Only)</h2>
+        <p>Microphone access is <strong>off by default</strong> and ClefSprint never prompts for microphone permission at launch. The full tap-piano keyboard works completely without granting microphone access.</p>
+        <ul>
+          <li>If you explicitly turn on optional pitch detection, ClefSprint analyzes live audio buffers locally in memory on your device using an on-device YIN pitch estimator to recognize notes played on an acoustic instrument.</li>
+          <li>Audio is <strong>never written to disk, never recorded, never transcribed by any third-party service, and never uploaded</strong> to any server.</li>
+          <li>You can turn microphone input off inside ClefSprint at any time or revoke permission in <em>iOS Settings &gt; ClefSprint &gt; Microphone</em>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. No Accounts, No Ads, and No Tracking</h2>
+        <p>Consistent with our Apple App Privacy Manifest (<code>PrivacyInfo.xcprivacy</code>):</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Privacy Attribute</th>
+              <th>ClefSprint Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Data Collected by Developer</td>
+              <td>None (<code>NSPrivacyCollectedDataTypes: []</code>)</td>
+            </tr>
+            <tr>
+              <td>Cross-App Tracking</td>
+              <td>No (<code>NSPrivacyTracking: false</code>)</td>
+            </tr>
+            <tr>
+              <td>User Accounts / Login</td>
+              <td>Not required and not offered</td>
+            </tr>
+            <tr>
+              <td>Third-Party Ads or Analytics SDKs</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>Required-Reason API</td>
+              <td><code>UserDefaults</code> (<code>CA92.1</code> — app preferences only)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>5. In-App Purchases &amp; Subscriptions (StoreKit 2)</h2>
+        <p>Optional upgrades—<strong>ClefSprint Pro Lifetime</strong> (one-time non-consumable purchase, <code>com.weile.clefsprint.pro.lifetime</code>) and <strong>ClefSprint Pro Yearly</strong> (auto-renewing annual subscription, <code>com.weile.clefsprint.pro.yearly</code>)—are processed directly by <strong>Apple</strong> through <strong>StoreKit 2</strong>.</p>
+        <ul>
+          <li>Payment billing, receipts, refunds, and subscription renewals are handled solely by Apple under Apple's terms and privacy policy. We do not receive your payment card details or billing address.</li>
+          <li>Yearly subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period via <em>iOS Settings &gt; Apple ID &gt; Subscriptions</em>.</li>
+          <li>Terms of Use: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Data Deletion &amp; Control</h2>
+        <ul>
+          <li><strong>In-app reset:</strong> Open <em>Progress &gt; Reset progress</em> to permanently erase all drill history, accuracy stats, and streaks stored on your device. Your preferences and StoreKit Pro entitlement are preserved.</li>
+          <li><strong>Uninstall:</strong> Removing ClefSprint from your iPhone deletes all locally stored practice files and preferences as part of standard iOS app removal.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Children's Privacy</h2>
+        <p>ClefSprint is suitable for a general audience, including music students learning sight-reading. Because ClefSprint requires no account and collects no personal data, we do not knowingly collect personal information from children or any other users.</p>
+      </section>
+
+      <section>
+        <h2>8. Policy Updates</h2>
+        <p>If ClefSprint's data practices change in a future release, we will update this page and revise the "Last updated" date below before distributing that update.</p>
+      </section>
+
+      <section>
+        <h2>9. Contact</h2>
+        <p>Questions about this Privacy Policy or ClefSprint may be directed to:</p>
+        <ul>
+          <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+          <li>Developer Team ID: <code>92N8C7L95T</code></li>
+          <li>Scope: ClefSprint iOS application (<code>com.weile.clefsprint</code>)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>Last updated: December 26, 2026</span>
+      <span>
+        <a href="clefsprint_intro.html">Product Guide</a> ·
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

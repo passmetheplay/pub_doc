@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — FlareLog</title>
+    <meta name="description" content="FlareLog Privacy Policy: 100% on-device symptom logging, no accounts, no cloud uploads, no ads, and no tracking SDKs.">
+    <style>
+        :root {
+            --canvas: #F5F4F0;
+            --surface: #FAF9F5;
+            --hairline: rgba(32, 34, 33, 0.10);
+            --ink: #202221;
+            --ink-secondary: #4F5451;
+            --ink-muted: #636864;
+            --accent: #26564A;
+            --accent-soft: #E5EEEA;
+            --accent-soft-ink: #1F473D;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #161918;
+                --surface: #1F2422;
+                --hairline: rgba(236, 235, 230, 0.10);
+                --ink: #ECEBE6;
+                --ink-secondary: #C2C6C2;
+                --ink-muted: #989F9A;
+                --accent: #82C0AC;
+                --accent-soft: #233630;
+                --accent-soft-ink: #A8DCCB;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--ink);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 24px 20px 56px;
+        }
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 36px 28px;
+        }
+        header {
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin: 0 0 8px;
+        }
+        .subtitle {
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .summary-note {
+            background-color: var(--accent-soft);
+            color: var(--accent-soft-ink);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 0 0 28px;
+            font-size: 0.95rem;
+        }
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 28px 0 10px;
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--ink-secondary);
+        }
+        ul {
+            margin: 0 0 12px;
+            padding-left: 20px;
+            color: var(--ink-secondary);
+        }
+        li { margin-bottom: 6px; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.88em;
+            background-color: var(--canvas);
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: var(--ink);
+        }
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        footer {
+            border-top: 1px solid var(--hairline);
+            margin-top: 32px;
+            padding-top: 18px;
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        @media (max-width: 520px) {
+            main { padding: 24px 18px; }
+            h1 { font-size: 1.55rem; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <h1>FlareLog — Privacy Policy</h1>
+        <p class="subtitle">Private chronic symptom &amp; flare journal for iPhone and iPad · On-device storage only</p>
+    </header>
+
+    <p class="summary-note">
+        <strong>Summary:</strong> FlareLog stores all symptom logs, notes, tags, and preferences strictly on your device. There are no accounts, no cloud servers operated by us, no advertisements, and no analytics or tracking SDKs.
+    </p>
+
+    <h2>1. Local-Only Health &amp; Journal Data</h2>
+    <p>Everything you enter in FlareLog — including severity ratings, energy levels, selected symptoms, possible triggers, optional notes, custom tags, condition selections, flare threshold settings, and optional PDF visit header details (name, medications, visit questions) — is saved locally on your device inside the app&rsquo;s protected Application Support directory as a JSON file (<code>flarelog_store_v1.json</code>). Lightweight interface preferences such as appearance mode are stored in iOS <code>UserDefaults</code>.</p>
+    <p>We do not operate servers that receive, store, sync, or analyze your journal entries. Data leaves your device only if you explicitly choose to export or share a PDF, CSV, or JSON file through the system iOS Share Sheet.</p>
+
+    <h2>2. No Accounts, Ads, or Tracking</h2>
+    <ul>
+        <li>No account registration, email address, or sign-in is required to use FlareLog.</li>
+        <li>FlareLog contains no third-party advertisements and no cross-app tracking or analytics SDKs.</li>
+        <li>FlareLog makes no network calls to third-party AI or data-processing services.</li>
+        <li>Our App Privacy Manifest declares zero collected data types and <code>NSPrivacyTracking = false</code>.</li>
+    </ul>
+
+    <h2>3. Face ID &amp; Biometric App Lock</h2>
+    <p>FlareLog offers an optional app lock powered by Apple&rsquo;s <code>LocalAuthentication</code> framework (Face ID, Touch ID, or device passcode fallback) along with an automatic background privacy shield. All biometric verification happens strictly inside iOS. FlareLog never accesses, stores, or transmits biometric data.</p>
+    <p>If your device does not have biometrics or a passcode configured, the lock option stays disabled so you are never locked out of your entries.</p>
+
+    <h2>4. Exports &amp; Temporary Files</h2>
+    <p>When you export a 1-page clinical visit PDF summary or a full CSV/JSON backup, the file is generated locally on your device and placed temporarily in the system temporary directory solely to hand off to the iOS Share Sheet. Temporary export files are deleted immediately after the Share Sheet closes. CSV exports apply formula-injection escaping to cells beginning with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code>.</p>
+
+    <h2>5. In-App Purchases &amp; Subscriptions (StoreKit 2)</h2>
+    <p>Optional upgrades to <strong>FlareLog Pro</strong> are processed directly by Apple via StoreKit 2:</p>
+    <ul>
+        <li><strong>FlareLog Pro Yearly</strong> (<code>com.weile.appfactory.flarelog.pro.yearly</code>): auto-renewable yearly subscription. No introductory free trial is offered unless explicitly displayed on the App Store purchase sheet.</li>
+        <li><strong>FlareLog Pro Lifetime</strong> (<code>com.weile.appfactory.flarelog.pro.lifetime</code>): optional one-time non-consumable purchase with no recurring billing.</li>
+    </ul>
+    <p>Localized prices are displayed dynamically on the purchase sheet prior to confirmation. Payment is charged to your Apple Account upon confirmation. The yearly subscription renews automatically unless canceled at least 24 hours before the end of the current period. You can manage or cancel your subscription anytime in <strong>iOS Settings &gt; Apple Account &gt; Subscriptions</strong>.</p>
+    <p>We never receive your payment card details or billing address. Terms of Use are governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement (EULA)</a>.</p>
+
+    <h2>6. Not a Medical Device or Medical Advice</h2>
+    <p>FlareLog is a personal tracking notebook designed to help you organize self-reported observations. It is not a medical device. Trigger co-occurrence rates reflect log timing only — correlation is not medical advice, a diagnosis, or treatment, and the app does not provide emergency alerts. Always consult a qualified healthcare professional regarding medical concerns.</p>
+
+    <h2>7. Data Retention &amp; Deletion</h2>
+    <ul>
+        <li><strong>In-app reset:</strong> Open <strong>Me &gt; Delete all data</strong> to permanently remove all logged entries, custom tags, and PDF notes from this device. Your Apple StoreKit purchase status is stored separately by Apple and is unaffected.</li>
+        <li><strong>Uninstall:</strong> Deleting FlareLog from your device removes all locally stored app data according to iOS app removal behavior.</li>
+        <li><strong>Corrupted file backup:</strong> If a local log file cannot be decoded on launch, FlareLog preserves a timestamped backup copy on device so you can recover your data without silent loss.</li>
+    </ul>
+
+    <h2>8. Device Backups</h2>
+    <p>Because FlareLog stores your journal in Application Support without disabling standard iOS backups, your entries may be included in encrypted device backups or iCloud Device Backups if you enable those features in iOS Settings. Those backups are governed by Apple&rsquo;s privacy policy and your device passcode.</p>
+
+    <h2>9. Children&rsquo;s Privacy</h2>
+    <p>FlareLog is designed as a personal health-tracking notebook for adults and general audiences managing chronic symptoms. Because we do not operate accounts or collect personal information on servers, we do not knowingly collect data from children under 13.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>We may update this policy as FlareLog evolves. Any revision will be reflected by an updated effective date below.</p>
+
+    <h2>11. Contact &amp; Links</h2>
+    <ul>
+        <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+        <li>Product &amp; Support Page: <a href="https://passmetheplay.github.io/pub_doc/flarelog_intro.html">FlareLog Support</a></li>
+        <li>Terms of Use: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></li>
+    </ul>
+
+    <footer>
+        <span>Last updated: December 25, 2026</span>
+        <span>Developer Team: 92N8C7L95T · FlareLog</span>
+    </footer>
+</main>
+</body>
+</html>

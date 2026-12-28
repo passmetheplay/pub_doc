@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedRoot - Medical Terminology &amp; Morpheme Lab</title>
+    <meta name="description" content="Decode medical terminology by snapping Prefix, Root, and Suffix blocks together. Offline US pronunciation, syllable stress, body-system progress rings, and clinical abbreviation drills for iPhone.">
+    <style>
+        :root {
+            --bg: #F6F8F9;
+            --surface: #FFFFFF;
+            --subtle: #EDF2F4;
+            --primary: #0F5C73;
+            --primary-text: #0B4A5D;
+            --primary-tint: #EBF4F7;
+            --prefix: #2E4A85;
+            --prefix-tint: #EEF2FA;
+            --suffix: #8F5A12;
+            --suffix-accent: #D8A24A;
+            --suffix-tint: #FBF4E7;
+            --ink: #14212B;
+            --ink-secondary: #4A5A66;
+            --border: #DDE5EA;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+        }
+        .hero {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            padding: 64px 20px 56px;
+            text-align: center;
+        }
+        .hero-inner { max-width: 760px; margin: 0 auto; }
+        .tile-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tile {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        .tile-p { background: #FFFFFF; color: var(--prefix); border-bottom: 3px solid var(--prefix); }
+        .tile-r { background: #FFFFFF; color: var(--primary-text); border-bottom: 3px solid #D3DCE0; }
+        .tile-s { background: var(--suffix-accent); color: #14212B; border-bottom: 3px solid #B57D24; }
+        .tile-plus { color: rgba(255, 255, 255, 0.78); font-weight: 600; font-size: 1rem; }
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.1;
+            margin: 0 0 12px;
+            letter-spacing: -0.03em;
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.92);
+            margin: 0 0 14px;
+            font-weight: 500;
+        }
+        .hero .intro {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.84);
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px 20px 48px;
+        }
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px 32px;
+            margin-top: 20px;
+        }
+        h2 {
+            color: var(--ink);
+            font-size: 1.45rem;
+            margin: 0 0 16px;
+            letter-spacing: -0.015em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--subtle);
+        }
+        h3 {
+            color: var(--primary-text);
+            font-size: 1.05rem;
+            margin: 0 0 6px;
+        }
+        p { margin: 0 0 12px; color: var(--ink-secondary); }
+        ul { margin: 0; padding-left: 20px; color: var(--ink-secondary); }
+        li { margin-bottom: 8px; }
+        li strong { color: var(--ink); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 8px;
+        }
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+        .card p { font-size: 0.94rem; margin: 0; }
+        .badge-inline {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        .b-p { background: var(--prefix); color: #FFFFFF; }
+        .b-r { background: var(--primary); color: #FFFFFF; }
+        .b-s { background: var(--suffix); color: #FFFFFF; }
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 14px 0 16px;
+        }
+        .plan {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            background: var(--bg);
+        }
+        .plan-featured {
+            border-color: var(--primary);
+            background: var(--primary-tint);
+        }
+        .plan-title {
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+        .plan-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-text);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 4px;
+        }
+        .plan-note { font-size: 0.88rem; color: var(--ink-secondary); margin: 0; }
+        .disclosure {
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+            line-height: 1.6;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: 8px;
+        }
+        .disclaimer-box {
+            background: var(--suffix-tint);
+            border-left: 4px solid var(--suffix-accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: var(--ink);
+            font-size: 0.94rem;
+            margin-top: 12px;
+        }
+        .table-wrap { overflow-x: auto; margin-top: 8px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+        }
+        th { color: var(--ink); font-weight: 600; background: var(--bg); }
+        td { color: var(--ink-secondary); }
+        td strong { color: var(--ink); }
+        a { color: var(--primary-text); text-decoration: underline; text-underline-offset: 2px; }
+        .support {
+            background: var(--primary);
+            color: #FFFFFF;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .support h2 {
+            color: #FFFFFF;
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 10px;
+        }
+        .support p { color: rgba(255, 255, 255, 0.88); max-width: 560px; margin: 0 auto 14px; }
+        .support a { color: #FFFFFF; font-weight: 600; }
+        .support-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 18px;
+            font-size: 0.94rem;
+        }
+        footer {
+            background: #EAEFF2;
+            color: var(--ink-secondary);
+            text-align: center;
+            padding: 18px 16px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 600px) {
+            .hero { padding: 44px 16px 40px; }
+            .hero h1 { font-size: 2.1rem; }
+            section { padding: 22px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="tile-row" aria-hidden="true">
+            <span class="tile tile-p">brady-</span>
+            <span class="tile-plus">+</span>
+            <span class="tile tile-r">cardi/o</span>
+            <span class="tile-plus">+</span>
+            <span class="tile tile-s">-ia</span>
+        </div>
+        <h1>MedRoot</h1>
+        <p class="subtitle">Medical Terminology &amp; Morpheme Lab for iPhone</p>
+        <p class="intro">Decode clinical language by snapping together Prefix, Root, and Suffix blocks—with offline US pronunciation, syllable stress hints, body-system mastery rings, and textbook abbreviation drills.</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section>
+        <h2>Core Features</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Tactile Morpheme Builder</h3>
+                <p>Combine <span class="badge-inline b-p">P</span> Prefix, <span class="badge-inline b-r">R</span> Root, and <span class="badge-inline b-s">S</span> Suffix tiles using color-and-shape encoding. Real-time combining-vowel rules update as you swap parts, with <strong>Challenge</strong> mode for active recall.</p>
+            </div>
+            <div class="card">
+                <h3>3-Mode Drill Rounds</h3>
+                <p>Practice 10-term sessions across <strong>Build</strong>, <strong>Decode</strong>, and <strong>Abbrev</strong>. Tap <strong>Unsure</strong> anytime to send a term to your Weak-Terms review queue without distorting your accuracy score.</p>
+            </div>
+            <div class="card">
+                <h3>Offline US Pronunciation</h3>
+                <p>Powered by Apple's on-device <strong>AVSpeechSynthesizer</strong> (<code>en-US</code>) with four playback speeds (<code>0.75&times;</code>, <code>0.9&times;</code>, <code>1.0&times;</code>, <code>1.15&times;</code>) and toggleable primary-stress breakdowns (e.g., <em>brad &middot; ee &middot; KAR &middot; dee &middot; uh</em>, <em>DISP &middot; nee &middot; uh</em>).</p>
+            </div>
+            <div class="card">
+                <h3>Body-System Rings &amp; Queue</h3>
+                <p>Monitor progress across unlocked systems with compact mastery rings, search terms instantly, and revisit weak terms via spaced review intervals (<code>1d &rarr; 3d &rarr; 7d</code>).</p>
+            </div>
+            <div class="card">
+                <h3>Gentle Fallback &amp; Honesty</h3>
+                <p>Non-standard combinations never fabricate medical definitions—MedRoot clearly notes unlisted builds and returns you to a valid textbook term in one tap.</p>
+            </div>
+            <div class="card">
+                <h3>Private, Offline &amp; Accessible</h3>
+                <p>Zero accounts, zero ads, zero tracking SDKs. Supports System, Light, and Dark appearance, Dynamic Type, Reduce Motion, and color-blind-safe role badges.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Curriculum Breakdown</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pack / Deck</th>
+                        <th>Size</th>
+                        <th>Access</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Cardiovascular</strong></td><td>30 terms</td><td>Included without purchase</td></tr>
+                    <tr><td><strong>Respiratory</strong></td><td>30 terms</td><td>Included without purchase</td></tr>
+                    <tr><td><strong>Core roots reference</strong></td><td>60 Greek &amp; Latin roots</td><td>Included without purchase</td></tr>
+                    <tr><td><strong>Weak-terms review queue</strong></td><td>All queued terms</td><td>Included without purchase</td></tr>
+                    <tr><td><strong>Textbook abbreviations (starter subset)</strong></td><td>20 abbreviations</td><td>Included without purchase</td></tr>
+                    <tr><td><strong>Neurological</strong></td><td>42 terms</td><td>MedRoot Pro</td></tr>
+                    <tr><td><strong>Renal &amp; Urinary</strong></td><td>34 terms</td><td>MedRoot Pro</td></tr>
+                    <tr><td><strong>Musculoskeletal</strong></td><td>46 terms</td><td>MedRoot Pro</td></tr>
+                    <tr><td><strong>Endocrine</strong></td><td>32 terms</td><td>MedRoot Pro</td></tr>
+                    <tr><td><strong>Gastrointestinal</strong></td><td>44 terms</td><td>MedRoot Pro</td></tr>
+                    <tr><td><strong>Oncology &amp; Pathology</strong></td><td>36 terms</td><td>MedRoot Pro</td></tr>
+                    <tr><td><strong>Surgical Suffixes</strong></td><td>38 terms</td><td>MedRoot Pro</td></tr>
+                    <tr><td><strong>Full textbook abbreviations deck</strong></td><td>50 abbreviations total (20 starter + 30 Pro)</td><td>MedRoot Pro</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.9rem;">Total system terminology bank: <strong>332 terms</strong> across 9 body systems (60 starter + 272 Pro), plus 60 core roots and 50 textbook abbreviations.</p>
+    </section>
+
+    <section>
+        <h2>Who It Is For</h2>
+        <ul>
+            <li><strong>Nursing students</strong> building rapid fluency with clinical charts, suffixes, and safe abbreviations.</li>
+            <li><strong>Pre-med &amp; anatomy-and-physiology learners</strong> replacing rote memorization with Greek and Latin word roots.</li>
+            <li><strong>Allied-health students &amp; lifelong learners</strong> seeking a calm, offline study tool for quick daily practice on iPhone.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Pricing &amp; Subscription Terms</h2>
+        <p>MedRoot starts directly in the Morpheme Builder with zero login or forced upsell. The optional <strong>MedRoot Pro</strong> upgrade unlocks all 7 additional body systems (272 extra terms) and the full 50-abbreviation textbook deck via <strong>StoreKit 2</strong>.</p>
+        <div class="plan-grid">
+            <div class="plan plan-featured">
+                <div class="plan-title">MedRoot Pro Lifetime (Recommended)</div>
+                <div class="plan-price">$34.99 <span style="font-size:0.85rem;font-weight:500;color:var(--ink-secondary);">USD ref · one-time</span></div>
+                <p class="plan-note">Non-consumable purchase (<code>com.weile.medroot.pro.lifetime</code>). Pay once, no recurring billing.</p>
+            </div>
+            <div class="plan">
+                <div class="plan-title">MedRoot Pro Yearly</div>
+                <div class="plan-price">$19.99 <span style="font-size:0.85rem;font-weight:500;color:var(--ink-secondary);">USD ref · per year</span></div>
+                <p class="plan-note">Auto-renewable annual subscription (<code>com.weile.medroot.pro.yearly</code>). No introductory offer or free trial.</p>
+            </div>
+        </div>
+        <div class="disclosure">
+            <strong>Auto-renewal &amp; cancellation disclosure:</strong> Reference prices above are in US dollars; exact localized pricing is displayed inside the app on the App Store purchase confirmation sheet before purchase. Payment is charged to your Apple Account upon confirmation of purchase. <strong>MedRoot Pro Yearly</strong> bills immediately with no introductory period and automatically renews annually unless auto-renew is turned off at least 24 hours before the end of the current period. You can manage or cancel subscriptions anytime in App Store Account Settings after purchase. Eligible purchases can be restored anytime via <strong>Restore Purchases</strong> on the paywall. Governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>.
+        </div>
+    </section>
+
+    <section>
+        <h2>Academic Sources &amp; Disclaimer</h2>
+        <ul>
+            <li><strong>Merriam-Webster Medical Dictionary</strong> — US English pronunciation and Greek/Latin etymology.</li>
+            <li><strong>NLM MedlinePlus Medical Encyclopedia</strong> — plain-English terminology definitions.</li>
+            <li><strong>Open Anatomy Project / Terminologia Anatomica</strong> — body-system grouping and nomenclature.</li>
+            <li><strong>The Joint Commission Official "Do Not Use" List</strong> — charting-safety educational notes on ambiguous abbreviations (e.g., <code>QD</code>, <code>U</code>).</li>
+        </ul>
+        <div class="disclaimer-box">
+            <strong>Educational terminology tool &middot; Not medical advice.</strong> MedRoot is designed strictly for vocabulary study by students and lifelong learners. It is not a medical device and does not provide medical advice, diagnosis, symptom assessment, medication dosing calculations, or treatment recommendations.
+        </div>
+    </section>
+
+</main>
+
+<div class="support">
+    <h2>Support &amp; Contact</h2>
+    <p>Have a question, curriculum suggestion, or purchase issue? Contact our team directly—we respond personally by email.</p>
+    <p><a href="mailto:bo.xu@163.com">bo.xu@163.com</a> &middot; Apple Developer Team <code>92N8C7L95T</code></p>
+    <div class="support-links">
+        <a href="https://passmetheplay.github.io/pub_doc/medroot_privacy.html">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple EULA)</a>
+    </div>
+</div>
+
+<footer>
+    MedRoot (<code>com.weile.medroot</code>) &middot; iPhone (iOS 17+) &middot; Last updated: December 26, 2026
+</footer>
+
+</body>
+</html>

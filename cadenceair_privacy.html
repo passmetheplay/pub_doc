@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — CadenceAir</title>
+  <meta name="description" content="Privacy Policy for CadenceAir, an offline-first paced breathing app for iPhone.">
+  <style>
+    :root {
+      --bg: #F4F6F5;
+      --surface: #FFFFFF;
+      --text: #172221;
+      --text-secondary: #4D6663;
+      --accent: #225B56;
+      --accent-text: #1B4A46;
+      --accent-soft: #ECF1F0;
+      --border: rgba(23, 34, 33, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E1414;
+        --surface: #16201F;
+        --text: #ECF1F0;
+        --text-secondary: #9BB3AF;
+        --accent: #7EC7BD;
+        --accent-text: #7EC7BD;
+        --accent-soft: #1E2B2A;
+        --border: rgba(236, 241, 240, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .meta {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--accent-text);
+      margin: 0;
+      line-height: 1.25;
+    }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 28px 0 10px;
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); font-weight: 600; }
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .summary-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0 24px;
+    }
+    .summary-box p { margin: 0; color: var(--text); font-size: 0.94rem; }
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 600px) {
+      main { padding: 28px 20px; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta">CadenceAir · iOS Application · Apple Developer Team 92N8C7L95T</p>
+      <h1>Privacy Policy — CadenceAir</h1>
+    </header>
+
+    <div class="summary-box">
+      <p><strong>Short version:</strong> CadenceAir stores all preferences, custom breathing rhythms, and session logs strictly on your iPhone. We operate no servers, require no account, show no ads, and collect zero personal data.</p>
+    </div>
+
+    <h2>1. On-Device Data Storage Only</h2>
+    <p>CadenceAir is designed to run completely offline. All data generated while using the app remains locally on your device:</p>
+    <ul>
+      <li><strong>Preferences (<code>UserDefaults</code>, Apple privacy reason <code>CA92.1</code>):</strong> stores settings such as default session duration, haptic intensity, appearance mode (System, Light, or Dark), audio mix levels, and your selected breathing pattern.</li>
+      <li><strong>Local session and pattern files (iOS Application Support):</strong> completed and practiced sessions lasting 30 seconds or longer (<code>sessions.json</code>) and custom breathing patterns you create (<code>custom_patterns.json</code>) are stored atomically on your device with iOS file protection (<code>completeFileProtectionUntilFirstUserAuthentication</code>).</li>
+    </ul>
+    <p>This data is never transmitted to us because we do not operate backend servers or cloud storage for CadenceAir.</p>
+
+    <h2>2. No Accounts and No Personal Data Collection</h2>
+    <p>CadenceAir does not ask you to create an account, sign in, or share your name, email address, location, health metrics, or contacts. Per our iOS App Privacy Manifest (<code>PrivacyInfo.xcprivacy</code>):</p>
+    <ul>
+      <li><strong>Data collected:</strong> None (<code>NSPrivacyCollectedDataTypes</code> is empty).</li>
+      <li><strong>Tracking:</strong> Disabled (<code>NSPrivacyTracking</code> is <code>false</code>).</li>
+      <li><strong>Tracking domains:</strong> None (<code>NSPrivacyTrackingDomains</code> is empty).</li>
+    </ul>
+
+    <h2>3. No Ads or Third-Party Analytics SDKs</h2>
+    <p>CadenceAir contains no third-party advertising networks, behavioral analytics SDKs, crash-reporting trackers, or cross-app identifiers.</p>
+
+    <h2>4. In-App Purchases (Apple StoreKit 2)</h2>
+    <p>Optional upgrades (<strong>CadenceAir Pro Lifetime</strong> and <strong>CadenceAir Pro Yearly</strong>) are processed entirely by <strong>Apple</strong> through <strong>StoreKit 2</strong>. Purchase validation and subscription status are handled on-device using Apple-signed transactions and Apple's terms and privacy policy. We never see or receive your payment card details or billing address.</p>
+    <p>Auto-renewable subscription management and cancellation are controlled in <strong>iOS Settings &gt; Apple Account &gt; Subscriptions</strong>.</p>
+
+    <h2>5. External Links</h2>
+    <p>When you explicitly tap links inside the app—such as this Privacy Policy, the Product Overview / Terms page, Apple's Standard EULA, or the peer-reviewed DOI links inside <strong>Wellness &amp; Citations</strong>—iOS opens those web pages externally. Those destination sites operate under their own privacy policies.</p>
+
+    <h2>6. Audio and Haptics</h2>
+    <p>All soundscapes and phase chimes are synthesized procedurally in real time on your device using <code>AVAudioEngine</code>. CadenceAir does <strong>not</strong> record audio, does <strong>not</strong> request microphone permission, and does <strong>not</strong> access HealthKit.</p>
+
+    <h2>7. Deleting Your Data</h2>
+    <ul>
+      <li><strong>Reset History:</strong> inside CadenceAir, open <strong>History &gt; Settings &gt; Reset History</strong> to clear local session history while keeping your preferences, custom patterns, and any Pro unlock.</li>
+      <li><strong>Delete custom patterns:</strong> remove individual custom patterns anytime from the <strong>Patterns</strong> tab.</li>
+      <li><strong>Uninstall:</strong> deleting CadenceAir from your iPhone permanently removes all locally stored app data.</li>
+    </ul>
+
+    <h2>8. Children's Privacy</h2>
+    <p>CadenceAir is suitable for a general audience and does not knowingly collect personal information from children or anyone else.</p>
+
+    <h2>9. General Wellness Disclaimer</h2>
+    <p>CadenceAir is a general wellness tool for relaxation and paced breathing. It is not a medical device and is not intended to diagnose, treat, cure, or prevent any medical or mental health condition.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>We may update this policy when features or legal requirements change. Revisions will be posted here with an updated effective date below.</p>
+
+    <h2>11. Contact</h2>
+    <p>If you have questions about privacy or data handling in CadenceAir, email <a href="mailto:bo.xu@163.com">bo.xu@163.com</a>.</p>
+    <ul>
+      <li>Support &amp; Product Overview: <a href="https://passmetheplay.github.io/pub_doc/cadenceair_intro.html">cadenceair_intro.html</a></li>
+      <li>Terms of Use (Apple Standard EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula</a></li>
+    </ul>
+
+    <footer>
+      <p>Effective date: December 26, 2026 · Bundle ID: <code>com.weile.cadenceair</code> · Team: <code>92N8C7L95T</code></p>
+    </footer>
+  </main>
+</body>
+</html>

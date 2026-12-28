@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearSpoke — Articulation &amp; Pacing Drills</title>
+    <meta name="description" content="ClearSpoke is an offline iPhone articulation and pacing studio featuring a syllable teleprompter, 95 original drill scripts, optional local recording, and clarity self-checks.">
+    <meta name="keywords" content="ClearSpoke, speech clarity, articulation drills, diction, enunciation, teleprompter, speaking pace, breath pause, tongue twisters">
+    <style>
+        :root {
+            --bg-canvas: #F8F7F4;
+            --surface-card: #FFFFFF;
+            --surface-subtle: #EFECE6;
+            --border-hairline: rgba(22, 22, 24, 0.08);
+            --border-strong: rgba(22, 22, 24, 0.16);
+            --text-primary: #161618;
+            --text-secondary: #52504C;
+            --text-muted: #6B6862;
+            --neutral-control: #1F242B;
+            --accent-text: #8B281E;
+            --accent-fill: #A33429;
+            --accent-soft: rgba(163, 52, 41, 0.07);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-canvas);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 44px 20px 60px;
+        }
+        .hero {
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-hairline);
+            margin-bottom: 28px;
+        }
+        .eyebrow {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            color: var(--accent-text);
+            margin: 0 0 10px;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin: 0 0 12px;
+            color: var(--text-primary);
+        }
+        .subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin: 0 0 16px;
+        }
+        .hero-copy {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 0 20px;
+        }
+        .teleprompter-sample {
+            background: var(--surface-card);
+            border: 1px solid var(--border-hairline);
+            border-left: 3px solid var(--accent-fill);
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 17px;
+            color: var(--text-primary);
+            margin: 20px 0 0;
+        }
+        .teleprompter-sample .slash {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            color: var(--accent-text);
+            font-weight: 600;
+        }
+        .teleprompter-sample .active-syl {
+            color: var(--accent-text);
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-fill);
+        }
+        .teleprompter-meta {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+        .section {
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin: 0 0 12px;
+            color: var(--text-primary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+        .card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 20px 22px;
+        }
+        .card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 6px;
+            color: var(--text-primary);
+        }
+        .card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        .pack-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        .pack-table th, .pack-table td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .pack-table tr:last-child td { border-bottom: none; }
+        .pack-table th {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            background: var(--surface-subtle);
+        }
+        .mono {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-secondary);
+        }
+        .pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--surface-subtle);
+            color: var(--text-secondary);
+        }
+        .pill-pro {
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .plan-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+        .plan-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 4px;
+        }
+        .plan-price {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin: 0 0 6px;
+            font-variant-numeric: tabular-nums;
+        }
+        .plan-note {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        .disclosure {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0;
+        }
+        .support-card {
+            background: var(--neutral-control);
+            color: #F3F2EE;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 28px;
+        }
+        .support-card h2 { color: #FFFFFF; margin-bottom: 8px; }
+        .support-card p { color: #B5B3AC; font-size: 14px; margin: 0 0 12px; }
+        .support-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            font-size: 14px;
+        }
+        .support-links a {
+            color: #F28274;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .faq-item {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-q {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 4px;
+        }
+        .faq-a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-hairline);
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <p class="eyebrow">iPHONE · OFFLINE ARTICULATION &amp; PACING STUDIO</p>
+        <h1>ClearSpoke</h1>
+        <p class="subtitle">Articulation &amp; Pacing Drills — On-Device Only</p>
+        <p class="hero-copy">Practice crisp diction, calm breath pauses, and controlled speaking speed with a syllable-level visual teleprompter, 95 original drill scripts, and optional local playback. No accounts, no voice uploads, and no cloud AI.</p>
+        <div class="teleprompter-sample" aria-label="Example teleprompter phrase">
+            Speak every <span class="active-syl">tar</span>geted syllable cleanly <span class="slash">/</span> then pause before the next phrase.
+            <div class="teleprompter-meta">140 WPM · / = 0.6s breath pause · Local self-check only</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Core Studio Capabilities</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Visual Syllable Teleprompter</h3>
+                <p>Switch live between 120, 140, and 160 WPM with syllable highlighting, 0.6-second breath-pause slashes (/), and an optional soft metronome click. Works fully without microphone permission.</p>
+            </div>
+            <div class="card">
+                <h3>Optional On-Device Recording</h3>
+                <p>Save local .m4a takes inside your iPhone app storage and review them with a 42-bar waveform scrubber, Recent / Flagged / By Drill filters, and confirmation-gated deletion.</p>
+            </div>
+            <div class="card">
+                <h3>1–5 Clarity Self-Check</h3>
+                <p>Rate each take and tag recurring friction patterns (Rushed, Slurred R, Clipped Ends) to automatically feed your Weak-Sound Focus queue and progress summary.</p>
+            </div>
+            <div class="card">
+                <h3>Private Progress Tracking</h3>
+                <p>Switch between This week and 30 days to inspect Practice time, Avg clarity, Avg WPM, streaks, and Top friction note—all computed locally on device.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Drill Library (95 Original Scripts + Dynamic Queue)</h2>
+        <table class="pack-table" aria-label="ClearSpoke Drill Packs">
+            <thead>
+                <tr>
+                    <th>Pack</th>
+                    <th>Focus</th>
+                    <th>Drills</th>
+                    <th>Access</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Daily 3-Min Warm-Up</td>
+                    <td>Core</td>
+                    <td class="mono">14</td>
+                    <td><span class="pill">Included</span></td>
+                </tr>
+                <tr>
+                    <td>Pacing Fundamentals</td>
+                    <td>Core</td>
+                    <td class="mono">12</td>
+                    <td><span class="pill">Included</span></td>
+                </tr>
+                <tr>
+                    <td>Consonant Clusters</td>
+                    <td>Clarity</td>
+                    <td class="mono">18</td>
+                    <td><span class="pill pill-pro">Pro</span></td>
+                </tr>
+                <tr>
+                    <td>Executive Clarity &amp; Pausing</td>
+                    <td>Clarity</td>
+                    <td class="mono">15</td>
+                    <td><span class="pill pill-pro">Pro</span></td>
+                </tr>
+                <tr>
+                    <td>Tongue-Twister Sprints</td>
+                    <td>Speed</td>
+                    <td class="mono">20</td>
+                    <td><span class="pill pill-pro">Pro</span></td>
+                </tr>
+                <tr>
+                    <td>Interview &amp; Presentation Cold Reads</td>
+                    <td>Speed</td>
+                    <td class="mono">16</td>
+                    <td><span class="pill pill-pro">Pro</span></td>
+                </tr>
+                <tr>
+                    <td>Weak-Sound Focus</td>
+                    <td>Clarity</td>
+                    <td class="mono">Up to 12</td>
+                    <td><span class="pill pill-pro">Pro · Dynamic</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Pricing &amp; Subscription Terms</h2>
+        <div class="plan-grid">
+            <div class="plan-card">
+                <p class="plan-title">ClearSpoke Pro Lifetime</p>
+                <p class="plan-price">$44.99 USD reference · One-time</p>
+                <p class="plan-note">Non-consumable purchase (<code>com.weile.clearspoke.pro.lifetime</code>). Pay once, never renews. Unlocks all 5 specialty packs.</p>
+            </div>
+            <div class="plan-card">
+                <p class="plan-title">ClearSpoke Pro Yearly</p>
+                <p class="plan-price">$24.99/yr USD reference · Auto-renewing</p>
+                <p class="plan-note">Annual subscription (<code>com.weile.clearspoke.pro.yearly</code>). No introductory offer or trial period.</p>
+            </div>
+        </div>
+        <p class="disclosure">US reference prices are listed for transparency; actual prices vary by App Store storefront and are shown dynamically on the in-app purchase screen prior to confirmation. Payment is charged to your Apple Account at confirmation of purchase. The Yearly subscription automatically renews unless canceled at least 24 hours before the end of the current period; your account is charged for renewal within 24 hours prior to period end at the current annual price. Manage or cancel anytime in Settings &gt; Apple Account &gt; Subscriptions. Daily 3-Min Warm-Up, Pacing Fundamentals, visual pacer mode, existing recordings, and progress history remain accessible regardless of purchase status. Purchases are governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>.</p>
+    </div>
+
+    <div class="section">
+        <h2>Support &amp; Frequently Asked Questions</h2>
+        <div class="card">
+            <div class="faq-item">
+                <p class="faq-q">Does ClearSpoke require microphone access?</p>
+                <p class="faq-a">No. If you deny microphone access, Studio automatically runs in visual pacer mode with adjustable WPM, breath pauses, optional soft metronome click, and self-check logging.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">Where are my recordings stored?</p>
+                <p class="faq-a">Exclusively on your iPhone inside the app sandbox (<code>Documents/Recordings/</code>). ClearSpoke has no servers, no user accounts, and no cloud AI transcription.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">How do I restore a previous purchase?</p>
+                <p class="faq-a">Open any Pro pack in <strong>Drills</strong> or tap <strong>ClearSpoke Pro</strong> in <strong>Progress</strong>, then tap <strong>Restore Purchases</strong> at the bottom of the purchase sheet.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">How do I delete recordings or free up storage?</p>
+                <p class="faq-a">Delete individual takes from <strong>Recordings</strong>, adjust auto-prune retention (30 / 60 / 100 / Unlimited) via the <code>⋯</code> menu, or clear all local clips under <strong>Progress &gt; Delete all local clips</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="support-card">
+        <h2>Contact &amp; Legal</h2>
+        <p>Need help with ClearSpoke, billing restoration, or privacy questions? Reach the developer directly by email.</p>
+        <div class="support-links">
+            <a href="mailto:bo.xu@163.com?subject=ClearSpoke%20Support">bo.xu@163.com</a>
+            <a href="https://passmetheplay.github.io/pub_doc/clearspoke_privacy.html">Privacy Policy</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a>
+        </div>
+    </div>
+
+    <footer>
+        <span>Developer: Le Wei (Team 92N8C7L95T) · iOS 17.0+ · iPhone</span>
+        <span>Last updated: December 26, 2026</span>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeskHarbor — Privacy Policy</title>
+    <meta name="description" content="Privacy Policy for DeskHarbor, an offline-first iOS focus timer and procedural ambient sound mixer.">
+    <style>
+        :root {
+            --canvas: #F4F2EE;
+            --surface: #FAF8F4;
+            --surface-recessed: #ECE8E1;
+            --hairline: rgba(31, 30, 28, 0.10);
+            --ink-primary: #1F1E1C;
+            --ink-secondary: #59554E;
+            --ink-muted: #6B665D;
+            --accent-fill: #3B6D59;
+            --accent-text: #2F5948;
+            --accent-tint: #EEF3F0;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #141513;
+                --surface: #1D1F1C;
+                --surface-recessed: #262925;
+                --hairline: rgba(242, 239, 233, 0.12);
+                --ink-primary: #F2EFE9;
+                --ink-secondary: #B5B0A6;
+                --ink-muted: #9C978D;
+                --accent-fill: #3B6D59;
+                --accent-text: #8EC8AE;
+                --accent-tint: #1E2D26;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            background-color: var(--canvas);
+            color: var(--ink-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 36px 20px 60px;
+        }
+        header {
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .kicker {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-text);
+            margin: 0 0 6px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .subtitle {
+            margin: 0;
+            font-size: 0.98rem;
+            color: var(--ink-secondary);
+        }
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin-bottom: 18px;
+        }
+        .summary-note {
+            border-left: 3px solid var(--accent-fill);
+            background-color: var(--accent-tint);
+            padding: 12px 16px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.95rem;
+            color: var(--ink-primary);
+            margin-bottom: 24px;
+        }
+        h2 {
+            margin: 0 0 10px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink-primary);
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--ink-secondary);
+            font-size: 0.96rem;
+        }
+        p:last-child { margin-bottom: 0; }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--ink-secondary);
+            font-size: 0.96rem;
+        }
+        li { margin-bottom: 8px; }
+        li:last-child { margin-bottom: 0; }
+        strong { color: var(--ink-primary); font-weight: 600; }
+        code {
+            font-family: ui-monospace, "SF Mono", Menlo, monospace;
+            font-size: 0.88em;
+            background-color: var(--surface-recessed);
+            color: var(--ink-primary);
+            padding: 2px 6px;
+            border-radius: 5px;
+            word-break: break-all;
+        }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            justify-content: space-between;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <header>
+            <p class="kicker">Legal &amp; Privacy</p>
+            <h1>DeskHarbor Privacy Policy</h1>
+            <p class="subtitle">Last updated: December 26, 2026 · iOS App (v1.0.0)</p>
+        </header>
+
+        <div class="summary-note">
+            <strong>Short version:</strong> DeskHarbor works completely offline. No account, no cloud sync, no ads, and no analytics or tracking SDKs. All focus history, preferences, custom sound mixes, and desk progress stay on your device.
+        </div>
+
+        <section class="card">
+            <h2>1. Local On-Device Storage Only</h2>
+            <p>All app data created while using DeskHarbor is stored exclusively on your device inside the app sandbox as a versioned local JSON file (<code>state_v1.json</code>) in Application Support, along with standard <code>UserDefaults</code> preferences where applicable. This includes:</p>
+            <ul>
+                <li>Completed and saved-early focus sessions (mode, timestamps, duration, subject tag, status, and window atmosphere)</li>
+                <li>Subject tags, daily streak goal, timer durations, and active timer recovery snapshots</li>
+                <li>Custom saved ambient sound mixes and live mixer levels</li>
+                <li>Earned desk item unlock progress and desktop placement preferences</li>
+            </ul>
+            <p style="margin-top: 12px;">DeskHarbor does not operate backend servers and never transmits your study data to the developer or any third party.</p>
+        </section>
+
+        <section class="card">
+            <h2>2. Offline Procedural Audio Synthesis</h2>
+            <p>All ambient soundscapes in DeskHarbor (Rain, Brown noise, Soft cafe hum, and Fireplace crackle) are synthesized mathematically in real time on your device using Apple's <code>AVAudioEngine</code>. No audio files are streamed or downloaded from external servers, and DeskHarbor never requests microphone access.</p>
+        </section>
+
+        <section class="card">
+            <h2>3. No Accounts, Ads, or Tracking</h2>
+            <ul>
+                <li><strong>No sign-in:</strong> You do not need an email address, phone number, or account to use DeskHarbor.</li>
+                <li><strong>No tracking:</strong> <code>NSPrivacyTracking</code> is set to <code>false</code>, with zero tracking domains and zero collected data types declared in the app's privacy manifest.</li>
+                <li><strong>No ads or third-party SDKs:</strong> DeskHarbor displays no advertisements and includes no third-party analytics, crash-reporting, or advertising frameworks.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>4. Optional Permissions &amp; File Export</h2>
+            <ul>
+                <li><strong>Notifications (optional):</strong> Requested only once when you tap <em>Start Focus</em> for the first time, solely to deliver local timer completion alerts on your device. Denying notifications never blocks timers.</li>
+                <li><strong>CSV Export (user-initiated, Pro):</strong> When you choose to export a CSV log, DeskHarbor generates a temporary UTF-8 file on your device and hands it to the standard iOS Share Sheet. The developer never receives a copy.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>5. In-App Purchases &amp; Subscriptions</h2>
+            <p>Optional upgrades are processed exclusively by <strong>Apple</strong> through <strong>StoreKit 2</strong> and billed to your <strong>Apple Account</strong>. We never receive your payment card details or personal billing identity. Available plans in v1.0.0:</p>
+            <ul>
+                <li><strong>DeskHarbor Pro Yearly</strong> (<code>com.weile.appfactory.deskharbor.pro.yearly</code>) — auto-renewable annual subscription (no introductory trial offer in v1.0.0). Automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in App Store Settings.</li>
+                <li><strong>DeskHarbor Pro Lifetime</strong> (<code>com.weile.appfactory.deskharbor.pro.lifetime</code>) — one-time non-consumable purchase with no recurring billing or auto-renewal.</li>
+            </ul>
+            <p style="margin-top: 12px;">All 12 earnable desk items unlock strictly through verified focus minutes and are never affected by subscription status. You can review Apple's Terms of Use (Standard EULA) at <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula/</a>.</p>
+        </section>
+
+        <section class="card">
+            <h2>6. Deleting Your Data</h2>
+            <ul>
+                <li><strong>In-app controls:</strong> Open <em>Me → Delete local data</em> to choose <em>Clear Sessions Only</em> (keeps earned desk items) or <em>Reset Everything</em> (resets history and desk progress back to default). Purchases linked to your Apple Account are never removed by local data resets.</li>
+                <li><strong>Uninstall:</strong> Deleting DeskHarbor from your iPhone or iPad removes all locally stored app data from the device.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>7. Children's Privacy</h2>
+            <p>DeskHarbor is suitable for a general audience, including students. Because the app collects no personal information and runs locally without accounts or external trackers, no personal data from children or adults is collected by the developer.</p>
+        </section>
+
+        <section class="card">
+            <h2>8. Contact &amp; Policy Updates</h2>
+            <p>Updates to this policy will be reflected by the "Last updated" date at the top of this page. If you have questions about DeskHarbor or this privacy policy, please contact:</p>
+            <ul>
+                <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+                <li>Developer Team ID: <code>92N8C7L95T</code></li>
+                <li>Bundle Identifier: <code>com.weile.appfactory.deskharbor</code></li>
+            </ul>
+        </section>
+
+        <footer>
+            <span>&copy; 2026 DeskHarbor · Developer Team 92N8C7L95T</span>
+            <nav class="nav-links" aria-label="Related links">
+                <a href="deskharbor_intro.html">Support &amp; Overview</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+                <a href="mailto:bo.xu@163.com">Contact</a>
+            </nav>
+        </footer>
+    </main>
+</body>
+</html>

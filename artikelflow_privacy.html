@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — ArtikelFlow</title>
+    <style>
+        :root {
+            --canvas: #F5F4F0;
+            --surface: #FFFFFF;
+            --ink: #1B1C1E;
+            --ink-secondary: #52545A;
+            --ink-muted: #64676E;
+            --hairline: rgba(27, 28, 30, 0.09);
+            --der: #1F4F8A;
+            --die: #A83B2E;
+            --das: #2D6644;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 20px 64px;
+            background-color: var(--canvas);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .sheet {
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 36px 32px;
+        }
+        .bauhaus-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .eyebrow {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            letter-spacing: 0.01em;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+        .subtitle {
+            margin: 0 0 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--hairline);
+            color: var(--ink-secondary);
+            font-size: 15px;
+        }
+        h2 {
+            margin: 28px 0 10px;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+        p {
+            margin: 0 0 12px;
+            font-size: 15px;
+            color: var(--ink-secondary);
+        }
+        ul {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: var(--ink-secondary);
+            font-size: 15px;
+        }
+        li { margin-bottom: 6px; }
+        strong { color: var(--ink); font-weight: 600; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+            background: #ECEAE4;
+            color: var(--ink);
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+        a {
+            color: var(--der);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .meta-footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+        .meta-links a {
+            margin-right: 16px;
+            color: var(--ink-secondary);
+        }
+        @media (max-width: 560px) {
+            body { padding: 16px 12px 48px; }
+            .sheet { padding: 24px 20px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="sheet">
+        <div class="bauhaus-bar">
+            <svg width="46" height="14" viewBox="0 0 46 14" fill="none" aria-hidden="true">
+                <polygon points="7,0.5 13.5,7 7,13.5 0.5,7" fill="#1F4F8A"/>
+                <circle cx="23" cy="7" r="6" fill="#A83B2E"/>
+                <rect x="33" y="1" width="12" height="12" fill="#2D6644"/>
+            </svg>
+            <span class="eyebrow">Privacy Policy · Offline-First Design</span>
+        </div>
+
+        <h1>ArtikelFlow Privacy Policy</h1>
+        <p class="subtitle">Effective for the ArtikelFlow iOS app (<code>com.weile.artikelflow</code>, Developer Team <code>92N8C7L95T</code>). All learning data stays on your device.</p>
+
+        <h2>1. Summary</h2>
+        <p>ArtikelFlow is built to work 100% offline with no accounts, no advertising SDKs, and no third-party analytics. We do not collect, sell, rent, or transmit personal information to our own servers.</p>
+
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>To remember your German study progress and preferences between launches, ArtikelFlow saves two categories of non-identifying app state strictly inside its iOS app sandbox:</p>
+        <ul>
+            <li><strong>Study progress</strong> (<code>Application Support/ArtikelFlow/progress_v1.json</code>): noun attempt counts, mastery intervals, Weak-Nouns review queue, active drill session state, local daily streak counter, and completed Case Lab drill IDs. Written atomically with iOS file protection (<code>completeFileProtectionUntilFirstUserAuthentication</code>).</li>
+            <li><strong>App preferences</strong> (<code>UserDefaults</code>, declared under Apple Privacy Manifest reason <code>CA92.1</code>): speech speed, shape-and-color legend toggle, auto-play audio toggle, sound effects toggle, haptics toggle, and Light / Dark / System appearance selection.</li>
+        </ul>
+        <p>All 600 German nouns, 18 suffix rules, and 48 case drills ship bundled inside the app. German pronunciation uses Apple's on-device <code>AVSpeechSynthesizer</code> (<code>de-DE</code>) and sends zero text or audio to external servers.</p>
+
+        <h2>3. No Accounts, No Data Collection, No Tracking</h2>
+        <ul>
+            <li><strong>No login or profiles</strong>: ArtikelFlow requires no email, password, or cloud account.</li>
+            <li><strong>Zero collected data</strong>: Our App Privacy Manifest (<code>PrivacyInfo.xcprivacy</code>) declares zero collected data types, zero tracking domains, and <code>NSPrivacyTracking = false</code>.</li>
+            <li><strong>No ads or tracking SDKs</strong>: ArtikelFlow displays no third-party advertisements and integrates no analytics, crash-reporting, or cross-app tracking frameworks.</li>
+        </ul>
+
+        <h2>4. In-App Purchases (StoreKit 2)</h2>
+        <p>Optional upgrades (<strong>ArtikelFlow Pro Lifetime</strong> and <strong>ArtikelFlow Pro Yearly</strong>) are processed exclusively by <strong>Apple</strong> through <strong>StoreKit 2</strong>. Entitlement verification runs on-device using Apple's signed transactions (<code>Transaction.currentEntitlements</code> and <code>Transaction.updates</code>). We never receive your payment card number, billing address, or Apple ID password. Transactions are governed by Apple's <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Privacy Policy</a> and the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple Standard EULA</a>.</p>
+
+        <h2>5. Deleting Your Data</h2>
+        <ul>
+            <li><strong>In-app reset</strong>: Open <strong>Progress &rarr; Reset progress</strong> and confirm the alert to clear your mastery bars, daily streak, active round, Case Lab completion markers, and Weak-Nouns queue. Preferences and verified App Store purchases remain intact.</li>
+            <li><strong>Uninstall</strong>: Removing ArtikelFlow from your iPhone deletes all locally stored app data as part of iOS app removal.</li>
+        </ul>
+
+        <h2>6. Children's Privacy</h2>
+        <p>ArtikelFlow is suitable for a general audience, including students learning German. Because the app collects no personal information and operates without user accounts or third-party tracking, it does not knowingly collect personal data from children under 13 (or the applicable age of digital consent).</p>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>If ArtikelFlow's privacy practices change in a future release, this page and the date below will be updated before the updated version takes effect.</p>
+
+        <h2>8. Contact Us</h2>
+        <p>Questions about privacy or local data handling in ArtikelFlow? Contact the developer directly:</p>
+        <ul>
+            <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+            <li>Developer Team ID: <code>92N8C7L95T</code></li>
+        </ul>
+
+        <h2>9. Scope &amp; Acknowledgment</h2>
+        <p>This policy applies solely to the ArtikelFlow iOS application and its associated support pages. By downloading or using ArtikelFlow, you acknowledge that you have read this privacy policy.</p>
+
+        <footer class="meta-footer">
+            <div class="meta-links">
+                <a href="artikelflow_intro.html">Product Overview &amp; Support</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple Standard EULA</a>
+            </div>
+            <span>Last updated: December 26, 2026</span>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — PinLore</title>
+    <meta name="description" content="Privacy Policy for PinLore, an offline-first daily historical geography app for iOS.">
+    <style>
+        :root {
+            --canvas: #F6F3EC;
+            --surface: #FDFBF7;
+            --inset: #ECE6DA;
+            --hairline: rgba(28, 34, 41, 0.12);
+            --ink-primary: #1C2229;
+            --ink-secondary: #4B525A;
+            --ink-muted: #585F67;
+            --accent: #A44123;
+            --sage: #215E48;
+            --sage-bg: #E3EDE8;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #101820;
+                --surface: #17222D;
+                --inset: #1F2D3A;
+                --hairline: rgba(242, 237, 226, 0.14);
+                --ink-primary: #F2EDE2;
+                --ink-secondary: #AEB6BF;
+                --ink-muted: #8C97A4;
+                --accent: #F09072;
+                --sage: #6EC5A3;
+                --sage-bg: #193129;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--ink-primary);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 32px 20px 64px;
+        }
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--hairline);
+            margin-bottom: 28px;
+        }
+        .meta {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin-bottom: 8px;
+        }
+        h1 {
+            font-family: "New York", Georgia, serif;
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+            margin: 0 0 10px;
+            color: var(--ink-primary);
+        }
+        .subtitle {
+            color: var(--ink-secondary);
+            font-size: 15px;
+            margin: 0;
+        }
+        .summary-strip {
+            background: var(--sage-bg);
+            color: var(--sage);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 24px 0 32px;
+        }
+        section {
+            margin-bottom: 28px;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 10px;
+            color: var(--ink-primary);
+            letter-spacing: -0.01em;
+        }
+        p, li {
+            font-size: 15px;
+            color: var(--ink-secondary);
+            margin: 0 0 10px;
+        }
+        ul {
+            padding-left: 20px;
+            margin: 0 0 12px;
+        }
+        li { margin-bottom: 6px; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+            font-size: 13px;
+            background: var(--inset);
+            color: var(--ink-primary);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 16px 0;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+            font-size: 13px;
+            color: var(--ink-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <header>
+            <div class="meta">Apple Developer Team 92N8C7L95T · com.weile.appfactory.pinlore</div>
+            <h1>PinLore Privacy Policy</h1>
+            <p class="subtitle">How PinLore handles your data, maps, and optional purchases on iOS.</p>
+        </header>
+
+        <div class="summary-strip">
+            Zero accounts. Zero ads. Zero tracking SDKs. Zero developer servers collecting your activity.
+        </div>
+
+        <section>
+            <h2>Overview</h2>
+            <p>PinLore is an offline-first daily historical geography app designed to keep all game state and preferences on your device. We do not operate user accounts, cloud databases, analytics pipelines, or advertising networks for PinLore.</p>
+        </section>
+
+        <section>
+            <h2>Local on-device data</h2>
+            <p>All progress created in PinLore stays locally on your device inside standard iOS app storage (an atomic JSON file in Application Support with a local backup copy, plus <code>UserDefaults</code> for system-level flags declared under reason <code>CA92.1</code>). Stored data includes:</p>
+            <ul>
+                <li>Daily challenge guesses, scores, dates, and streak history</li>
+                <li>Themed atlas progress and archive replay best scores</li>
+                <li>Display and gameplay preferences (distance units, Confirm Pin Guard, sound, haptics, and theme appearance)</li>
+            </ul>
+            <p>This data is not transmitted to us. If you enable standard encrypted iOS device backups (iCloud Backup or local computer backup), Apple may include app data according to your device settings.</p>
+        </section>
+
+        <section>
+            <h2>Location &amp; map imagery</h2>
+            <ul>
+                <li><strong>No GPS or device location access:</strong> PinLore does not request CoreLocation permissions and never reads your real-world location.</li>
+                <li><strong>Bundled offline vector globe:</strong> All 95 historical landmark entries (<code>landmarks_v1.json</code>) and the fallback Natural Earth 110m vector coastline map (<code>world_coastline_110m.geojson</code>) are bundled directly inside the app and work fully offline.</li>
+                <li><strong>Optional Apple MapKit satellite imagery:</strong> When an internet connection is available, the interactive 3D globe uses Apple’s native <strong>MapKit</strong> satellite imagery tiles (<code>.imagery(elevation: .realistic)</code>). Requests for map tiles are handled directly between your device and Apple under <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple’s Privacy Policy</a>. Our systems never receive those requests or your map interactions.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>No tracking, ads, or third-party analytics</h2>
+            <p>PinLore displays no advertisements, contains no third-party analytics or crash-reporting SDKs, requests no App Tracking Transparency (ATT) permission, and declares zero collected data types in its Apple Privacy Manifest (<code>NSPrivacyTracking = false</code>, <code>NSPrivacyCollectedDataTypes = []</code>).</p>
+        </section>
+
+        <section>
+            <h2>In-app purchases &amp; subscription billing</h2>
+            <p>Optional upgrades under <strong>PinLore Pro</strong> are processed entirely by <strong>Apple</strong> through <strong>StoreKit 2</strong>. We never receive your payment card details, billing address, or Apple Account credentials. Two options exist in v1.0.0:</p>
+            <div class="card">
+                <ul>
+                    <li><strong>PinLore Pro Lifetime</strong> (<code>com.weile.appfactory.pinlore.pro.lifetime</code>): A single non-consumable purchase with no renewal.</li>
+                    <li><strong>PinLore Pro Yearly</strong> (<code>com.weile.appfactory.pinlore.pro.yearly</code>): An auto-renewable annual subscription. <strong>No introductory free trial</strong> is offered.</li>
+                </ul>
+                <p style="margin-bottom:0;">Payment is charged to your Apple Account at confirmation of purchase. PinLore Pro Yearly renews automatically unless canceled at least 24 hours before the end of the current billing period. Your account is charged for renewal within 24 hours prior to the end of the current period. You can manage or cancel anytime in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</p>
+            </div>
+            <p>Use of PinLore is also governed by Apple’s Standard Licensed Application End User License Agreement (EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>
+        </section>
+
+        <section>
+            <h2>Sharing &amp; clipboard</h2>
+            <p>When you tap <strong>Copy Score</strong> or <strong>Copy coordinates</strong>, PinLore writes only the text you requested to the iOS pasteboard; it never reads clipboard contents. When you tap <strong>Share Card</strong>, PinLore renders a local 3:4 PNG image containing only your issue number, score, tier tiles, average offset, and streak—no place names or coordinates—and passes it to the standard iOS share sheet.</p>
+        </section>
+
+        <section>
+            <h2>Deleting your data</h2>
+            <ul>
+                <li><strong>In-app reset:</strong> Open <strong>Me &gt; Data &amp; support &gt; Reset local progress</strong> to erase all daily sessions, archive replays, atlas history, and streaks while keeping your preferences and Apple StoreKit entitlements intact.</li>
+                <li><strong>Uninstall:</strong> Deleting PinLore from your device removes all locally stored app data.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Children’s privacy</h2>
+            <p>PinLore is intended for a general audience and does not knowingly collect personal information from anyone, including children under 13.</p>
+        </section>
+
+        <section>
+            <h2>Changes to this policy</h2>
+            <p>If PinLore’s privacy practices change in a future update, this page and the “Last updated” date below will be revised before those changes ship.</p>
+        </section>
+
+        <section>
+            <h2>Contact</h2>
+            <p>Questions about this Privacy Policy or PinLore can be sent to:</p>
+            <ul>
+                <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+                <li>Developer Team ID: <code>92N8C7L95T</code></li>
+                <li>App Overview &amp; Support: <a href="https://passmetheplay.github.io/pub_doc/pinlore_intro.html">PinLore Support Page</a></li>
+            </ul>
+        </section>
+
+        <footer>
+            <span>PinLore (iOS) · Privacy Policy</span>
+            <span>Last updated: December 25, 2026</span>
+        </footer>
+    </main>
+</body>
+</html>

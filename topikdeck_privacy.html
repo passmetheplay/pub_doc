@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プライバシーポリシー - TOPIK単語帳</title>
+    <meta name="description" content="TOPIK単語帳（TopikDeck）のプライバシーポリシー。学習データは端末内のみに保存され、アカウント登録・広告・トラッキングは一切ありません。">
+    <style>
+        :root {
+            --bg: #F6F7F4;
+            --surface: #FFFFFF;
+            --subtle: #EDF0EB;
+            --border: rgba(26, 32, 30, 0.08);
+            --text: #1A201E;
+            --text-secondary: #4B5652;
+            --text-muted: #5D6964;
+            --accent: #2B6E63;
+            --accent-text: #21584F;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            line-height: 1.75;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 32px 16px 48px;
+        }
+        .sheet {
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px 32px;
+        }
+        .eyebrow {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            letter-spacing: 0.02em;
+            margin: 0 0 8px;
+        }
+        h1 {
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin: 0 0 12px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--accent);
+            color: var(--text);
+        }
+        .lead {
+            color: var(--text-secondary);
+            margin: 16px 0 24px;
+            font-size: 0.97rem;
+        }
+        h2 {
+            font-size: 1.12rem;
+            color: var(--text);
+            margin: 28px 0 10px;
+            padding-left: 10px;
+            border-left: 3px solid var(--accent);
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        ul {
+            margin: 0 0 12px;
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        li { margin-bottom: 6px; }
+        strong { color: var(--text); }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .meta-box {
+            background: var(--subtle);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .meta-box div { margin-bottom: 4px; }
+        .meta-box div:last-child { margin-bottom: 0; }
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        @media (max-width: 560px) {
+            body { padding: 16px 12px 32px; }
+            .sheet { padding: 24px 20px; border-radius: 16px; }
+            h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <main class="sheet">
+        <p class="eyebrow">TOPIK単語帳（TopikDeck） · com.weile.topikdeck</p>
+        <h1>TOPIK単語帳 プライバシーポリシー</h1>
+        <p class="lead">
+            「TOPIK単語帳」（以下「本アプリ」）は、利用者のプライバシーを最優先に設計されています。本ポリシーでは、本アプリにおけるデータの取り扱いと保護方針を説明します。
+        </p>
+
+        <h2>1. 端末内のみへのデータ保存</h2>
+        <p>
+            本アプリで作成・更新されるすべての学習データは、お使いのiPhone端末内のみに保存されます。具体的には以下の領域を使用します。
+        </p>
+        <ul>
+            <li><strong>Application Support 内のローカル JSON ファイル</strong>：復習履歴（SM-2間隔・記憶状態）、日次学習ログ、連続日数</li>
+            <li><strong>UserDefaults</strong>：1日の新規目標、カタカナ発音補助のオン／オフ、既定の再生速度、外観モード、TOPIK試験日、選択中のデッキID（API使用理由: <code>CA92.1</code>）</li>
+        </ul>
+        <p>
+            開発者は本アプリ用のクラウドサーバーやアカウント基盤を運用しておらず、これらの学習データを外部サーバーへ送信することはありません。
+        </p>
+
+        <h2>2. アカウント登録不要・個人情報不収集</h2>
+        <p>
+            本アプリはログインや会員登録なしで即座に利用できます。氏名・メールアドレス・電話番号・位置情報・連絡先・写真などの個人情報をアプリ内から収集したり、第三者へ提供したりすることはありません。
+        </p>
+
+        <h2>3. 広告・トラッキング・外部解析SDKなし</h2>
+        <p>
+            本アプリは第三者広告を表示せず、他社のアプリやWebサイトを横断して行動を追跡するトラッキングSDK・解析SDKを一切組み込んでいません（App Privacy <code>NSPrivacyTracking = false</code>）。
+        </p>
+
+        <h2>4. 音声再生機能について</h2>
+        <p>
+            韓国語（<span lang="ko">ko-KR</span>）の音声再生には、iOS標準のオンデバイス音声合成機能（<code>AVSpeechSynthesizer</code>）を使用します。マイクへのアクセスや音声の録音・外部送信は行いません。
+        </p>
+
+        <h2>5. アプリ内課金（StoreKit 2）</h2>
+        <p>
+            オプションの「TOPIK単語帳 Pro」（買い切りプラン・年額プラン）の決済および購入状態の管理は、<strong>Apple Inc.</strong> の <strong>StoreKit 2</strong> を通じて行われます。クレジットカード番号等の決済情報が開発者に共有されることはありません。決済・自動更新・返金に関する取り扱いは、<a href="https://www.apple.com/legal/privacy/jp/" target="_blank" rel="noopener noreferrer">Apple プライバシーポリシー</a>および<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple 標準エンドユーザー使用許諾契約（EULA）</a>に従います。
+        </p>
+
+        <h2>6. データの削除方法</h2>
+        <ul>
+            <li><strong>アプリ内リセット</strong>：「記録」タブの「学習データをリセット」から、復習履歴・連続日数・習得状況をいつでも削除できます（設定値および購入状態は保持されます）。</li>
+            <li><strong>アプリの削除</strong>：端末から本アプリを削除すると、端末内に保存されたすべてのアプリデータが削除されます。</li>
+        </ul>
+
+        <h2>7. お子様のプライバシー</h2>
+        <p>
+            本アプリはTOPIK受験者をはじめとする一般の韓国語学習者向けです。本アプリは年齢を問わず個人情報を収集・送信しないため、お子様から個人情報を取得することもありません。
+        </p>
+
+        <h2>8. ポリシーの改定</h2>
+        <p>
+            機能追加や法令・審査基準の変更に応じて、本ポリシーを更新する場合があります。改定後は本ページ下部の最終更新日を更新してお知らせします。
+        </p>
+
+        <h2>9. お問い合わせ</h2>
+        <p>
+            本ポリシーおよび本アプリのプライバシーに関するご質問は、以下の窓口までご連絡ください。
+        </p>
+        <div class="meta-box">
+            <div><strong>対象アプリ：</strong>TOPIK単語帳（TopikDeck）</div>
+            <div><strong>Bundle ID：</strong><code>com.weile.topikdeck</code></div>
+            <div><strong>Apple Developer Team ID：</strong><code>92N8C7L95T</code></div>
+            <div><strong>連絡先メール：</strong><a href="mailto:bo.xu@163.com">bo.xu@163.com</a></div>
+        </div>
+
+        <footer class="footer">
+            <span>最終更新日：2026年12月26日</span>
+            <div class="footer-links">
+                <a href="topikdeck_intro.html">アプリ紹介・サポート</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">利用規約（EULA）</a>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

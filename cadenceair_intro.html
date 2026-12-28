@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadenceAir — Paced Breathing &amp; Soundscape Support</title>
+  <meta name="description" content="CadenceAir is an offline, zero-account iPhone breathing rhythm instrument with eyes-closed haptics and smooth fade procedural soundscapes.">
+  <style>
+    :root {
+      --bg: #F4F6F5;
+      --surface: #FFFFFF;
+      --surface-elevated: #ECF1F0;
+      --text: #172221;
+      --text-secondary: #4D6663;
+      --accent: #225B56;
+      --accent-text: #1B4A46;
+      --on-accent: #FFFFFF;
+      --sea-glass: #7EC7BD;
+      --border: rgba(23, 34, 33, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E1414;
+        --surface: #16201F;
+        --surface-elevated: #1E2B2A;
+        --text: #ECF1F0;
+        --text-secondary: #9BB3AF;
+        --accent: #7EC7BD;
+        --accent-text: #7EC7BD;
+        --on-accent: #0E1414;
+        --sea-glass: #7EC7BD;
+        --border: rgba(236, 241, 240, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      background-color: #225B56;
+      color: #ECF1F0;
+      border-radius: 20px;
+      padding: 44px 36px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      color: #7EC7BD;
+      margin: 0 0 12px;
+      letter-spacing: 0.01em;
+    }
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      line-height: 1.18;
+      color: #FFFFFF;
+    }
+    .hero p {
+      max-width: 600px;
+      font-size: 1.05rem;
+      color: #ECF1F0;
+      margin: 0;
+    }
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin: 0 0 14px;
+    }
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin: 0 0 6px;
+    }
+    p, li {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); font-weight: 600; }
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .tile {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .tile p { font-size: 0.9rem; margin: 0; }
+    .disclaimer {
+      background-color: var(--surface-elevated);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+    .plan {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .price {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0 6px;
+    }
+    .citation {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .citation:last-child { border-bottom: none; padding-bottom: 0; }
+    .citation strong { color: var(--text); }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 12px 8px 0;
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 32px 24px; }
+      .hero h1 { font-size: 1.75rem; }
+      .card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <p class="hero-eyebrow">Offline iPhone Instrument · iOS 17.0+</p>
+      <h1>CadenceAir</h1>
+      <p>A zero-account, one-tap paced breathing timer combining a calm concentric wave ring, eyes-closed CoreHaptics, and glitch-free procedural soundscapes.</p>
+    </section>
+
+    <section class="card">
+      <h2>What Makes CadenceAir Different</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>Launch Straight to Breathe</h3>
+          <p>No login wall, no onboarding quiz, and no cluttered content feed. Choose 1–20 minutes and tap Start immediately.</p>
+        </div>
+        <div class="tile">
+          <h3>Smooth Fade Audio</h3>
+          <p>Real-time procedural synthesis with 40 ms attack, 120 ms release, 600 ms crossfade, and a 1.5 s master fade-out at timer zero.</p>
+        </div>
+        <div class="tile">
+          <h3>Eyes-Closed Haptics</h3>
+          <p>Soft, Medium, and Off CoreHaptics cues guide inhale, hold, and exhale phases. Mixes alongside podcasts or music via ambient audio.</p>
+        </div>
+        <div class="tile">
+          <h3>Private On-Device Storage</h3>
+          <p>Preferences and session logs stay strictly on your iPhone. Zero ads, zero tracking SDKs, and full System / Light / Dark support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Core Features &amp; Pro Library</h2>
+      <p><strong>Included at no cost:</strong> Box Breathing (4-4-4-4 s), 4-7-8 Relax (4-7-8 s), Physiological Sigh (2+1-6 s), 1 / 2 / 3 / 5 / 10 / 20 minute durations, Soft Chime phase cue, Silence / Haptics Only mode, full CoreHaptics, Reduce Motion static ring fallback, History (7 days, 30 days, All) with Reset History, Wellness &amp; Citations, and live previewing of Custom Cadence Builder sliders.</p>
+      <p><strong>Optional CadenceAir Pro:</strong> Coherent 5.5 (5.5-5.5 s), Energy 6-2 (6-2 s), Sleep Down-Shift (4-4-8-2 s), saving and using Custom cadences (0.5 s step precision), four procedural ambient layers (Warm Sine Drone, Pink Rain, Brown Air, and Ocean Tide), and the Evening Rain and Deep Focus soundscape presets.</p>
+    </section>
+
+    <section class="card">
+      <h2>In-App Purchases &amp; Subscription Terms</h2>
+      <p>Purchases are processed by Apple via StoreKit 2. Reference US pricing is listed below; exact local currency and pricing are always shown on the App Store purchase sheet before confirmation.</p>
+      <div class="plan-grid">
+        <div class="plan">
+          <h3>CadenceAir Pro Lifetime</h3>
+          <div class="price">$34.99 reference</div>
+          <p>Non-consumable one-time purchase (<code>com.weile.cadenceair.pro.lifetime</code>). No renewal.</p>
+        </div>
+        <div class="plan">
+          <h3>CadenceAir Pro Yearly</h3>
+          <div class="price">$19.99 / yr reference</div>
+          <p>Auto-renewable annual subscription (<code>com.weile.cadenceair.pro.yearly</code>). No introductory offer or trial period.</p>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Billing:</strong> Payment is charged to your Apple Account upon confirmation of purchase.</li>
+        <li><strong>Auto-Renewal:</strong> The optional Yearly subscription automatically renews unless auto-renew is turned off at least 24 hours before the end of the current period. Renewal charges occur within 24 hours prior to period end.</li>
+        <li><strong>Cancel or Manage:</strong> Manage or cancel anytime in <strong>iOS Settings &gt; Apple Account &gt; Subscriptions</strong>.</li>
+        <li><strong>Restore:</strong> Restore previous purchases inside <strong>History &gt; Settings &gt; Restore Purchases</strong> or on the upgrade sheet.</li>
+        <li><strong>Terms of Use:</strong> Governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Wellness Disclaimer &amp; Research Citations</h2>
+      <div class="disclaimer">
+        <strong>General wellness tool — not medical advice.</strong> CadenceAir is a general wellness tool for relaxation and paced breathing. It is not a medical device and is not intended to diagnose, treat, cure, or prevent any medical or mental health condition.
+      </div>
+      <div class="citation">
+        <strong>1. Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G., Zeitzer, J. M., Spiegel, D., &amp; Huberman, A. D. (2023).</strong> <em>Brief structured respiration practices enhance mood and reduce physiological arousal.</em> Cell Reports Medicine, 4(1), 100895. <a href="https://doi.org/10.1016/j.xcrm.2022.100895">https://doi.org/10.1016/j.xcrm.2022.100895</a>
+      </div>
+      <div class="citation">
+        <strong>2. Zaccaro, A., Piarulli, A., Laurino, M., Garbella, E., Menicucci, D., Neri, B., &amp; Gemignani, A. (2018).</strong> <em>How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing.</em> Frontiers in Human Neuroscience, 12, 353. <a href="https://doi.org/10.3389/fnhum.2018.00353">https://doi.org/10.3389/fnhum.2018.00353</a>
+      </div>
+      <div class="citation">
+        <strong>3. Lehrer, P. M., &amp; Gevirtz, R. (2014).</strong> <em>Heart rate variability biofeedback: how and why does it work?</em> Frontiers in Psychology, 5, 756. <a href="https://doi.org/10.3389/fpsyg.2014.00756">https://doi.org/10.3389/fpsyg.2014.00756</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Support &amp; Privacy</h2>
+      <p>Need help with a session timer, soundscapes, or restoring a purchase? Reach us directly:</p>
+      <ul>
+        <li>Email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></li>
+        <li>Privacy Policy: <a href="https://passmetheplay.github.io/pub_doc/cadenceair_privacy.html">cadenceair_privacy.html</a></li>
+        <li>Terms of Use: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>CadenceAir · Bundle ID <code>com.weile.cadenceair</code> · Apple Developer Team <code>92N8C7L95T</code> · Updated December 26, 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

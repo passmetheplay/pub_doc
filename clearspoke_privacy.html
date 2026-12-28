@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — ClearSpoke</title>
+    <meta name="description" content="ClearSpoke Privacy Policy. 100% on-device articulation and pacing studio with no accounts, no voice uploads, and no tracking.">
+    <style>
+        :root {
+            --bg-canvas: #F8F7F4;
+            --surface-card: #FFFFFF;
+            --surface-subtle: #EFECE6;
+            --border-hairline: rgba(22, 22, 24, 0.08);
+            --text-primary: #161618;
+            --text-secondary: #52504C;
+            --text-muted: #6B6862;
+            --accent-text: #8B281E;
+            --accent-fill: #A33429;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text-primary);
+            background-color: var(--bg-canvas);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 40px 20px 56px;
+        }
+        header {
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+        }
+        .eyebrow {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            color: var(--accent-text);
+            margin: 0 0 8px;
+        }
+        h1 {
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin: 0 0 10px;
+            color: var(--text-primary);
+        }
+        .lead {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin: 0;
+        }
+        .card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 24px 24px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin: 0 0 10px;
+            color: var(--text-primary);
+        }
+        p {
+            margin: 0 0 12px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+        p:last-child { margin-bottom: 0; }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+        li { margin-bottom: 8px; }
+        li:last-child { margin-bottom: 0; }
+        strong { color: var(--text-primary); font-weight: 600; }
+        code {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+            background: var(--surface-subtle);
+            color: var(--text-primary);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        a {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .summary-tile {
+            background: var(--surface-subtle);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .summary-label {
+            font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .summary-val {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-hairline);
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            justify-content: space-between;
+        }
+        footer a { color: var(--accent-text); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <p class="eyebrow">PRIVACY POLICY · ON-DEVICE STUDIO</p>
+        <h1>ClearSpoke Privacy Policy</h1>
+        <p class="lead">ClearSpoke is designed to operate 100% offline on your iPhone. Your voice recordings, self-check notes, and practice statistics stay on your device and are never uploaded.</p>
+    </header>
+
+    <div class="summary-row" aria-label="Privacy Summary">
+        <div class="summary-tile">
+            <div class="summary-label">DATA COLLECTED</div>
+            <div class="summary-val">None (0 bytes uploaded)</div>
+        </div>
+        <div class="summary-tile">
+            <div class="summary-label">TRACKING &amp; ADS</div>
+            <div class="summary-val">None</div>
+        </div>
+        <div class="summary-tile">
+            <div class="summary-label">MICROPHONE</div>
+            <div class="summary-val">Optional · Local only</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>1. On-Device Data Only</h2>
+        <p>All data generated inside ClearSpoke stays exclusively in your iPhone app sandbox:</p>
+        <ul>
+            <li><strong>Practice history &amp; self-checks</strong> (duration, target and actual WPM, 1–5 clarity scores, and friction tags such as Rushed, Slurred R, or Clipped Ends) are saved locally in <code>Application Support/ClearSpoke/progress_v1.json</code>.</li>
+            <li><strong>App preferences</strong> (default pacing speed, soft metronome toggle, appearance theme, and recording retention limit) are stored in iOS <code>UserDefaults</code>.</li>
+            <li><strong>Optional voice recordings</strong> are stored as local MPEG-4 AAC files inside <code>Documents/Recordings/&lt;uuid&gt;.m4a</code> strictly for your own playback.</li>
+        </ul>
+        <p>ClearSpoke does not transmit recordings, transcripts, usage events, or personal identifiers to our servers or to any third-party cloud service.</p>
+    </div>
+
+    <div class="card">
+        <h2>2. Optional Microphone Permission</h2>
+        <p>Microphone access is requested only when you tap <strong>Start &amp; Record</strong> in Studio. Audio recorded during drills stays on your iPhone and is never uploaded, shared, or processed by cloud AI or external speech-recognition APIs.</p>
+        <p>If you decline or revoke microphone permission in iOS Settings, ClearSpoke smoothly switches to visual pacer mode so you can still complete articulation drills, adjust pacing speed, use the soft metronome click, and log self-check scores.</p>
+    </div>
+
+    <div class="card">
+        <h2>3. No Accounts, No Cloud AI, No Tracking</h2>
+        <ul>
+            <li><strong>No accounts:</strong> ClearSpoke requires no registration, email login, or user profile.</li>
+            <li><strong>No cloud AI or third-party transcription:</strong> ClearSpoke does not send audio or text to any AI provider, speech-to-text endpoint, or remote server.</li>
+            <li><strong>No ads or tracking SDKs:</strong> The app displays no third-party advertisements and includes no analytics, crash-reporting, or cross-app tracking SDKs (Apple App Privacy manifest declares <code>NSPrivacyCollectedDataTypes = []</code>, <code>NSPrivacyTracking = false</code>, and <code>NSPrivacyAccessedAPICategoryUserDefaults = [CA92.1]</code>).</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>4. In-App Purchases &amp; Subscriptions</h2>
+        <p>Optional upgrades (<strong>ClearSpoke Pro Lifetime</strong> one-time non-consumable purchase and <strong>ClearSpoke Pro Yearly</strong> auto-renewable subscription) are processed directly by <strong>Apple</strong> through <strong>StoreKit 2</strong>. We never receive your payment card details or billing address.</p>
+        <ul>
+            <li>The Yearly subscription automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong> on your iPhone.</li>
+            <li>Terms of Use (Apple Standard EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula/</a>.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <ul>
+            <li><strong>Single clip deletion:</strong> Delete any clip in <strong>Recordings</strong> via the trash control or swipe action (confirmed by a native alert). Both the local audio file and its entry are removed.</li>
+            <li><strong>Delete all local clips:</strong> Use <strong>Progress &gt; Delete all local clips</strong> to erase all stored recordings from your device without affecting your ClearSpoke Pro entitlement or preferences.</li>
+            <li><strong>Auto-prune option:</strong> Choose to keep the latest 30 (default), 60, 100, or unlimited audio files. Older audio files are deleted automatically while local numeric practice statistics remain on device.</li>
+            <li><strong>Uninstall:</strong> Removing ClearSpoke from your iPhone permanently deletes all local app data and recordings.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>6. Children's Privacy</h2>
+        <p>ClearSpoke is intended for general audiences, students, and adults practicing articulation, diction, and speaking pace. Because the app does not collect or transmit personal data, we do not knowingly collect personal information from anyone, including children.</p>
+    </div>
+
+    <div class="card">
+        <h2>7. Policy Updates &amp; Contact</h2>
+        <p>We may update this policy when app capabilities or legal requirements change. Revised versions will be reflected by the "Last updated" date below.</p>
+        <ul>
+            <li><strong>Developer:</strong> Le Wei (Apple Developer Team <code>92N8C7L95T</code>)</li>
+            <li><strong>Email:</strong> <a href="mailto:bo.xu@163.com?subject=ClearSpoke%20Privacy%20Inquiry">bo.xu@163.com</a></li>
+            <li><strong>Product &amp; Support:</strong> <a href="https://passmetheplay.github.io/pub_doc/clearspoke_intro.html">ClearSpoke Support Page</a></li>
+        </ul>
+    </div>
+
+    <footer>
+        <span>ClearSpoke · Bundle ID com.weile.clearspoke</span>
+        <span>Last updated: December 26, 2026</span>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MintGauge — Support &amp; Guide</title>
+<meta name="description" content="Support guide for MintGauge: optical card centering caliper, four-corner warp fix, PSA/BGS/CGC/SGC reference thresholds, submission vault, and ROI calculator.">
+<style>
+  :root {
+    --canvas: #F4F3EF; --surface: #FFFFFF; --ink: #14171C;
+    --ink-2: #4F5660; --muted: #636B75; --accent: #085E5A;
+    --border: rgba(20, 23, 28, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background: var(--canvas); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 32px; }
+  .label { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin: 0 0 6px; }
+  h1 { font-size: 2rem; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--ink-2); }
+  section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 18px;
+  }
+  h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; }
+  p, li { color: var(--ink-2); }
+  ul { padding-left: 20px; margin: 8px 0 0; }
+  a { color: var(--accent); }
+  .disclaimer {
+    margin-top: 28px; padding: 14px 16px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 0.88rem; color: var(--ink-2);
+  }
+  footer {
+    margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+    font-size: 0.88rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">Support &amp; User Guide</p>
+    <h1>MintGauge</h1>
+    <p class="sub">Optical centering caliper, perspective warp correction, submission vault, and pre-grading ROI calculator for iPhone.</p>
+  </header>
+
+  <section>
+    <h2>1. Measuring a Card</h2>
+    <ul>
+      <li>Select your card format (<strong>Standard</strong> 63 × 88 mm, <strong>Mini</strong> 59 × 86 mm, or <strong>Vintage</strong> 63.5 × 88.9 mm).</li>
+      <li>Import a card photo via Camera or Photos, or inspect one of the 3 built-in calibration sample cards.</li>
+      <li>Use <strong>Warp Fix</strong> to align the four corners of a tilted card so perspective distortion never skews your centering ratio.</li>
+      <li>Drag the cyan outer frame lines and amber inner border lines, or fine-tune with <strong>−0.25 pt</strong> / <strong>+0.25 pt</strong> controls while watching the offset 3× loupe.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Vault &amp; Submission Prep PDF</h2>
+    <p>Save measured cards with <strong>Send</strong>, <strong>Hold</strong>, or <strong>Skip</strong> status labels. Filter your batch at a glance and export a monochrome print-ready US Letter or A4 Submission Prep Sheet PDF directly from Vault.</p>
+  </section>
+
+  <section>
+    <h2>3. Pre-Grading ROI Calculator</h2>
+    <p>Enter raw card price, grading fee, shipping &amp; insurance, estimated Grade 10 and Grade 9 values, and your estimated Grade 10 probability. MintGauge computes expected net profit, ROI percentage, net outcomes per grade, and your exact break-even Grade 10 rate.</p>
+  </section>
+
+  <section>
+    <h2>4. Purchases, Restore &amp; Support</h2>
+    <p>MintGauge contains zero ads. Restore previous purchases anytime under <strong>Standards → Restore Purchases</strong>. Manage or cancel subscriptions inside iPhone <strong>Settings → Apple Account → Subscriptions</strong>.</p>
+    <p>Terms of Use: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a> · Privacy Policy: <a href="https://passmetheplay.github.io/pub_doc/mintgauge_privacy.html">mintgauge_privacy.html</a></p>
+    <p>Support email: <a href="mailto:bo.xu@163.com">bo.xu@163.com</a></p>
+  </section>
+
+  <div class="disclaimer">
+    MintGauge is an independent border-measurement utility and is not affiliated with, endorsed by, or sponsored by PSA, Beckett (BGS), CGC, SGC, The Pokémon Company, or any grading service. Centering is one of several grading criteria.
+  </div>
+
+  <footer>
+    <span>MintGauge · v1.0</span>
+    <span><a href="mailto:bo.xu@163.com">bo.xu@163.com</a></span>
+  </footer>
+</main>
+</body>
+</html>

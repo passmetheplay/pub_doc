@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOPIK単語帳 - 韓国語・パッチム発音変化を学ぶ単語帳</title>
+    <meta name="description" content="連音化・鼻音化・激音化・濃音化・流音化の5大パッチム発音変化を差分表示と低速音声で確認しながら、SM-2間隔反復で覚えるTOPIK対策単語帳。">
+    <style>
+        :root {
+            --bg: #F6F7F4;
+            --surface: #FFFFFF;
+            --subtle: #EDF0EB;
+            --pill: #F1F3EF;
+            --border: rgba(26, 32, 30, 0.08);
+            --text: #1A201E;
+            --text-secondary: #4B5652;
+            --text-muted: #5D6964;
+            --accent: #2B6E63;
+            --accent-text: #21584F;
+            --delta: #A83E2E;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+        .ko {
+            font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+            letter-spacing: 0.01em;
+        }
+        .hero {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 56px 20px 44px;
+            text-align: center;
+        }
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin-bottom: 10px;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            line-height: 1.25;
+            margin: 0 0 12px;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .hero .subtitle {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+        .demo-card {
+            max-width: 420px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px 20px;
+        }
+        .demo-word {
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.15;
+            margin: 0 0 12px;
+            color: var(--text);
+        }
+        .demo-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pill);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .demo-pill .rule-tag {
+            color: var(--delta);
+            font-size: 0.82rem;
+        }
+        .delta { color: var(--delta); }
+        .demo-meaning {
+            margin: 12px 0 0;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        section:last-of-type { border-bottom: none; }
+        h2 {
+            font-size: 1.38rem;
+            line-height: 1.35;
+            margin: 0 0 20px;
+            color: var(--text);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .card h3 {
+            font-size: 1.02rem;
+            margin: 0 0 8px;
+            color: var(--accent-text);
+        }
+        .card p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+        .rules-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            font-size: 0.93rem;
+        }
+        .rules-table th,
+        .rules-table td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .rules-table tr:last-child td { border-bottom: none; }
+        .rules-table th {
+            background: var(--subtle);
+            font-weight: 600;
+            color: var(--text);
+        }
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .plan-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .plan-card.recommended {
+            border: 1.5px solid var(--accent);
+            background: #F1F6F5;
+        }
+        .plan-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin-bottom: 4px;
+        }
+        .plan-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 0 0 6px;
+        }
+        .plan-price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+        .plan-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .legal-note {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: var(--subtle);
+            border-radius: 12px;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+        .faq-item:last-child { margin-bottom: 0; }
+        .faq-item h3 {
+            font-size: 0.98rem;
+            margin: 0 0 6px;
+            color: var(--text);
+        }
+        .faq-item p {
+            margin: 0;
+            font-size: 0.91rem;
+            color: var(--text-secondary);
+        }
+        .support-band {
+            background: var(--accent);
+            color: #FFFFFF;
+            padding: 36px 20px;
+            text-align: center;
+        }
+        .support-band h2 {
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+        .support-band p {
+            color: rgba(255, 255, 255, 0.92);
+            margin: 0 auto 14px;
+            max-width: 560px;
+            font-size: 0.94rem;
+        }
+        .support-band a {
+            color: #FFFFFF;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            background: var(--subtle);
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .footer a { color: var(--accent-text); }
+        @media (max-width: 560px) {
+            .hero { padding: 40px 16px 32px; }
+            .hero h1 { font-size: 1.8rem; }
+            .rules-table { font-size: 0.84rem; }
+            .rules-table th, .rules-table td { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="eyebrow">iOS 17+ · iPhone専用 · 広告ゼロ · 完全オフライン</div>
+        <h1>TOPIK単語帳</h1>
+        <p class="subtitle">
+            バッチム発音変化を差分表示と低速音声で確認しながら、SM-2間隔反復でTOPIK 1級〜6級の語彙を定着させる単語帳アプリ。
+        </p>
+        <div class="demo-card" aria-label="発音変化表示サンプル">
+            <div class="demo-word ko" lang="ko">한국어</div>
+            <div class="demo-pill">
+                <span class="rule-tag">連音化</span>
+                <span class="ko" lang="ko">한국어 <span class="delta">→</span> [한<span class="delta">구거</span>]</span>
+            </div>
+            <p class="demo-meaning">ハングゴ · 韓国語（通常 1.0x / ゆっくり 0.75x）</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>主な特長</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>5大発音変化ラボ</h3>
+                    <p>連音化・鼻音化・激音化・濃音化・流音化を標準韓国語発音法に基づいて整理。変化音節だけを柿色で強調し、基本4例＋Pro応用5例（全45例）を収録しています。</p>
+                </article>
+                <article class="card">
+                    <h3>通常 1.0x / 低速 0.75x 音声</h3>
+                    <p>端末内蔵の韓国語（<span class="ko">ko-KR</span>）音声合成により、通信なしで単語と例文を聴き比べられます。カタカナ発音補助は設定でいつでもオン／オフできます。</p>
+                </article>
+                <article class="card">
+                    <h3>SM-2 間隔反復</h3>
+                    <p>「もう一度／難しい／覚えた／簡単」の4段階評価で次回出題間隔を自動計算。午前4時を学習日の区切りとするため、深夜学習も自然な連続記録になります。</p>
+                </article>
+                <article class="card">
+                    <h3>全5デッキ・厳選160語収録（v1.0）</h3>
+                    <p>TOPIK I 初級（120語）・中級（10語）・上級（10語）・頻出動詞と形容詞（10語）・接続詞と副詞（10語）。全語に発音表記と自然な日本語例文を備えています（v1.1で語彙を順次拡充予定）。</p>
+                </article>
+                <article class="card">
+                    <h3>横断検索・要復習</h3>
+                    <p>ハングル原形・発音表記・日本語訳・カタカナから即時検索。間違いやすい単語は「要復習」フィルタから回数制限なしで解き直せます。</p>
+                </article>
+                <article class="card">
+                    <h3>静かな集中環境</h3>
+                    <p>広告ゼロ・ログイン不要・外部送信ゼロ。TOPIK試験日カウントダウン、1日の新規目標（10/20/30語）、ダークモードに対応しています。</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>5大バッチム発音変化ルール</h2>
+            <table class="rules-table">
+                <thead>
+                    <tr>
+                        <th>ルール名</th>
+                        <th>代表パターン</th>
+                        <th>代表例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>連音化（<span class="ko" lang="ko">연음화</span>）</td>
+                        <td class="ko" lang="ko">ㄱ + 어 → 거</td>
+                        <td class="ko" lang="ko">한국어 <span class="delta">→</span> [한<span class="delta">구거</span>]</td>
+                    </tr>
+                    <tr>
+                        <td>鼻音化（<span class="ko" lang="ko">비음화</span>）</td>
+                        <td class="ko" lang="ko">ㅂ + ㄴ → ㅁㄴ</td>
+                        <td class="ko" lang="ko">입니다 <span class="delta">→</span> [<span class="delta">임</span>니다]</td>
+                    </tr>
+                    <tr>
+                        <td>激音化（<span class="ko" lang="ko">격음화</span>）</td>
+                        <td class="ko" lang="ko">ㄱ + ㅎ → ㅋ</td>
+                        <td class="ko" lang="ko">축하 <span class="delta">→</span> [<span class="delta">추카</span>]</td>
+                    </tr>
+                    <tr>
+                        <td>濃音化（<span class="ko" lang="ko">경음화</span>）</td>
+                        <td class="ko" lang="ko">ㄱ + ㄱ → ㄲ</td>
+                        <td class="ko" lang="ko">학교 <span class="delta">→</span> [학<span class="delta">꾜</span>]</td>
+                    </tr>
+                    <tr>
+                        <td>流音化（<span class="ko" lang="ko">유음화</span>）</td>
+                        <td class="ko" lang="ko">ㄴ + ㄹ → ㄹㄹ</td>
+                        <td class="ko" lang="ko">연락 <span class="delta">→</span> [<span class="delta">열</span>락]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>利用プラン（参考価格）</h2>
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <div class="plan-label">永久利用可</div>
+                    <h3 class="plan-title">無料範囲</h3>
+                    <div class="plan-price">¥0</div>
+                    <p>TOPIK I 初級 1–2級（全120語）、5大発音ルールの解説と各4例（計20例）、既習語・要復習トレーニング、検索・SM-2・音声・設定。</p>
+                </div>
+                <div class="plan-card recommended">
+                    <div class="plan-label">おすすめ · 一括払い</div>
+                    <h3 class="plan-title">Pro 買い切りプラン</h3>
+                    <div class="plan-price">参考 ¥6,400 / $39.99</div>
+                    <p>中級・上級・動詞・接続詞の追加40語（v1.0 全160語・v1.1で拡充予定）と発音ルール応用例25問を永久に利用できます。自動更新はありません。</p>
+                </div>
+                <div class="plan-card">
+                    <div class="plan-label">自動更新サブスクリプション</div>
+                    <h3 class="plan-title">Pro 年額プラン</h3>
+                    <div class="plan-price">参考 ¥3,200/年 / $19.99/yr</div>
+                    <p>Pro の全機能を1年間利用できます。無料トライアルはなく、購入確認時に明朗な金額で請求されます。</p>
+                </div>
+            </div>
+            <div class="legal-note">
+                ※上記金額は参考価格です。実際の販売価格と通貨は App Store およびアプリ内の購入画面に表示される金額が適用されます。<br>
+                <strong>自動更新について：</strong>TOPIK単語帳 Pro 年額プランは、現在の契約期間終了の24時間前までに解約しない限り自動更新され、終了前24時間以内に Apple Account（Apple ID）へ更新料金が請求されます。購入後は iPhone の「設定」→「Apple Account」→「サブスクリプション」からいつでも管理・解約できます。買い切りプランは一度のお支払いで、自動更新はありません。
+            </div>
+        </section>
+
+        <section>
+            <h2>サポート・よくある質問</h2>
+            <div class="faq-item">
+                <h3>韓国語の音声が再生されない場合は？</h3>
+                <p>iPhone の「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「韓国語」から音声データをダウンロードしてください。音声データ未導入の状態でもカード学習は問題なく続けられます。</p>
+            </div>
+            <div class="faq-item">
+                <h3>機種変更後に Pro プランを引き継げますか？</h3>
+                <p>はい。購入時と同じ Apple Account でサインインした状態で、「記録」タブまたは購入画面の「購入を復元」をタップすると復元できます。</p>
+            </div>
+            <div class="faq-item">
+                <h3>学習データを最初からやり直したい場合は？</h3>
+                <p>「記録」タブの「学習データをリセット」から復習履歴・連続日数・習得状況を初期化できます。設定や購入状態は消去されません。</p>
+            </div>
+        </section>
+    </main>
+
+    <section class="support-band">
+        <h2>お問い合わせ・サポート</h2>
+        <p>不具合のご報告、ご要望、発音表記に関するご指摘はメールにてお送りください。</p>
+        <p><a href="mailto:bo.xu@163.com">bo.xu@163.com</a></p>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="topikdeck_privacy.html">プライバシーポリシー</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">利用規約（Apple 標準 EULA）</a>
+        </div>
+        <div>TOPIK単語帳（TopikDeck） · Bundle ID: com.weile.topikdeck · Team ID: 92N8C7L95T</div>
+        <div style="margin-top:4px;">※本アプリは韓国教育部・国立国際教育院が主催するTOPIK（韓国語能力試験）の公式アプリではなく、独自の学習教材として提供しています。</div>
+    </footer>
+</body>
+</html>

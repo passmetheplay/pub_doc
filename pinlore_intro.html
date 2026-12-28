@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinLore — Daily Historical Geography on a 3D Globe</title>
+    <meta name="description" content="Locate five historical landmarks a day on an unlabeled 3D satellite globe. Deliberate Drop Pin guard, offline vector fallback, 90-to-110-word original stories, and spoiler-free sharing.">
+    <style>
+        :root {
+            --canvas: #F6F3EC;
+            --surface: #FDFBF7;
+            --inset: #ECE6DA;
+            --hairline: rgba(28, 34, 41, 0.12);
+            --ink-primary: #1C2229;
+            --ink-secondary: #4B525A;
+            --ink-muted: #585F67;
+            --accent: #A44123;
+            --accent-fill: #B24727;
+            --accent-fg: #FFFFFF;
+            --sage: #215E48;
+            --sage-bg: #E3EDE8;
+            --band-bg: #162638;
+            --band-ink: #F6F3EC;
+            --band-muted: #C4CCD4;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #101820;
+                --surface: #17222D;
+                --inset: #1F2D3A;
+                --hairline: rgba(242, 237, 226, 0.14);
+                --ink-primary: #F2EDE2;
+                --ink-secondary: #AEB6BF;
+                --ink-muted: #8C97A4;
+                --accent: #F09072;
+                --accent-fill: #E88263;
+                --accent-fg: #101820;
+                --sage: #6EC5A3;
+                --sage-bg: #193129;
+                --band-bg: #0B1219;
+                --band-ink: #F2EDE2;
+                --band-muted: #AEB6BF;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--ink-primary);
+            background-color: var(--canvas);
+            margin: 0;
+            padding: 0;
+        }
+        .band {
+            background-color: var(--band-bg);
+            color: var(--band-ink);
+            padding: 56px 20px 48px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .kicker {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+            font-size: 12px;
+            color: var(--band-muted);
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-family: "New York", Georgia, serif;
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin: 0 0 12px;
+            color: var(--band-ink);
+        }
+        .hero-lead {
+            font-size: 17px;
+            color: var(--band-muted);
+            max-width: 600px;
+            margin: 0;
+        }
+        .main {
+            padding: 36px 20px 56px;
+        }
+        section {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+        h2 {
+            font-family: "New York", Georgia, serif;
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin: 0 0 16px;
+            color: var(--ink-primary);
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 6px;
+            color: var(--ink-primary);
+        }
+        p, li {
+            font-size: 15px;
+            color: var(--ink-secondary);
+            margin: 0 0 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+        .card p:last-child { margin-bottom: 0; }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--sage-bg);
+            color: var(--sage);
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .atlas-list {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .atlas-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--hairline);
+        }
+        .atlas-row:last-child { border-bottom: none; }
+        .atlas-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+        .atlas-meta {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+            font-size: 12px;
+            color: var(--ink-muted);
+            white-space: nowrap;
+        }
+        .note-box {
+            background: var(--inset);
+            border-radius: 12px;
+            padding: 16px 18px;
+            font-size: 14px;
+            color: var(--ink-secondary);
+            margin-top: 14px;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+            font-size: 12.5px;
+            background: var(--inset);
+            color: var(--ink-primary);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+        footer {
+            padding: 20px;
+            border-top: 1px solid var(--hairline);
+            font-size: 13px;
+            color: var(--ink-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="band">
+        <div class="wrap">
+            <div class="kicker">iOS 17+ · 95 offline landmarks · Zero accounts · Zero ads</div>
+            <h1>PinLore</h1>
+            <p class="hero-lead">A calm daily historical geography challenge played on an unlabeled 3D satellite globe. Aim deliberately, lock each pin, read the story behind the site, and share spoiler-free results.</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="wrap">
+            <section>
+                <h2>How it plays</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>1. Deliberate Aim &amp; Drop Pin Guard</h3>
+                        <p>Spin, pinch, and zoom freely without accidental submissions. With Confirm Pin Guard on by default, tapping the globe previews your spot and only tapping <strong>Drop Pin</strong> locks your guess.</p>
+                    </div>
+                    <div class="card">
+                        <h3>2. Geodesic Arc &amp; Concise Story</h3>
+                        <p>Every pin reveals a great-circle arc from your guess to the true coordinate, scored from 0 to 1,000 in kilometers or miles, paired with a 90-to-110-word original story.</p>
+                    </div>
+                    <div class="card">
+                        <h3>3. Spoiler-Free Summary</h3>
+                        <p>Finish all five daily landmarks to copy a four-line text strip or export a 3:4 PNG share card containing zero place names, coordinates, or story details.</p>
+                    </div>
+                    <div class="card">
+                        <h3>4. Built for Offline Play</h3>
+                        <p>Live 3D satellite imagery uses Apple MapKit when connected. Offline or when tiles pause, a bundled Natural Earth 110m vector globe keeps every challenge playable seamlessly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Five themed atlases (95 original sites)</h2>
+                <p>Each daily challenge selects one landmark from each collection with no repeats within a 15-day window. Replay runs and atlas sessions never alter your formal daily streak.</p>
+                <div class="atlas-list">
+                    <div class="atlas-row">
+                        <span class="atlas-name">Ancient Empires <span class="badge">Included</span></span>
+                        <span class="atlas-meta">19 sites · Harbors, citadels &amp; ruins</span>
+                    </div>
+                    <div class="atlas-row">
+                        <span class="atlas-name">Maritime Discoveries</span>
+                        <span class="atlas-meta">19 sites · Straits, capes &amp; trade ports</span>
+                    </div>
+                    <div class="atlas-row">
+                        <span class="atlas-name">Architecture</span>
+                        <span class="atlas-meta">19 sites · Domes, shrines &amp; stoneworks</span>
+                    </div>
+                    <div class="atlas-row">
+                        <span class="atlas-name">Space &amp; Science</span>
+                        <span class="atlas-meta">19 sites · Observatories &amp; launchpads</span>
+                    </div>
+                    <div class="atlas-row">
+                        <span class="atlas-name">Natural Wonders</span>
+                        <span class="atlas-meta">19 sites · Salt flats, ridges &amp; basins</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Included access &amp; PinLore Pro</h2>
+                <p>The daily 5-pin challenge, daily summary and share tools, the complete <strong>Ancient Empires</strong> collection (19 sites), and read-only rereading of every completed daily story remain accessible without purchase.</p>
+                <p><strong>PinLore Pro</strong> is an optional upgrade that provides full access to the four additional themed atlases (76 more offline sites) and missed daily archive issues back to issue #001 (November 9, 2026). No introductory free trial is offered.</p>
+                <div class="grid" style="margin-top: 14px;">
+                    <div class="card">
+                        <h3>PinLore Pro Lifetime <span class="badge">No renewal</span></h3>
+                        <p>Product ID: <code>com.weile.appfactory.pinlore.pro.lifetime</code></p>
+                        <p>Single non-consumable purchase processed through Apple StoreKit 2. Localized pricing is shown in the app before confirmation.</p>
+                    </div>
+                    <div class="card">
+                        <h3>PinLore Pro Yearly</h3>
+                        <p>Product ID: <code>com.weile.appfactory.pinlore.pro.yearly</code></p>
+                        <p>Auto-renewable annual subscription with no introductory free trial. Localized pricing is shown in the app before confirmation.</p>
+                    </div>
+                </div>
+                <div class="note-box">
+                    <strong>Auto-renewal &amp; cancellation:</strong> Payment is charged to your Apple Account at confirmation of purchase. PinLore Pro Yearly renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>. Past purchases can be restored from the upgrade sheet or <strong>Me &gt; Data &amp; support &gt; Restore purchases</strong>.
+                </div>
+            </section>
+
+            <section>
+                <h2>Privacy &amp; technical notes</h2>
+                <ul>
+                    <li>No account creation, sign-in, ads, or cross-app tracking.</li>
+                    <li>No CoreLocation GPS permission required.</li>
+                    <li>Bundled offline Natural Earth 110m vector coastlines (<code>world_coastline_110m.geojson</code>) + optional live Apple MapKit satellite tiles when online.</li>
+                    <li>Configurable <code>km / mi</code> units, optional 0.5-second long-press with 1.5-second Undo, independent sound and haptics toggles, and System / Light / Dark themes.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Support &amp; legal</h2>
+                <div class="support-grid">
+                    <div class="card">
+                        <h3>Contact Support</h3>
+                        <p><a href="mailto:bo.xu@163.com">bo.xu@163.com</a></p>
+                        <p style="font-size: 13px; color: var(--ink-muted);">Apple Developer Team 92N8C7L95T</p>
+                    </div>
+                    <div class="card">
+                        <h3>Privacy Policy</h3>
+                        <p><a href="https://passmetheplay.github.io/pub_doc/pinlore_privacy.html">Read Privacy Policy</a></p>
+                        <p style="font-size: 13px; color: var(--ink-muted);">On-device data &amp; MapKit notice</p>
+                    </div>
+                    <div class="card">
+                        <h3>Terms of Use</h3>
+                        <p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Apple Standard EULA</a></p>
+                        <p style="font-size: 13px; color: var(--ink-muted);">Licensed Application Agreement</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        PinLore · com.weile.appfactory.pinlore · Team 92N8C7L95T · Last updated December 25, 2026
+    </footer>
+</body>
+</html>

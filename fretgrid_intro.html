@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FretGrid — Support &amp; Product Guide</title>
+    <meta name="description" content="FretGrid is an offline-first interactive guitar fretboard atlas, CAGED map, and interval trainer for iPhone. Product overview, FAQs, subscription details, and support.">
+    <style>
+        :root {
+            --canvas: #FAF8F4;
+            --surface: #FFFFFF;
+            --surface-subtle: #F0ECE4;
+            --ink: #1F1B18;
+            --ink-secondary: #5A5149;
+            --ink-muted: #665C52;
+            --accent: #A24A25;
+            --accent-fill: #B85A32;
+            --brass: #C49B54;
+            --wood: #3E2A22;
+            --wood-deep: #2B1C16;
+            --sage: #3F6B52;
+            --blue: #3B5F7A;
+            --hairline: rgba(31, 27, 24, 0.12);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--canvas);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hero {
+            background: var(--wood);
+            color: #FAF8F4;
+            padding: 56px 24px 48px;
+            border-bottom: 4px solid var(--brass);
+        }
+        .hero-inner {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        .eyebrow {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #DFBC7A;
+            margin: 0 0 10px;
+        }
+        .hero h1 {
+            font-size: 2.35rem;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin: 0 0 12px;
+        }
+        .hero p {
+            max-width: 620px;
+            margin: 0;
+            font-size: 1.08rem;
+            color: #EAE2D1;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(250, 248, 244, 0.12);
+            color: #FAF8F4;
+            border: 1px solid rgba(223, 188, 122, 0.35);
+        }
+        .dot-r, .dot-3, .dot-5 {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+        }
+        .dot-r { background: #E0895D; border-radius: 50%; }
+        .dot-3 { background: #7BA6C9; transform: rotate(45deg); border-radius: 2px; }
+        .dot-5 { background: #6BA583; border-radius: 2px; }
+        main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+        }
+        section {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+        section:last-of-type { border-bottom: none; }
+        h2 {
+            font-size: 1.42rem;
+            font-weight: 650;
+            color: var(--wood);
+            letter-spacing: -0.015em;
+            margin: 0 0 16px;
+        }
+        h3 {
+            font-size: 1.04rem;
+            font-weight: 650;
+            color: var(--ink);
+            margin: 0 0 6px;
+        }
+        p { margin: 0 0 12px; color: var(--ink); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+        .card p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.94rem;
+        }
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--hairline);
+            vertical-align: top;
+        }
+        th {
+            background: var(--surface-subtle);
+            color: var(--wood);
+            font-weight: 650;
+        }
+        tr:last-child td { border-bottom: none; }
+        .disclosure-box {
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-left: 4px solid var(--accent-fill);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 16px;
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+        }
+        .disclosure-box p:last-child { margin-bottom: 0; }
+        .faq-item {
+            margin-bottom: 18px;
+        }
+        .faq-item:last-child { margin-bottom: 0; }
+        .faq-item p {
+            margin: 0;
+            color: var(--ink-secondary);
+            font-size: 0.95rem;
+        }
+        a {
+            color: var(--accent);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .support-bar {
+            background: var(--surface-subtle);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            padding: 20px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        footer {
+            background: var(--wood-deep);
+            color: #D9D0C3;
+            padding: 24px;
+            font-size: 0.88rem;
+        }
+        .footer-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        footer a { color: #E5C88B; }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <div class="hero-inner">
+        <p class="eyebrow">iPhone Guitar Reference &amp; Trainer</p>
+        <h1>FretGrid</h1>
+        <p>An offline-first interactive rosewood fretboard atlas, movable CAGED shape explorer, and interval drill trainer built for accuracy across the entire neck.</p>
+        <div class="badge-row">
+            <span class="badge"><span class="dot-r"></span> Root &amp; Intervals</span>
+            <span class="badge"><span class="dot-3"></span> B-String Shift Aware</span>
+            <span class="badge"><span class="dot-5"></span> On-Device Plucked Audio</span>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section>
+        <h2>Core Features</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Interactive Fretboard Atlas</h3>
+                <p>Explore high e to low E horizontally with bone nut, brass fret wires, sharp/flat/key-auto spelling, live frequency readout, and Karplus-Strong plucked synthesis.</p>
+            </div>
+            <div class="card">
+                <h3>Movable CAGED Explorer</h3>
+                <p>Inspect C, A, G, E, and D shapes across all 12 keys with barre indicators, shoulder interval tags, neighbor links, staggered chord strumming, and arpeggio playback.</p>
+            </div>
+            <div class="card">
+                <h3>Focused 10-Question Drills</h3>
+                <p>Train Find Note, Identify Interval (targeting the G-to-B major-third shift), and CAGED Shape Match — plus honest "Not sure" reveals that keep accuracy metrics clean.</p>
+            </div>
+            <div class="card">
+                <h3>6&times;13 Mastery Heatmap &amp; Settings</h3>
+                <p>Every graded answer saves automatically on your iPhone. Color-blind-safe weak-fret hatching, streaks, left-handed mirror mode, and full Light/Dark/Auto appearance are built in.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Included Without Payment vs. FretGrid Pro</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Capability</th>
+                    <th>Standard (Always Available)</th>
+                    <th>FretGrid Pro</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Fretboard Range &amp; Audio</td>
+                    <td>Frets 0&ndash;5 in Standard tuning (36 cells)</td>
+                    <td>Frets 0&ndash;12+ across the full neck (78 cells)</td>
+                </tr>
+                <tr>
+                    <td>Tunings</td>
+                    <td>Standard (<code>E2 A2 D3 G3 B3 E4</code>)</td>
+                    <td>+ Drop D, DADGAD, Open G</td>
+                </tr>
+                <tr>
+                    <td>Scale &amp; Mode Overlays</td>
+                    <td>Major, Minor, Maj Pent, Min Pent, Blues, All (frets 0&ndash;5)</td>
+                    <td>All overlays on frets 0&ndash;12 + Dorian &amp; Mixolydian</td>
+                </tr>
+                <tr>
+                    <td>CAGED Voicings</td>
+                    <td>Major &amp; Minor shapes spanning frets 0&ndash;5</td>
+                    <td>All 5 movable shapes (all 12 roots) + Dom 7 &amp; Maj 7</td>
+                </tr>
+                <tr>
+                    <td>Drill Modes</td>
+                    <td>Find Note, Identify Interval, CAGED Match (frets 0&ndash;5)</td>
+                    <td>+ Frets 0&ndash;12, Weak-Zone Drill, 60s Timed Sprint</td>
+                </tr>
+                <tr>
+                    <td>Heatmap, Mirror &amp; Preferences</td>
+                    <td>Full local auto-save, streaks, Left-Handed, Dark Mode, audio toggles</td>
+                    <td>Included</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="disclosure-box">
+            <p><strong>Optional Upgrade &amp; Pricing Transparency:</strong> FretGrid Pro is available as either a one-time Lifetime unlock (US reference price <strong>$29.99</strong>) or an auto-renewing Yearly subscription (US reference price <strong>$14.99/year</strong>). Exact pricing and billing currency are displayed directly inside the App Store in-app purchase sheet prior to confirmation. Neither option includes an introductory trial period.</p>
+            <p><strong>Subscription Terms:</strong> FretGrid Pro Yearly is charged to your <strong>Apple Account</strong> upon purchase confirmation and renews automatically each year unless canceled at least 24 hours before the end of the current period. Renewal charges occur within 24 hours prior to period end. Manage or cancel anytime in <em>iPhone Settings &rarr; Apple Account &rarr; Subscriptions</em>.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h3>How do I restore a previous FretGrid Pro purchase?</h3>
+            <p>Open the <em>Progress</em> tab, tap <em>Restore Purchases</em>, and confirm with the same Apple Account used for the original purchase. You can also tap <em>Restore Purchases</em> at the bottom of the FretGrid Pro upgrade sheet.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Why does the G-to-B string interval shift one fret?</h3>
+            <p>In Standard guitar tuning, adjacent strings are tuned a Perfect 4th (+5 semitones) apart except between string 3 (G) and string 2 (B), which are a Major 3rd (+4 semitones) apart. FretGrid computes every interval from exact MIDI pitch values so shapes moving across G to B are always mathematically accurate.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Does FretGrid work offline and alongside backing tracks?</h3>
+            <p>Yes. Every scale, chord shape, drill, and plucked string sound is synthesized 100% on-device with no internet required. Audio uses ambient mixing so music apps continue playing smoothly. Check the mute toggle in the top bar or your iPhone's silent switch if you hear no sound.</p>
+        </div>
+        <div class="faq-item">
+            <h3>How do I enable Left-Handed mode or reset my practice history?</h3>
+            <p>Go to <em>Progress</em> to toggle <em>Left-Handed Mirror</em> (flips frets right-to-left while keeping high e on top). To clear drill history and heatmap scores without affecting settings or Pro access, scroll to <em>Reset Practice Data</em> at the bottom of <em>Progress</em>.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Does FretGrid require a microphone?</h3>
+            <p>No. FretGrid is an interactive touch fretboard and synthesis reference tool; it never requests microphone access and is not a microphone pitch tuner.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Support &amp; Contact</h2>
+        <div class="support-bar">
+            <div>
+                <h3 style="margin-bottom:4px;">Need help or spotted a theory question?</h3>
+                <p style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">Reach out directly with your iOS version and device model. Developer Team ID: <code>92N8C7L95T</code></p>
+            </div>
+            <div>
+                <a href="mailto:bo.xu@163.com" style="font-weight:650;">bo.xu@163.com</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <span>&copy; 2026 FretGrid &middot; iPhone (iOS 17.0+) &middot; Data Not Collected</span>
+        <span>
+            <a href="fretgrid_privacy.html">Privacy Policy</a> &middot;
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple EULA)</a>
+        </span>
+    </div>
+</footer>
+</body>
+</html>
