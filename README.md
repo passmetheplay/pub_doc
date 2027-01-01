@@ -32,6 +32,7 @@
 | 小妙数学公式编辑器 | [formulaflow_intro.html](https://passmetheplay.github.io/pub_doc/formulaflow_intro.html) | [formulaflow_privacy.html](https://passmetheplay.github.io/pub_doc/formulaflow_privacy.html) |
 | 小妙班主任助手 | [classroom-assistant_intro.html](https://passmetheplay.github.io/pub_doc/classroom-assistant_intro.html) | [classroom-assistant_privacy.html](https://passmetheplay.github.io/pub_doc/classroom-assistant_privacy.html) |
 | 正念戒烟 | [smokiesimulator_intro.html](https://passmetheplay.github.io/pub_doc/smokiesimulator_intro.html) | [smokiesimulator_privacy.html](https://passmetheplay.github.io/pub_doc/smokiesimulator_privacy.html) |
+| KanaKey - タイピング練習 キーボード | [kanakey_intro.html](https://passmetheplay.github.io/pub_doc/kanakey_intro.html) | [kanakey_privacy.html](https://passmetheplay.github.io/pub_doc/kanakey_privacy.html) · [kanakey_terms.html](https://passmetheplay.github.io/pub_doc/kanakey_terms.html) |
 
 ## 技术支持
 
